@@ -13,6 +13,7 @@ import { dirname, join } from "node:path";
 import { hasUnreliableData, isOneVsOne, loadReplay } from "../src/replay.js";
 
 const argv = process.argv.slice(2);
+const byMap = argv.includes("--by-map");
 const outFlag = argv.indexOf("--out");
 const outFile = outFlag >= 0 ? argv[outFlag + 1]! : "corpus/scan.json";
 const dirs = argv.filter((arg, i) => !arg.startsWith("--") && i !== outFlag + 1);
@@ -106,5 +107,28 @@ if (unreliable.length) {
   console.log("\n解析不完整（门槛整表不适用）:");
   for (const row of unreliable) {
     console.log(`  ${row.file} | 告警 ${row.parseWarnings} / 命令块 ${row.commandBlocks}`);
+  }
+}
+
+if (byMap) {
+  const byMapVersions = new Map<string, Map<string, number>>();
+  for (const row of ok) {
+    const map = row.map ?? "?";
+    const versions = byMapVersions.get(map) ?? new Map<string, number>();
+    versions.set(row.version ?? "?", (versions.get(row.version ?? "?") ?? 0) + 1);
+    byMapVersions.set(map, versions);
+  }
+  const total = (versions: Map<string, number>): number => [...versions.values()].reduce((a, b) => a + b, 0);
+  console.log("\n地图 × 版本:");
+  for (const [map, versions] of [...byMapVersions].sort((a, b) => total(b[1]) - total(a[1]))) {
+    console.log(`  ${map.padEnd(42)} ${[...versions].sort().map(([v, n]) => `${v}×${n}`).join(" ")}`);
+  }
+  if (ok.length <= 40) {
+    console.log("\n逐个文件:");
+    for (const row of ok) {
+      console.log(
+        `  ${row.version?.padEnd(8)} ${String(row.minutes).padStart(5)}min ${(row.map ?? "?").padEnd(30)} ${(row.players ?? []).join(" vs ")}  ${row.file.split("/").pop()}`,
+      );
+    }
   }
 }

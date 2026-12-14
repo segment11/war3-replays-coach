@@ -37,9 +37,10 @@ node --import tsx scripts/inspect-player.mts corpus/replays/xxx.w3g --race N --u
 | 脚本 | 用途 | 关键输出 |
 |---|---|---|
 | `fetch-replays.py` | 列 GitHub 文件树 → 并行下载 → sha1 去重 | `corpus/replays/`、`manifest.json` |
-| `scan-replays.mts` | 逐个 `loadReplay`，记录失败原因与解析告警 | `corpus/scan.json`；终端给版本分布、失败与不完整清单 |
+| `scan-replays.mts` | 逐个 `loadReplay`，记录失败原因与解析告警 | `corpus/scan.json`；终端给版本分布、失败与不完整清单；`--by-map` 额外输出「地图 × 版本」分组 |
 | `gate-stats.mts` | 对 1v1 局跑 `buildDump`，聚合门槛状态 | 各门槛 pass/warn/fail/na、timing 中位数、祭坛→英雄间隔、分矿塔统计 |
 | `inspect-player.mts` | 单局订单明细 | 按种类分组的订单首末时间与次数、完整事件流 |
+| `fetch-w3g-links.py` | 从已抓取的网页里提取 `.w3g` 直链并下载（sha1 去重） | `corpus/map-replays/` + `manifest.json` |
 | `list-repo-replays.py` | 深度列某个 GitHub 仓库里的 `.w3g`（处理 recursive tree 被截断） | 每个仓库的文件数、总体积、前 15 个路径 |
 | `fetch-war3-data.py` | 下载各版本原版游戏数据（SLK + 字符串 + func）到 `corpus/war3-data/` | 1.24.4 / 1.27.1 / 1.30.4 / 1.32.8 / 3.0 五份 |
 | `war3-data-to-json.py` | SLK + 字符串 + func → 一个 JSON（单位 / 技能 / 科技 / 物品，按 FourCC 索引） | `corpus/war3-data/<版本>/war3-data.json` |
