@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { keyMetrics, median, type KeyMetrics } from "./metrics.js";
 import { knowledgeFile } from "./knowledge.js";
+import { hasUnreliableData } from "./replay.js";
 import type { Question } from "./ask.js";
 import type { PlayerInfo, Replay } from "./types.js";
 
@@ -21,6 +22,7 @@ CREATE TABLE IF NOT EXISTS replays (
   id INTEGER PRIMARY KEY,
   sha1 TEXT NOT NULL UNIQUE,
   file TEXT NOT NULL,
+  fingerprint TEXT,
   map TEXT,
   version TEXT,
   duration_ms INTEGER,
@@ -100,6 +102,9 @@ export async function openDb(dbPath = defaultDbPath()): Promise<Db> {
   db.exec("PRAGMA journal_mode = WAL;");
   db.exec("PRAGMA foreign_keys = ON;");
   db.exec(SCHEMA);
+  // 老库补列：fingerprint 用于「同一局多个文件」去重
+  const columns = db.prepare("PRAGMA table_info(replays)").all() as { name: string }[];
+  if (!columns.some((c) => c.name === "fingerprint")) db.exec("ALTER TABLE replays ADD COLUMN fingerprint TEXT");
   // v5 起不再使用实时教练相关表
   db.exec("DROP TABLE IF EXISTS advice; DROP TABLE IF EXISTS scout_reports;");
   return db;
@@ -114,6 +119,7 @@ export function resetDb(db: Db): void {
 export interface ReplayRow {
   id: number;
   sha1: string;
+  fingerprint: string | null;
   file: string;
   map: string | null;
   version: string | null;
@@ -132,15 +138,27 @@ export interface ReplayRow {
 export function upsertReplay(db: Db, file: string, replay: Replay, me: PlayerInfo): number {
   const sha1 = sha1File(file);
   const opponent = replay.players.find((p) => p.team !== me.team);
-  const result = replay.meta.winningTeam === me.team ? "win" : replay.meta.winningTeam < 0 ? "unknown" : "loss";
+  // 解析不完整的录像不进统计：result 记为 unreliable，computeStats 会跳过
+  const result = hasUnreliableData(replay)
+    ? "unreliable"
+    : replay.meta.winningTeam === me.team
+      ? "win"
+      : replay.meta.winningTeam < 0
+        ? "unknown"
+        : "loss";
   const metrics: KeyMetrics = keyMetrics(replay, me);
-  const existing = db.prepare("SELECT id FROM replays WHERE sha1 = ?").get(sha1) as { id: number } | undefined;
+  // 同一局可能有多个文件（改名 / 改校验和），按内容指纹去重，避免画像重复计数
+  const existing = db
+    .prepare("SELECT id FROM replays WHERE sha1 = ? OR fingerprint = ?")
+    .get(sha1, replay.meta.fingerprint) as { id: number } | undefined;
   if (existing) {
     db.prepare(
-      `UPDATE replays SET file=?, map=?, version=?, duration_ms=?, matchup=?, me_name=?, me_race=?, me_apm=?,
+      `UPDATE replays SET sha1=?, file=?, fingerprint=?, map=?, version=?, duration_ms=?, matchup=?, me_name=?, me_race=?, me_apm=?,
        opp_name=?, opp_race=?, opp_apm=?, result=?, metrics=?, parsed_at=? WHERE id=?`,
     ).run(
+      sha1,
       file,
+      replay.meta.fingerprint,
       replay.meta.map,
       replay.meta.version,
       replay.meta.durationMs,
@@ -160,13 +178,14 @@ export function upsertReplay(db: Db, file: string, replay: Replay, me: PlayerInf
   }
   const info = db
     .prepare(
-      `INSERT INTO replays (sha1, file, map, version, duration_ms, matchup, me_name, me_race, me_apm,
+      `INSERT INTO replays (sha1, file, fingerprint, map, version, duration_ms, matchup, me_name, me_race, me_apm,
        opp_name, opp_race, opp_apm, result, metrics, parsed_at)
-       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
     )
     .run(
       sha1,
       file,
+      replay.meta.fingerprint,
       replay.meta.map,
       replay.meta.version,
       replay.meta.durationMs,
@@ -309,10 +328,16 @@ const fmt = (ms: number | undefined): string => {
 
 export function computeStats(db: Db, options: StatsOptions = {}): Stats {
   const last = options.last ?? 20;
-  const raceFilter = options.race ? " WHERE me_race = ?" : "";
-  const params: unknown[] = options.race ? [options.race, last] : [last];
+  // 解析不完整的录像（result = unreliable）不进画像
+  const filters = ["result != 'unreliable'"];
+  const params: unknown[] = [];
+  if (options.race) {
+    filters.push("me_race = ?");
+    params.push(options.race);
+  }
+  params.push(last);
   const replays = db
-    .prepare(`SELECT * FROM replays${raceFilter} ORDER BY id DESC LIMIT ?`)
+    .prepare(`SELECT * FROM replays WHERE ${filters.join(" AND ")} ORDER BY id DESC LIMIT ?`)
     .all(...params) as ReplayRow[];
 
   const byOpponent: Stats["byOpponent"] = {};

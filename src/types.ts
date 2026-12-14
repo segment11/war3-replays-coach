@@ -66,6 +66,12 @@ export interface ReplayMeta {
   winningTeam: number;
   gameType: string;
   observers: string[];
+  /** w3gjs 解析期间打印的告警条数（unknown action id 等）；>0 说明可能有命令块被整块丢弃 */
+  parseWarnings: number;
+  /** 解析到的命令块总数，用来估算告警占比 */
+  commandBlocks: number;
+  /** 对局内容指纹：同一局的不同文件（改名 / 改校验和）指纹相同，用于去重 */
+  fingerprint: string;
 }
 
 export interface Replay {

@@ -57,8 +57,10 @@ SKILL.md                 skill 主文件（工作流 + 硬规则 + 常见错误�
 reference/knowledge.md   门槛定义、基准表、证据表、待验证问题（单一事实来源）
 reference/samples.json   9 局样本的 sha1，用于循环性警告
 PROMPTS.md               给人用的提示词手册
+AGENT.md                 给 AI agent 的操作手册（硬规则、常见坑、改门槛流程）
+SUMMARY.md               构建者视角总结（设计决策、证据、被数据纠正的判断、下一步）
 src/                     CLI 实现：replay / gates / metrics / items / scout / db / dump
-test/                    31 个测试
+test/                    36 个测试
 replays/                 9 局暗夜 vs 非暗夜样本（4 胜 5 负）+ 1 局测试用
 ```
 
@@ -87,7 +89,7 @@ npm test            # 31 个测试
 npm run typecheck   # tsc --noEmit
 ```
 
-改门槛阈值时，`src/gates.ts` 与 `reference/knowledge.md` 的「门槛与口径备注」要一起改。
+改门槛阈值时，`src/gates.ts` 与 `reference/knowledge.md` 的「门槛与口径备注」要一起改（流程见 `AGENT.md`）。
 
 ## 样本录像来源
 

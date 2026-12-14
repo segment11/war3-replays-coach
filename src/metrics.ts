@@ -2,7 +2,7 @@ import type { PlayerInfo, Replay } from "./types.js";
 import {
   ALTAR_IDS,
   NE_COMBAT_UPGRADE_IDS,
-  NE_TECH_UNIT_NAMES,
+  NE_TECH_UNIT_IDS,
   PRODUCTION_IDS,
   SHOP_IDS,
   SUPPLY_IDS,
@@ -47,7 +47,7 @@ export function keyMetrics(replay: Replay, me: PlayerInfo): KeyMetrics {
   const events = replay.events.filter((e) => e.playerId === me.id);
   const tier2Ms = firstOrderMs(events, me.id, TIER2_IDS);
   const heroEvents = distinctHeroSummons(events, me.id);
-  const techUnit = events.find((e) => e.kind === "unit" && NE_TECH_UNIT_NAMES.has(e.name));
+  const techUnit = events.find((e) => e.kind === "unit" && NE_TECH_UNIT_IDS.has(e.id));
   const armyOrders = events.filter((e) => e.kind === "unit" && !WORKER_IDS.has(e.id)).length;
 
   return {

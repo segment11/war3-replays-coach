@@ -45,6 +45,12 @@ export const NE_COMBAT_UPGRADE_IDS = new Set([
   "Reht", "Recb", "Repb", "Renb",
 ]);
 
+/**
+ * 暗夜「科技兵」的 FourCC：判定一律按 ID 匹配，中文名只用于展示，
+ * 避免某个 ID 没映射到中文名时门槛被误判成「全程无科技兵」。
+ */
+export const NE_TECH_UNIT_IDS = new Set(["edry", "edoc", "edot", "ehip", "efdr", "echm", "emtg", "ebal"]);
+
 /** 暗夜「科技兵」：二本 / 三本才能出的单位 */
 export const NE_TECH_UNIT_NAMES = new Set([
   "树妖",

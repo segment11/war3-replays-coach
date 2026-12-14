@@ -22,12 +22,15 @@ test("门槛代码判定：5:43 速败的暗夜对局", async () => {
   assert.equal(gateOf(results, "G5")?.status, "fail", "对手 03:50 二本后无应对");
   assert.equal(gateOf(results, "G6")?.status, "na", "未升二本");
   assert.equal(gateOf(results, "G7")?.status, "na", "只有 1 个英雄且对局不足 6:00");
-  assert.equal(gateOf(results, "G8")?.status, "fail", "三棵裸矿");
+  assert.equal(gateOf(results, "G8")?.status, "warn", "两棵分矿：一棵缺件（井 2 兵力 4），一棵只缺塔");
   assert.equal(gateOf(results, "G9")?.status, "na");
   assert.equal(gateOf(results, "G10")?.status, "warn", "全程 3 口井，8:00 前 2 口");
 
   assert.match(gateOf(results, "G5")?.evidence ?? "", /对手二本 03:50/);
   assert.match(gateOf(results, "G8")?.evidence ?? "", /分矿 03:46/);
+  assert.match(gateOf(results, "G8")?.evidence ?? "", /（缺塔）/);
+  assert.match(gateOf(results, "G1")?.evidence ?? "", /祭坛 00:04（门槛 ≤00:15）/);
+  assert.match(gateOf(results, "G1")?.evidence ?? "", /间隔 62s（门槛 ≤90s）/);
   assert.match(renderGateTable(results), /\| G1 \| ✅ \|/);
 });
 
@@ -42,6 +45,9 @@ test("门槛代码判定：35 分钟运营胜局", async () => {
   assert.equal(gateOf(results, "G3")?.status, "pass", "树妖 07:28");
   assert.equal(gateOf(results, "G4")?.status, "pass", "树妖 + 利爪 + 山岭");
   assert.equal(gateOf(results, "G7")?.status, "pass", "第二英雄 05:50");
+  // 猎手大厅 02:00 早于对手二本 03:22 → 状态判定算已具备，不再要求窗口内的新订单
+  assert.equal(gateOf(results, "G5")?.status, "pass");
+  assert.match(gateOf(results, "G5")?.evidence ?? "", /已具备 猎手大厅 02:00/);
   assert.equal(gateOf(results, "G9")?.status, "pass", "自然祝福 05:45");
   // 猎手大厅 02:00 早于二本 03:10 → 已具备
   assert.equal(gateOf(results, "G6")?.status, "pass");
@@ -80,5 +86,5 @@ test("同一英雄重复召唤订单不算第二英雄", async () => {
   assert.ok((metrics.secondHeroMs ?? 0) > 300_000, "第二英雄应是 06:05 的 Npal，不是 01:07 的重复订单");
   const g7 = evaluateGates(replay, me).find((r) => r.gate === "G7");
   assert.match(g7?.evidence ?? "", /中立圣骑士/);
-  assert.equal(g7?.status, "warn", "06:05 略晚于 06:00 门槛");
+  assert.equal(g7?.status, "pass", "06:05 在 06:30 门槛内（44 局样本中位数 06:08）");
 });

@@ -31,7 +31,7 @@ import { fmtTime, raceName } from "./ids.js";
 import { buildDump, renderDump } from "./dump.js";
 import { renderItemReference, renderItemReferenceCompact } from "./items.js";
 import { LineSource } from "./lines.js";
-import { findPlayer, loadReplay, opponentsOf } from "./replay.js";
+import { findPlayer, hasUnreliableData, loadReplay, opponentsOf } from "./replay.js";
 import { findSample } from "./samples.js";
 import { evaluateGates } from "./gates.js";
 import { renderFullTimeline } from "./state.js";
@@ -231,6 +231,7 @@ async function main(): Promise<void> {
       const files = listFiles(positional);
       const wins: { replay: Replay; me: PlayerInfo }[] = [];
       const losses: { replay: Replay; me: PlayerInfo }[] = [];
+      const seen = new Set<string>();
       for (const file of files) {
         let target: Replay;
         try {
@@ -239,6 +240,16 @@ async function main(): Promise<void> {
           console.error(`跳过 ${file}: ${error instanceof Error ? error.message : String(error)}`);
           continue;
         }
+        // 同一局多个文件只算一次
+        if (seen.has(target.meta.fingerprint)) {
+          console.error(`跳过 ${file}: 与已统计的录像是同一局（内容指纹相同）`);
+          continue;
+        }
+        if (hasUnreliableData(target)) {
+          console.error(`跳过 ${file}: 解析不完整（告警 ${target.meta.parseWarnings} 条）`);
+          continue;
+        }
+        seen.add(target.meta.fingerprint);
         const candidates = target.players.filter((p) => p.race === race);
         if (candidates.length !== 1) continue;
         const me = candidates[0];
@@ -294,6 +305,11 @@ async function main(): Promise<void> {
         `我方: ${me.name}（${raceName(me.race)}） vs ${opponents.map((p) => `${p.name}（${raceName(p.race)}）`).join(", ") || "无"}`,
       );
       if (hideOpponent) console.log("迷雾视角: 复盘不使用对手数据");
+      if (hasUnreliableData(replay)) {
+        console.log(
+          `⚠️ 数据不完整: w3gjs 解析告警 ${replay.meta.parseWarnings} 条（命令块 ${replay.meta.commandBlocks}），订单可能缺失，门槛判定不可靠；本局不计入历史画像。`,
+        );
+      }
       if (profile) console.log("已注入历史画像（可用 stats 查看明细）");
     }
 

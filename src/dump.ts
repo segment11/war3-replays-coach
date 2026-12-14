@@ -2,7 +2,7 @@ import { evaluateGates, renderGateTable, type GateResult } from "./gates.js";
 import { fmtTime, raceName } from "./ids.js";
 import { handoverEvents, itemEvents, type ItemEvent } from "./items.js";
 import { keyMetrics, type KeyMetrics } from "./metrics.js";
-import { opponentsOf } from "./replay.js";
+import { hasUnreliableData, isOneVsOne, opponentsOf } from "./replay.js";
 import { scoutWindows } from "./scout.js";
 import { renderFullTimeline } from "./state.js";
 import type { AskState } from "./ask.js";
@@ -40,6 +40,12 @@ export interface ReplayDump {
   gates: GateResult[];
   scoutWindows: string[];
   timeline: string;
+  /** w3gjs 解析告警条数；>0 说明可能有命令块被丢弃 */
+  parseWarnings: number;
+  commandBlocks: number;
+  /** 告警过多时为 false：订单数据不可信，门槛判定不可靠 */
+  dataReliable: boolean;
+  oneVsOne: boolean;
 }
 
 /** 无 LLM 的结构化复盘素材：agent 读它自己写报告 */
@@ -75,10 +81,31 @@ export function buildDump(replay: Replay, me: PlayerInfo, hideOpponent = false):
     gates: evaluateGates(replay, me, hideOpponent),
     scoutWindows: hideOpponent ? [] : scoutWindows(replay, me),
     timeline: renderFullTimeline(replay, me, hideOpponent),
+    parseWarnings: replay.meta.parseWarnings,
+    commandBlocks: replay.meta.commandBlocks,
+    dataReliable: !hasUnreliableData(replay),
+    oneVsOne: isOneVsOne(replay),
   };
 }
 
 const fmtOrDash = (ms: number | undefined): string => (ms === undefined ? "—" : fmtTime(ms));
+
+/** 数据完整性 / 适用性提示：必须放在报告最前面，agent 看到就不要相信门槛结论 */
+const dataWarnings = (dump: ReplayDump): string[] => {
+  const lines: string[] = [];
+  if (!dump.dataReliable) {
+    lines.push(
+      `> ⚠️ 数据不完整：w3gjs 解析告警 ${dump.parseWarnings} 条（命令块 ${dump.commandBlocks}），部分订单被丢弃，门槛判定与 timing 都不可靠，不要据此下结论。`,
+      "",
+    );
+  } else if (dump.parseWarnings > 0) {
+    lines.push(`> ℹ️ 解析告警 ${dump.parseWarnings} 条（命令块 ${dump.commandBlocks}），数据基本完整。`, "");
+  }
+  if (!dump.oneVsOne) {
+    lines.push("> ℹ️ 非 1v1 对局：门槛清单只适用于 1v1，侦察窗口与对手分析也可能不准确。", "");
+  }
+  return lines;
+};
 
 const metricLine = (m: KeyMetrics): string =>
   [
@@ -132,6 +159,7 @@ export function renderDump(
     `- 我方: ${dump.me.name}（${dump.me.race}）APM ${dump.me.apm}`,
     ...dump.opponents.map((o) => `- 对手: ${o.name}（${o.race}）APM ${o.apm}`),
     "",
+    ...dataWarnings(dump),
     "## 门槛判定（代码计算，权威；复盘时原样照抄，不要自己改判）",
     "",
     renderGateTable(dump.gates),

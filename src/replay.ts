@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import W3GReplay from "w3gjs";
 import type { Action, GameDataBlock, TimeslotBlock } from "w3gjs";
@@ -5,6 +6,52 @@ import { abilityToHero, classify, decodeOrderId, heroName, isHeroUnit, nameOf } 
 import type { GameEvent, HeroInfo, PlayerInfo, Replay } from "./types.js";
 
 const isTimeslot = (b: GameDataBlock): b is TimeslotBlock => b.id === 0x1f || b.id === 0x1e;
+
+/** 录像读不出来 / 解析不了时抛这个，CLI 直接打印它的 message，不吐堆栈 */
+export class ReplayParseError extends Error {
+  constructor(
+    readonly file: string,
+    message: string,
+    options?: { cause?: unknown },
+  ) {
+    super(message, options);
+    this.name = "ReplayParseError";
+  }
+}
+
+const parseFailure = (file: string, error: unknown): ReplayParseError => {
+  const raw = error instanceof Error ? error.message : String(error);
+  if (/ENOENT/.test(raw)) return new ReplayParseError(file, `找不到录像文件: ${file}`, { cause: error });
+  if (/EISDIR/.test(raw)) return new ReplayParseError(file, `这是目录，不是录像文件: ${file}`, { cause: error });
+  return new ReplayParseError(
+    file,
+    `无法解析 ${file}：文件可能损坏、被截断，或 w3gjs 不支持该版本（${raw}）`,
+    { cause: error },
+  );
+};
+
+/**
+ * w3gjs 遇到未知 action id 会 console.error 告警并丢弃该命令块剩余内容，
+ * 解析不会抛错，但订单数据已经缺了一块。这里在解析期间接管 console 把告警数下来。
+ */
+const captureWarnings = async <T>(run: () => Promise<T>): Promise<{ value: T; warnings: number }> => {
+  const original = { log: console.log, warn: console.warn, error: console.error };
+  let warnings = 0;
+  console.log = () => undefined;
+  console.warn = () => {
+    warnings += 1;
+  };
+  console.error = () => {
+    warnings += 1;
+  };
+  try {
+    return { value: await run(), warnings };
+  } finally {
+    console.log = original.log;
+    console.warn = original.warn;
+    console.error = original.error;
+  }
+};
 
 /**
  * 只取真正的订单 id：0x10/0x11/0x12/0x13 的 orderId，以及 0x14 的 orderId1。
@@ -55,14 +102,23 @@ export const dedupeBuildings = (events: GameEvent[]): GameEvent[] => {
 };
 
 export async function loadReplay(file: string): Promise<Replay> {
-  const buffer = await readFile(file);
+  let buffer: Buffer;
+  try {
+    buffer = await readFile(file);
+  } catch (error) {
+    throw parseFailure(file, error);
+  }
+  if (buffer.length === 0) throw new ReplayParseError(file, `无法解析 ${file}：文件是空的（0 字节）`);
+
   const parser = new W3GReplay();
   const events: GameEvent[] = [];
   let clock = 0;
+  let commandBlocks = 0;
 
   parser.on("gamedatablock", (block: GameDataBlock) => {
     if (isTimeslot(block)) {
       clock += block.timeIncrement;
+      commandBlocks += block.commandBlocks.length;
       for (const command of block.commandBlocks) {
         const playerId = command.playerId;
         for (const action of command.actions) {
@@ -155,7 +211,15 @@ export async function loadReplay(file: string): Promise<Replay> {
     }
   });
 
-  const output = await parser.parse(buffer);
+  type ParsedReplay = Awaited<ReturnType<W3GReplay["parse"]>>;
+  let parsed: { value: ParsedReplay; warnings: number };
+  try {
+    parsed = await captureWarnings(() => parser.parse(buffer));
+  } catch (error) {
+    throw parseFailure(file, error);
+  }
+  const output = parsed.value;
+  const parseWarnings = parsed.warnings;
 
   const heroesByPlayer = new Map<number, Map<string, HeroInfo>>();
   for (const event of events) {
@@ -222,6 +286,18 @@ export async function loadReplay(file: string): Promise<Replay> {
 
   const deduped = dedupeBuildings(events).sort((a, b) => a.ms - b.ms);
 
+  const fingerprint = createHash("sha1")
+    .update(
+      JSON.stringify([
+        output.map.file,
+        output.version,
+        durationMs,
+        players.map((p) => [p.id, p.name, p.team, p.race]),
+        deduped.map((e) => [e.ms, e.playerId, e.kind, e.id]),
+      ]),
+    )
+    .digest("hex");
+
   return {
     file,
     meta: {
@@ -233,10 +309,29 @@ export async function loadReplay(file: string): Promise<Replay> {
       winningTeam: output.winningTeamId,
       gameType: parser.gametype,
       observers: output.observers ?? [],
+      parseWarnings,
+      commandBlocks,
+      fingerprint,
     },
     players,
     events: deduped,
   };
+}
+
+/** 1v1：正好两名玩家且分属两队（观察者不在 players 里） */
+export function isOneVsOne(replay: Replay): boolean {
+  return replay.players.length === 2 && new Set(replay.players.map((p) => p.team)).size === 2;
+}
+
+/**
+ * 解析告警过多时订单数据不可信：w3gjs 每遇到一个未知 action id 就丢弃该命令块剩余内容，
+ * 表现为「全程无英雄 / 无二本 / 无科技兵」这类假失败。
+ */
+export function hasUnreliableData(replay: Replay): boolean {
+  const { parseWarnings, commandBlocks } = replay.meta;
+  if (parseWarnings <= 0) return false;
+  if (parseWarnings >= 20) return true;
+  return commandBlocks > 0 && parseWarnings / commandBlocks > 0.01;
 }
 
 export function findPlayer(replay: Replay, needle: string): PlayerInfo | undefined {
