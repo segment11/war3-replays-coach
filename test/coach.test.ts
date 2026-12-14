@@ -5,7 +5,7 @@ import { loadReplay } from "../src/replay.js";
 
 test("可用清单覆盖暗夜二本 / 三本基地", () => {
   const roster = rosterNames("N");
-  assert.ok(roster.includes("战争之树[二本]"));
+  assert.ok(roster.includes("纪元之树[二本]"));
   assert.ok(roster.includes("永恒之树[三本]"));
   assert.ok(roster.includes("树妖"));
 });

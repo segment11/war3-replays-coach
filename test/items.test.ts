@@ -13,9 +13,9 @@ import { loadReplay } from "../src/replay.js";
 
 test("物品分类", () => {
   assert.equal(categorize("治疗药膏"), "消耗品");
-  assert.equal(categorize("回城卷轴"), "消耗品");
+  assert.equal(categorize("城镇传送卷轴"), "消耗品");
   assert.equal(categorize("速度之靴"), "装备");
-  assert.equal(categorize("剧毒之球"), "装备");
+  assert.equal(categorize("毒液宝珠"), "装备");
   assert.equal(categorize("力量之书"), "书");
   assert.equal(categorize("Staff of Preservation"), "宝物");
   assert.equal(categorize("Moonstone"), "宝物");

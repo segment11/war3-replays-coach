@@ -51,6 +51,21 @@ def parse_zh() -> dict[str, str]:
     return dict(re.findall(r'^\s*([A-Za-z0-9_]{1,8}):\s*"([^"]*)"', body, re.M))
 
 
+def parse_aliases() -> dict[str, list[str]]:
+    text = ZH_SRC.read_text(encoding="utf-8")
+    start = text.find("const ZH_ALIASES")
+    if start < 0:
+        return {}
+    end = text.index("\n};", start)
+    out: dict[str, list[str]] = {}
+    for line in text[start:end].splitlines():
+        # 别名里可能带 "]"（例如「战争之树[二本]」），所以按整行匹配而不是 [^\]]*
+        match = re.match(r"\s*([A-Za-z0-9_]{1,8}):\s*(\[.*\])\s*,?\s*$", line)
+        if match:
+            out[match.group(1)] = json.loads(match.group(2))
+    return out
+
+
 def parse_sets() -> dict[str, list[str]]:
     text = WAR3DATA.read_text(encoding="utf-8")
     sets: dict[str, list[str]] = {}
@@ -136,26 +151,34 @@ def main() -> int:
     print(f"\n集合问题合计 {problems} 个")
 
     if args.markdown:
-        en = {}
+        en: dict[str, str] = {}
         en_path = DATA_ROOT / "3.0" / "war3-data.json"
         if en_path.exists():
             data = json.loads(en_path.read_text(encoding="utf-8"))
             for kind in ("units", "abilities", "upgrades", "items"):
                 for uid, entity in data[kind].items():
                     en[uid] = entity.get("name")
+        old: dict[str, str] = {}
+        old_path = DATA_ROOT / "1.24.4" / "war3-data.json"
+        if old_path.exists():
+            data = json.loads(old_path.read_text(encoding="utf-8"))
+            for kind in ("units", "abilities", "upgrades", "items"):
+                for uid, entity in data[kind].items():
+                    old[uid] = entity.get("name")
+        aliases = parse_aliases()
         lines = [
-            "# 名称对照表（我们的中文名 vs 官方译名）",
+            "# 名称对照表",
             "",
-            f"由 `scripts/check-names.py --markdown` 生成；官方 zhCN 取自 {version}，enUS 取自 3.0。",
-            "「差异」列：一致 / 前缀（我们写成「英雄: 技能」） / 包含 / 社区译名（与官方不同） / 官方无译名 / 官方数据无此 id。",
+            f"由 `scripts/check-names.py --markdown` 生成。主名以 1.32.8 官方译名为准（`src/ids.ts` 的 ZH）；",
+            "「旧名 / 别名」是社区叫法与 1.24 官方译名，`src/ids.ts` 的 `aliasesOf()` 可取。",
             "",
-            "| id | 我们的名字 | 官方 zhCN | 官方 enUS | 类型 | 差异 |",
-            "|---|---|---|---|---|---|",
+            "| id | 主名（官方 1.32.8） | 旧名 / 别名 | 官方 1.24.4 | 官方 enUS(3.0) | 类型 | 与主名一致性 |",
+            "|---|---|---|---|---|---|---|",
         ]
         for uid, ours in sorted(zh.items()):
             entry = official.get(uid)
             if not entry:
-                lines.append(f"| `{uid}` | {ours} | — | {en.get(uid, '—')} | — | 官方数据无此 id |")
+                lines.append(f"| `{uid}` | {ours} | {'、'.join(aliases.get(uid, [])) or '—'} | — | {en.get(uid, '—')} | — | 官方 {version} 数据无此 id |")
                 continue
             name = str(entry["name"])
             if ours == name:
@@ -168,7 +191,9 @@ def main() -> int:
                 diff = "官方无译名"
             else:
                 diff = "社区译名"
-            lines.append(f"| `{uid}` | {ours} | {name} | {en.get(uid, '—')} | {entry['kind']} | {diff} |")
+            lines.append(
+                f"| `{uid}` | {ours} | {'、'.join(aliases.get(uid, [])) or '—'} | {old.get(uid, '—')} | {en.get(uid, '—')} | {entry['kind']} | {diff} |"
+            )
         Path(args.markdown).write_text("\n".join(lines) + "\n", encoding="utf-8")
         print(f"已写入 {args.markdown}")
 

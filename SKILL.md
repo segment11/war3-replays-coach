@@ -93,7 +93,7 @@ opponent data (fog view). `dump` / `stats` / `items` / `db` are read-only except
 | Re-grading gates after seeing the result | Copy the table; explain, don't re-judge |
 | "经济崩了 / 被压制" | Not in the data — use 推测 + the order that suggests it |
 | Inventing item timings | Only quote numbers present in the dump or reference |
-| Treating a 生命之树 order as tier-1 base | Multiple 生命之树 orders = expansions; tier 2 is 战争之树 |
+| Treating a 生命之树 order as tier-1 base | Multiple 生命之树 orders = expansions; tier 2 is 纪元之树 |
 | Saying "开了三处矿" from the timeline | Expansion count is position-based; trust the dump's 分矿 number and explain the gap |
 | Quoting sample numbers about a replay that is itself in the sample | Flag the circularity |
 | Hanging on a prompt | Always pass `--me`; use `--players` to discover names |

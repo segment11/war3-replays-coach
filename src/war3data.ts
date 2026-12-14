@@ -38,7 +38,7 @@ export const KEY_UNIT_IDS = new Set([
   "edry", "edoc", "edot", "ehip", "efdr", "echm", "emtg", "ebal", "esen",
 ]);
 
-/** 暗夜攻防科技（排除超视距 / 哨兵 / 井泉 / 背包这类非攻防研究） */
+/** 暗夜攻防科技（排除夜视能力 / 哨兵 / 月井之春 / 背包这类非攻防研究） */
 export const NE_COMBAT_UPGRADE_IDS = new Set([
   "Resm", "Resw", "Rema", "Rerh", "Reib", "Remk", "Remg",
   "Redt", "Redc", "Resi", "Rehs", "Rers", "Reeb", "Reec",
@@ -51,17 +51,6 @@ export const NE_COMBAT_UPGRADE_IDS = new Set([
  */
 export const NE_TECH_UNIT_IDS = new Set(["edry", "edoc", "edot", "ehip", "efdr", "echm", "emtg", "ebal"]);
 
-/** 暗夜「科技兵」：二本 / 三本才能出的单位 */
-export const NE_TECH_UNIT_NAMES = new Set([
-  "树妖",
-  "利爪德鲁伊",
-  "猛禽德鲁伊",
-  "角鹰兽",
-  "仙女龙",
-  "奇美拉",
-  "山岭巨人",
-  "投刃车",
-]);
 
 export interface OrderLike {
   playerId: number;

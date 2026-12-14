@@ -86,7 +86,7 @@ test("回答落盘与读回", async () => {
 
 test("数据侧过滤：没下单的、已确认完成的不问", () => {
   const base = {
-    roster: ["猎手大厅", "战争之树[二本]", "长者祭坛", "树妖"],
+    roster: ["猎手大厅", "纪元之树[二本]", "长者祭坛", "树妖"],
     myOrders: [
       { name: "长者祭坛", ms: 4_000, kind: "building" },
       { name: "树妖", ms: 300_000, kind: "unit" },
@@ -99,7 +99,7 @@ test("数据侧过滤：没下单的、已确认完成的不问", () => {
   assert.equal(questionIsUseful(q("那段时间卡人口吗？"), base).ok, true, "经济/人口类无实体，放行");
   assert.equal(questionIsUseful(q("长者祭坛造完了吗？"), base).ok, false, "英雄已召唤 ⇒ 祭坛完成");
   assert.equal(questionIsUseful(q("猎手大厅造完了吗？"), base).ok, false, "从未下单");
-  assert.equal(questionIsUseful(q("战争之树升了吗？"), base).ok, false, "带等级标注的名字也要能匹配");
+  assert.equal(questionIsUseful(q("纪元之树升了吗？"), base).ok, false, "带等级标注的名字也要能匹配");
   assert.equal(
     questionIsUseful(q("树妖出了吗？"), base).ok,
     true,

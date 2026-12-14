@@ -185,7 +185,7 @@ export function scoutWindows(replay: Replay, me: PlayerInfo): string[] {
     const truth = truthAt(replay, opponent, at);
     const verdict = routeFromSignals(signalsFromTruth(truth));
     const units = Object.entries(truth.units)
-      .filter(([name]) => !["小精灵", "苦工", "农民", "侍僧"].includes(name))
+      .filter(([name]) => !["小精灵", "苦工", "农夫", "侍僧"].includes(name))
       .sort((a, b) => b[1] - a[1])
       .slice(0, 4)
       .map(([name, count]) => `${name}×${count}单`)

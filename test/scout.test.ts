@@ -32,7 +32,7 @@ test("回放真值与侦察窗口", async () => {
   const truth = truthAt(replay, opponent, 240_000);
   assert.ok(
     truth.tier2Ms !== undefined && truth.tier2Ms > 225_000 && truth.tier2Ms < 235_000,
-    `对手约 03:50 升死亡大厅，实际 ${truth.tier2Ms}`,
+    `对手约 03:50 升亡者大厅，实际 ${truth.tier2Ms}`,
   );
   assert.equal(truth.production, 1, "04:00 时只有 1 个地穴（第 2 个 04:51 才下单）");
   assert.equal(truth.towers, 1, "只有蛛魔塔算防御塔");
