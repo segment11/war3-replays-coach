@@ -41,6 +41,21 @@ node --import tsx scripts/inspect-player.mts corpus/replays/xxx.w3g --race N --u
 | `gate-stats.mts` | 对 1v1 局跑 `buildDump`，聚合门槛状态 | 各门槛 pass/warn/fail/na、timing 中位数、祭坛→英雄间隔、分矿塔统计 |
 | `inspect-player.mts` | 单局订单明细 | 按种类分组的订单首末时间与次数、完整事件流 |
 | `list-repo-replays.py` | 深度列某个 GitHub 仓库里的 `.w3g`（处理 recursive tree 被截断） | 每个仓库的文件数、总体积、前 15 个路径 |
+| `fetch-liquipedia.py` | 抓 Liquipedia 基础页面（单位 / 英雄 / 建筑 / 技能 / 物品 / 地图）并结构化成 JSON | `reference/liquipedia/<分类>.json` + `index.json`；HTML 缓存放 `corpus/liquipedia/html` |
+
+## Liquipedia 基础数据
+
+```bash
+python3 scripts/fetch-liquipedia.py --all              # 全分类（默认 3 页/秒，硬上限 10）
+python3 scripts/fetch-liquipedia.py --categories Category:Units --offline   # 只用缓存
+```
+
+每个分类一个 JSON：`{ meta, pages: { "<标题>": { title, url, kind, race, infobox, headings, text, links } } }`。
+`kind` = `entity`（有 infobox 的单位 / 英雄 / 建筑 / 技能 / 物品）或 `article`（普通条目）。
+infobox 的数值行会带语义字段，例如 Cost → `fields: { gold, lumber, buildTime, food }`。
+
+⚠️ Liquipedia 服务条款不允许爬虫，被限流会返回 429 并临时封 IP；官方支持的方式是带 API key 的 API。
+抓到的内容是 CC BY-SA，入库或再分发必须署名并保留同类许可。
 
 ## 排除规则（与 `src/gates.ts` 保持一致）
 
