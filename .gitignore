@@ -2,5 +2,7 @@ node_modules/
 data/
 analysis/
 corpus/
+__pycache__/
+*.pyc
 *.log
 .DS_Store
