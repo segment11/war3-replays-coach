@@ -80,11 +80,11 @@ test("同一英雄重复召唤订单不算第二英雄", async () => {
   const distinct = distinctHeroSummons(replay.events, me.id);
   assert.ok(distinct.length < rawHeroOrders.length, "去重后英雄数应少于订单数");
   assert.equal(distinct[0].name, "丛林守护者");
-  assert.equal(distinct[1].name, "中立圣骑士", "中立英雄应有可读中文名");
+  assert.equal(distinct[1].name, "被遗忘的圣骑士", "3.0 新英雄 Forsaken Paladin 应有可读中文名");
 
   const metrics = keyMetrics(replay, me);
   assert.ok((metrics.secondHeroMs ?? 0) > 300_000, "第二英雄应是 06:05 的 Npal，不是 01:07 的重复订单");
   const g7 = evaluateGates(replay, me).find((r) => r.gate === "G7");
-  assert.match(g7?.evidence ?? "", /中立圣骑士/);
+  assert.match(g7?.evidence ?? "", /被遗忘的圣骑士/);
   assert.equal(g7?.status, "pass", "06:05 在 06:30 门槛内（44 局样本中位数 06:08）");
 });

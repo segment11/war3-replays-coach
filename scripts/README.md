@@ -41,7 +41,22 @@ node --import tsx scripts/inspect-player.mts corpus/replays/xxx.w3g --race N --u
 | `gate-stats.mts` | 对 1v1 局跑 `buildDump`，聚合门槛状态 | 各门槛 pass/warn/fail/na、timing 中位数、祭坛→英雄间隔、分矿塔统计 |
 | `inspect-player.mts` | 单局订单明细 | 按种类分组的订单首末时间与次数、完整事件流 |
 | `list-repo-replays.py` | 深度列某个 GitHub 仓库里的 `.w3g`（处理 recursive tree 被截断） | 每个仓库的文件数、总体积、前 15 个路径 |
+| `fetch-war3-data.py` | 下载各版本原版游戏数据（SLK + 字符串 + func）到 `corpus/war3-data/` | 1.24.4 / 1.27.1 / 1.30.4 / 1.32.8 / 3.0 五份 |
+| `war3-data-to-json.py` | SLK + 字符串 + func → 一个 JSON（单位 / 技能 / 科技 / 物品，按 FourCC 索引） | `corpus/war3-data/<版本>/war3-data.json` |
 | `fetch-liquipedia.py` | 抓 Liquipedia 基础页面（单位 / 英雄 / 建筑 / 技能 / 物品 / 地图）并结构化成 JSON | `reference/liquipedia/<分类>.json` + `index.json`；HTML 缓存放 `corpus/liquipedia/html` |
+
+## 原版游戏数据（推荐）
+
+```bash
+python3 scripts/fetch-war3-data.py          # 下载 5 个版本的 SLK / 字符串 / func
+python3 scripts/war3-data-to-json.py --summary   # 转 JSON 并打印样例
+```
+
+`corpus/war3-data/<版本>/war3-data.json` 结构：`{ meta, units, abilities, upgrades, items }`，按 FourCC 索引。
+单位带 `stats`（含友好别名 `hp` / `armor` / `speed` / `buildTime` / `foodCost` / `attackCooldown` 等）、原始 `ui` / `balance` / `weapons` / `abilities` / `data` / `func`（`Requires` 等科技关系），`race` 取自 `unitdata.slk`。
+
+用途：核验补丁改动（见 `reference/patches.md` 第 11 节）、补全 `src/ids.ts` 的名称、查各版本科技前置。
+⚠️ 这些是暴雪的游戏数据文件，只放 `corpus/`（已 gitignore），不要提交进仓库。
 
 ## Liquipedia 基础数据
 
