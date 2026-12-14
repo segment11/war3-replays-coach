@@ -54,6 +54,7 @@ npm run coach -- db     --reset                            # 查看 / 清空本�
 
 ```
 SKILL.md                 skill 主文件（工作流 + 硬规则 + 常见错误）
+reference/README.md      知识文档索引
 reference/knowledge.md   门槛定义、基准表、证据表、待验证问题（单一事实来源）
 reference/samples.json   9 局样本的 sha1，用于循环性警告
 reference/patches.md     各版本平衡改动 + 对 timing / 门槛的影响（版本分组依据）

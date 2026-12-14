@@ -101,6 +101,7 @@ opponent data (fog view). `dump` / `stats` / `items` / `db` are read-only except
 
 ## Files
 
+- `reference/README.md` — index of all knowledge docs
 - `reference/knowledge.md` — gates, benchmarks, race notes, evidence tables, open questions
 - `reference/gamedata.md` — per-version unit stats, upgrade costs and tech requirements (generated from the official game data)
 - `reference/tactics.md` — Night Elf tactics per matchup: idea, build order, versions/maps, counters, what to check in a review

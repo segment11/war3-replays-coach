@@ -1,0 +1,27 @@
+# reference/ — 知识文档索引
+
+复盘 agent 的知识都在这里。**`knowledge.md` 是唯一注入 prompt 的 coaching 事实来源**，其余是它的支撑材料。
+
+| 文件 | 作用 | 谁看 | 怎么维护 |
+|---|---|---|---|
+| `knowledge.md` | 复盘规则、门槛定义与证据、物品节奏、追问规则、修订记录 | agent（`[prompt]` 段）+ 审阅者（`[review]` / `[meta]` 段） | 手工；改阈值要同步 `src/gates.ts` 并跑 `npm test` |
+| `samples.json` | 9 局样本的 sha1，用于循环性警告 | 代码 | 手工 |
+| `patches.md` | 1.24 → 3.0.1 的平衡改动 + 对 timing / 门槛的影响 | 审阅者 / 玩家 | 手工；数值用 `gamedata.md` 核对 |
+| `gamedata.md` | 各版本单位数值、科技造价、科技前置、跨版本变化 | 审阅者 / agent | 生成：`python3 scripts/gen-gamedata-md.py` |
+| `tactics.md` | 暗夜对四族的战术手册（思路 / 节奏 / 版本地图 / 反制 / 复盘看什么） | 玩家 / agent | 手工；每条标 `[数据]` / `[语料]` / `[社区]` |
+| `names.md` | id ↔ 官方译名 / 旧名对照 | 开发者 | 生成：`python3 scripts/check-names.py --markdown reference/names.md` |
+
+## 阅读顺序
+
+1. 想知道复盘规则怎么定的 → `knowledge.md`
+2. 想查某个单位数值 / 科技前置 → `gamedata.md`
+3. 想知道某个版本改了什么 → `patches.md`
+4. 想知道这局可能打的是什么战术 → `tactics.md`
+5. 名称对不上（社区叫法 vs 官方译名）→ `names.md`
+
+## 约定
+
+- **来源标注**：`[数据]` 用官方游戏数据核验；`[语料]` 我们录像里观察到；`[社区]` 社区攻略，未核验。
+- **证据强度**（`knowledge.md` 门槛表）：✅ 强 / ⚠️ 中 / 🔸 弱。
+- **生成类文档不要手改**（`gamedata.md`、`names.md`，以及 `knowledge.md` 里 `BEGIN/END GENERATED` 之间的块），改脚本后重新生成。
+- **数据模型体检**：`node --import tsx scripts/check-data-model.mts` —— 检查事件 id 的中文名覆盖率与官方数据一致性、TS 模型字段覆盖、`corpus/war3-data` 的不变量。
