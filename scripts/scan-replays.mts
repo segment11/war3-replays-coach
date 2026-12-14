@@ -16,7 +16,7 @@ const argv = process.argv.slice(2);
 const byMap = argv.includes("--by-map");
 const outFlag = argv.indexOf("--out");
 const outFile = outFlag >= 0 ? argv[outFlag + 1]! : "corpus/scan.json";
-const dirs = argv.filter((arg, i) => !arg.startsWith("--") && i !== outFlag + 1);
+const dirs = argv.filter((arg, i) => !arg.startsWith("--") && !(outFlag >= 0 && i === outFlag + 1));
 const targets = dirs.length ? dirs : ["replays", "corpus/replays"];
 
 const files: string[] = [];

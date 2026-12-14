@@ -2,7 +2,7 @@
 """从已抓取的网页里提取 .w3g 直链并下载（按 sha1 去重）。
 
 用法:
-    python3 scripts/fetch-w3g-links.py corpus/liquipedia/html/map_Amazonia.html
+    python3 scripts/fetch-w3g-links.py page.html another.html
     python3 scripts/fetch-w3g-links.py --urls urls.txt --out corpus/map-replays
     python3 scripts/fetch-w3g-links.py page.html --delay 1.0
 

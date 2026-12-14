@@ -45,8 +45,9 @@ node --import tsx scripts/inspect-player.mts corpus/replays/xxx.w3g --race N --u
 | `fetch-war3-data.py` | 下载各版本原版游戏数据（SLK + 字符串 + func）到 `corpus/war3-data/` | 1.24.4 / 1.27.1 / 1.30.4 / 1.32.8 / 3.0 五份 |
 | `war3-data-to-json.py` | SLK + 字符串 + func → 一个 JSON（单位 / 技能 / 科技 / 物品，按 FourCC 索引） | `corpus/war3-data/<版本>/war3-data.json` |
 | `gen-gamedata-md.py` | 用游戏数据生成 `reference/gamedata.md`，并回写 `knowledge.md` 里的生成块 | 暗夜科技前置 / 单位数值 / 科技造价 / 对手前置 / 跨版本变化 |
+| `sync-names.mts` | 给语料里出现但没中文名的 id 补官方 zhCN 译名（`--apply` 写进 `src/ids.ts`） | 建议列表 / 写入条数 |
+| `check-data-model.mts` | 数据模型体检：事件 id 的中文名覆盖率与官方数据一致性、TS 模型字段覆盖、war3-data.json 不变量 | 终端报告 |
 | `check-names.py` | 校对 `src/ids.ts` 的中文名与官方数据、检查 `src/war3data.ts` 分类集合 | 终端报告；`--markdown reference/names.md` 生成对照表 |
-| `fetch-liquipedia.py` | 抓 Liquipedia 基础页面（单位 / 英雄 / 建筑 / 技能 / 物品 / 地图）并结构化成 JSON | `reference/liquipedia/<分类>.json` + `index.json`；HTML 缓存放 `corpus/liquipedia/html` |
 
 ## 原版游戏数据（推荐）
 
@@ -60,20 +61,6 @@ python3 scripts/war3-data-to-json.py --summary   # 转 JSON 并打印样例
 
 用途：核验补丁改动（见 `reference/patches.md` 第 11 节）、补全 `src/ids.ts` 的名称、查各版本科技前置。
 ⚠️ 这些是暴雪的游戏数据文件，只放 `corpus/`（已 gitignore），不要提交进仓库。
-
-## Liquipedia 基础数据
-
-```bash
-python3 scripts/fetch-liquipedia.py --all              # 全分类（默认 3 页/秒，硬上限 10）
-python3 scripts/fetch-liquipedia.py --categories Category:Units --offline   # 只用缓存
-```
-
-每个分类一个 JSON：`{ meta, pages: { "<标题>": { title, url, kind, race, infobox, headings, text, links } } }`。
-`kind` = `entity`（有 infobox 的单位 / 英雄 / 建筑 / 技能 / 物品）或 `article`（普通条目）。
-infobox 的数值行会带语义字段，例如 Cost → `fields: { gold, lumber, buildTime, food }`。
-
-⚠️ Liquipedia 服务条款不允许爬虫，被限流会返回 429 并临时封 IP；官方支持的方式是带 API key 的 API。
-抓到的内容是 CC BY-SA，入库或再分发必须署名并保留同类许可。
 
 ## 排除规则（与 `src/gates.ts` 保持一致）
 
