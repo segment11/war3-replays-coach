@@ -15,7 +15,7 @@ import {
   distinctHeroSummons,
   expansionOrders,
   firstOrderMs,
-} from "./wc3data.js";
+} from "./war3data.js";
 
 export interface KeyMetrics {
   durationMs: number;

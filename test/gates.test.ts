@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { evaluateGates, renderGateTable } from "../src/gates.js";
 import { keyMetrics } from "../src/metrics.js";
-import { distinctHeroSummons } from "../src/wc3data.js";
+import { distinctHeroSummons } from "../src/war3data.js";
 import { loadReplay } from "../src/replay.js";
 
 const gateOf = (results: ReturnType<typeof evaluateGates>, gate: string) =>

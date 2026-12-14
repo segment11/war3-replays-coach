@@ -65,7 +65,7 @@ test("问题归一化：默认值、截断、去重、上限", () => {
 });
 
 test("回答落盘与读回", async () => {
-  const dir = await mkdtemp(path.join(os.tmpdir(), "wc3-coach-ask-"));
+  const dir = await mkdtemp(path.join(os.tmpdir(), "war3-coach-ask-"));
   try {
     const file = path.join(dir, "nested", "answers.json");
     assert.deepEqual(await loadAskState(file), createAskState());

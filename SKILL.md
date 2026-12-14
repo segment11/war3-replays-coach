@@ -1,9 +1,9 @@
 ---
-name: wc3-replay-review
+name: war3-replay-review
 description: Use when reviewing a Warcraft III (.w3g) replay after a match — build-order timing, tech path, opponent route, item pacing, gate/benchmark checks — or when comparing several replays or summarizing recurring mistakes across games.
 ---
 
-# WC3 Replay Review
+# War3 Replay Review
 
 ## Overview
 

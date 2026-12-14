@@ -1,5 +1,5 @@
 {
-  "name": "wc3-coach",
+  "name": "war3-coach",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "msedge-tts": "^2.1.1",
     "w3gjs": "^4.3.0"
   },
   "devDependencies": {

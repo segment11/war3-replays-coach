@@ -1,4 +1,4 @@
-/** 跨模块共用的 WC3 实体分类（按 FourCC），避免各模块各写一份导致漂移 */
+/** 跨模块共用的 War3 实体分类（按 FourCC），避免各模块各写一份导致漂移 */
 
 export const TIER2_IDS = new Set(["hkee", "etoa", "ostr", "unp1"]);
 export const TIER3_IDS = new Set(["hcas", "etoe", "ofrt", "unp2"]);

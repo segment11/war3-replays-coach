@@ -1,4 +1,4 @@
-# wc3-coach 使用与提示词手册
+# war3-coach 使用与提示词手册
 
 > 这个工具只做**录像复盘分析**，不做实时对局教练。
 > 输入是打完的 `.w3g`，输出是复盘报告、跨局画像和物品参考表。
@@ -6,7 +6,7 @@
 ## 0. 准备
 
 ```bash
-cd wc3-coach
+cd war3-coach
 npm install
 
 export LLM_PROVIDER=dashscope        # 或 minimax

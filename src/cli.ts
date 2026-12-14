@@ -43,7 +43,7 @@ interface Args {
   flags: Record<string, string | boolean>;
 }
 
-const HELP = `wc3-coach — Warcraft III 1v1 录像复盘分析
+const HELP = `war3-coach — Warcraft III 1v1 录像复盘分析
 
 只做录像分析，不做实时对局教练。
 

@@ -7,7 +7,7 @@ import {
   WORKER_IDS,
   distinctHeroSummons,
   expansionOrders,
-} from "./wc3data.js";
+} from "./war3data.js";
 
 export type ScoutPhaseId = "opening" | "tier2" | "tier3" | "mid";
 

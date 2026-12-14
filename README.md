@@ -67,8 +67,8 @@ replays/                 9 局暗夜 vs 非暗夜样本（4 胜 5 负）+ 1 局�
 把整个目录复制或软链到 agent 的 skills 目录：
 
 ```bash
-ln -s ~/ws/war3-replays-coach ~/.claude/skills/wc3-replay-review
-# 或 ~/.agents/skills/wc3-replay-review
+ln -s ~/ws/war3-replays-coach ~/.claude/skills/war3-replay-review
+# 或 ~/.agents/skills/war3-replay-review
 ```
 
 ## 数据边界（重要）
