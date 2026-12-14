@@ -8,13 +8,22 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import time
 
 
 def gh(*args: str):
-    r = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=120)
-    if r.returncode != 0:
-        return None, r.stderr.strip()[:200]
-    return json.loads(r.stdout), None
+    last = ""
+    for attempt in range(4):
+        r = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=180)
+        if r.returncode == 0:
+            try:
+                return json.loads(r.stdout), None
+            except json.JSONDecodeError as ex:
+                last = f"JSON 解析失败: {ex}"
+        else:
+            last = r.stderr.strip()[:200]
+        time.sleep(2 * (attempt + 1))
+    return None, last
 
 
 def list_replays(repo: str, max_nodes: int = 4000) -> tuple[list[dict], str | None]:
