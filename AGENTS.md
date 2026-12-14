@@ -44,6 +44,7 @@ npm run coach -- db     [--reset]
 | `reference/knowledge.md` | **单一事实来源**：门槛定义、基准表、证据表、待验证问题、修订记录 |
 | `reference/patches.md` | 各版本平衡改动清单 + 对 timing / 门槛的影响判断（版本分组依据） |
 | `reference/names.md` | `src/ids.ts` 中文名与官方译名的对照表（`scripts/check-names.py` 生成） |
+| `reference/gamedata.md` | 各版本单位数值 / 科技造价 / 科技前置（`scripts/gen-gamedata-md.py` 生成） |
 | `SKILL.md` / `PROMPTS.md` | skill 主文件 / 给人用的提示词手册 |
 | `test/` | 36 个测试（门槛、侦察、物品、db、健壮性、知识库结构） |
 | `scripts/` | 语料工具：下载录像、全量扫描、门槛分布统计、单局订单核对（见 `scripts/README.md`） |

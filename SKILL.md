@@ -102,6 +102,7 @@ opponent data (fog view). `dump` / `stats` / `items` / `db` are read-only except
 ## Files
 
 - `reference/knowledge.md` — gates, benchmarks, race notes, evidence tables, open questions
+- `reference/gamedata.md` — per-version unit stats, upgrade costs and tech requirements (generated from the official game data)
 - `PROMPTS.md` — user-facing prompt templates for the `ask` mode and for auditing
 - `src/` — CLI implementation (`dump`, `gates`, `metrics`, `items`, `scout`, `db`)
 - `analysis/` — generated reports and `<slug>.review-answers.json` (asked questions + player answers)
