@@ -56,6 +56,7 @@ npm run coach -- db     --reset                            # 查看 / 清空本�
 SKILL.md                 skill 主文件（工作流 + 硬规则 + 常见错误）
 reference/knowledge.md   门槛定义、基准表、证据表、待验证问题（单一事实来源）
 reference/samples.json   9 局样本的 sha1，用于循环性警告
+reference/patches.md     各版本平衡改动 + 对 timing / 门槛的影响（版本分组依据）
 PROMPTS.md               给人用的提示词手册
 AGENTS.md                给 AI agent 的操作手册（硬规则、常见坑、改门槛流程）
 SUMMARY.md               构建者视角总结（设计决策、证据、被数据纠正的判断、下一步）

@@ -13,6 +13,9 @@
 ## 流程
 
 ```bash
+# 0. 找录像源：某个仓库里到底有多少 .w3g（GitHub 大仓库的 recursive tree 会被截断）
+python3 scripts/list-repo-replays.py owner/name
+
 # 1. 下载公开录像（默认 7 个仓库，按 sha1 去重）
 python3 scripts/fetch-replays.py
 #    -> corpus/replays/<owner>__<repo>/*.w3g + corpus/replays/manifest.json
@@ -37,6 +40,7 @@ node --import tsx scripts/inspect-player.mts corpus/replays/xxx.w3g --race N --u
 | `scan-replays.mts` | 逐个 `loadReplay`，记录失败原因与解析告警 | `corpus/scan.json`；终端给版本分布、失败与不完整清单 |
 | `gate-stats.mts` | 对 1v1 局跑 `buildDump`，聚合门槛状态 | 各门槛 pass/warn/fail/na、timing 中位数、祭坛→英雄间隔、分矿塔统计 |
 | `inspect-player.mts` | 单局订单明细 | 按种类分组的订单首末时间与次数、完整事件流 |
+| `list-repo-replays.py` | 深度列某个 GitHub 仓库里的 `.w3g`（处理 recursive tree 被截断） | 每个仓库的文件数、总体积、前 15 个路径 |
 
 ## 排除规则（与 `src/gates.ts` 保持一致）
 

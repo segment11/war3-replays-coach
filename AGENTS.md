@@ -42,13 +42,14 @@ npm run coach -- db     [--reset]
 | `src/cli.ts` | 命令入口、参数解析、追问交互 |
 | `src/knowledge.ts` | 读取 `reference/knowledge.md` 并按 `[prompt]` / `[review]` 段切分 |
 | `reference/knowledge.md` | **单一事实来源**：门槛定义、基准表、证据表、待验证问题、修订记录 |
+| `reference/patches.md` | 各版本平衡改动清单 + 对 timing / 门槛的影响判断（版本分组依据） |
 | `SKILL.md` / `PROMPTS.md` | skill 主文件 / 给人用的提示词手册 |
 | `test/` | 36 个测试（门槛、侦察、物品、db、健壮性、知识库结构） |
 | `scripts/` | 语料工具：下载录像、全量扫描、门槛分布统计、单局订单核对（见 `scripts/README.md`） |
 
 ## 硬规则
 
-1. **阈值只在 `src/gates.ts` 改**，而且必须同步 `reference/knowledge.md` 的「暗夜门槛速查」+「门槛与口径备注」+「暗夜 1v1 门槛清单（定义与证据）」+ 修订记录，然后 `npm test`。两边不一致时以代码为准，但知识库会误导 agent。
+1. **阈值只在 `src/gates.ts` 改**，而且必须同步 `reference/knowledge.md` 的「暗夜门槛速查」+「门槛与口径备注」+「暗夜 1v1 门槛清单（定义与证据）」+ 修订记录，然后 `npm test`。两边不一致时以代码为准，但知识库会误导 agent。改阈值前先看 `reference/patches.md`：1.30 科技树、1.35 祭坛降价、2.0.3 穿甲削弱这类改动会让 timing 整体漂移。
 2. **`dump` 必须保持无 LLM、纯确定性**。任何新增字段都要能从录像数据直接算出来。
 3. **不要编造录像里没有的数据**：金钱、木材、人口、兵力、战损、战斗结果、单位位置。报告里涉及这些的因果必须标「推测」。
 4. **生成物不进仓库**：`node_modules/`、`data/`、`analysis/` 已在 `.gitignore`；`.w3g` 是二进制，`.gitattributes` 已标 `binary`（防 Windows CRLF 改坏）。

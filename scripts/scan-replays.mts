@@ -40,6 +40,7 @@ interface ScanRow {
   ok: boolean;
   error?: string;
   version?: string;
+  buildNumber?: number;
   map?: string;
   minutes?: number;
   matchup?: string;
@@ -62,6 +63,7 @@ for (const file of files) {
       file,
       ok: true,
       version: replay.meta.version,
+      buildNumber: replay.meta.buildNumber,
       map: replay.meta.map,
       minutes: +(replay.meta.durationMs / 60000).toFixed(1),
       matchup: replay.meta.matchup,
