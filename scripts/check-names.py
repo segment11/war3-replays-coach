@@ -152,12 +152,13 @@ def main() -> int:
 
     if args.markdown:
         en: dict[str, str] = {}
-        en_path = DATA_ROOT / "3.0" / "war3-data.json"
-        if en_path.exists():
-            data = json.loads(en_path.read_text(encoding="utf-8"))
-            for kind in ("units", "abilities", "upgrades", "items"):
-                for uid, entity in data[kind].items():
-                    en[uid] = entity.get("name")
+        for ver in ("3.0", "1.27.1"):
+            en_path = DATA_ROOT / ver / "war3-data.json"
+            if en_path.exists():
+                data = json.loads(en_path.read_text(encoding="utf-8"))
+                for kind in ("units", "abilities", "upgrades", "items"):
+                    for uid, entity in data[kind].items():
+                        en.setdefault(f"{ver}:{uid}", entity.get("name"))
         old: dict[str, str] = {}
         old_path = DATA_ROOT / "1.24.4" / "war3-data.json"
         if old_path.exists():
@@ -169,16 +170,19 @@ def main() -> int:
         lines = [
             "# 名称对照表",
             "",
-            f"由 `scripts/check-names.py --markdown` 生成。主名以 1.32.8 官方译名为准（`src/ids.ts` 的 ZH）；",
-            "「旧名 / 别名」是社区叫法与 1.24 官方译名，`src/ids.ts` 的 `aliasesOf()` 可取。",
+            "由 `scripts/check-names.py --markdown` 生成。",
+            "**基准是 1.27（经典时代）**：1.24–1.28 同一平衡环境，经典客户端显示的是 1.24.4 译名；",
+            "`src/ids.ts` 的主名用 1.32.8 官方译名（现代客户端），旧名 / 社区叫法在 `aliasesOf()`。",
             "",
-            "| id | 主名（官方 1.32.8） | 旧名 / 别名 | 官方 1.24.4 | 官方 enUS(3.0) | 类型 | 与主名一致性 |",
+            "| id | 1.27 基准译名（1.24.4） | 主名（1.32.8 官方） | 旧名 / 别名 | enUS(1.27.1) | enUS(3.0) | 类型 |",
             "|---|---|---|---|---|---|---|",
         ]
         for uid, ours in sorted(zh.items()):
             entry = official.get(uid)
             if not entry:
-                lines.append(f"| `{uid}` | {ours} | {'、'.join(aliases.get(uid, [])) or '—'} | — | {en.get(uid, '—')} | — | 官方 {version} 数据无此 id |")
+                lines.append(
+                f"| `{uid}` | — | {ours} | {'、'.join(aliases.get(uid, [])) or '—'} | {en.get(f'1.27.1:{uid}', '—')} | {en.get(f'3.0:{uid}', '—')} | — | 官方 {version} 数据无此 id |"
+            )
                 continue
             name = str(entry["name"])
             if ours == name:
@@ -192,7 +196,8 @@ def main() -> int:
             else:
                 diff = "社区译名"
             lines.append(
-                f"| `{uid}` | {ours} | {'、'.join(aliases.get(uid, [])) or '—'} | {old.get(uid, '—')} | {en.get(uid, '—')} | {entry['kind']} | {diff} |"
+                f"| `{uid}` | {old.get(uid, '—')} | {ours} | {'、'.join(aliases.get(uid, [])) or '—'} | "
+                f"{en.get(f'1.27.1:{uid}', '—')} | {en.get(f'3.0:{uid}', '—')} | {entry['kind']} |"
             )
         Path(args.markdown).write_text("\n".join(lines) + "\n", encoding="utf-8")
         print(f"已写入 {args.markdown}")

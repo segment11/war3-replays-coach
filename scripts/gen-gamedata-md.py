@@ -21,7 +21,8 @@ DATA = ROOT / "corpus/war3-data"
 OUT = ROOT / "reference/gamedata.md"
 KNOWLEDGE = ROOT / "reference/knowledge.md"
 VERSIONS = ["1.24.4", "1.27.1", "1.30.4", "1.32.8", "3.0"]
-BASE = "1.32.8"  # 数值表以它为准
+BASE = "1.24.4"  # 1.24–1.28 是同一平衡环境，1.24.4 有 zhCN 名称，用它当基准
+MODERN = "3.0"  # 用来看「相对基准变了什么」
 
 BEGIN = "<!-- BEGIN GENERATED: gamedata -->"
 END = "<!-- END GENERATED: gamedata -->"
@@ -111,13 +112,14 @@ def name_of(data: dict, uid: str) -> str:
 def main() -> int:
     data = load()
     versions = [v for v in VERSIONS if v in data]
-    base = BASE if BASE in data else versions[-1]
+    base = BASE if BASE in data else versions[0]
+    modern = MODERN if MODERN in data else versions[-1]
 
     lines: list[str] = [
         "# 游戏数据速查（自动生成）",
         "",
         "由 `scripts/gen-gamedata-md.py` 生成，数据来自原版 SLK（`corpus/war3-data/<版本>/war3-data.json`）。",
-        f"可用版本：{' / '.join(versions)}；数值表以 **{base}** 为准，其余版本只标差异。",
+        f"可用版本：{' / '.join(versions)}；数值表以 **{base}（= 1.27 经典基准，1.24–1.28 同一平衡环境）** 为准，其余版本只标差异。",
         "id 是 FourCC；前置写的是 `*func.txt` 里的 `Requires`。",
         "",
         "## 1. 暗夜科技前置（各版本）",
@@ -135,7 +137,7 @@ def main() -> int:
 
     lines += [
         "",
-        f"## 2. 暗夜单位 / 建筑数值（{base}）",
+        f"## 2. 暗夜单位 / 建筑数值（{base} = 1.27 基准）",
         "",
         "| id | 名称 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 伤害 | 射程 | 攻速(s) | 移速 | 与其他版本的差异 |",
         "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
@@ -162,7 +164,7 @@ def main() -> int:
 
     lines += [
         "",
-        f"## 3. 暗夜科技（{base}）",
+        f"## 3. 暗夜科技（{base} = 1.27 基准）",
         "",
         "| id | 名称 | 金 | 木 | 研究(s) | 等级 | 前置 |",
         "|---|---|---|---|---|---|---|",
@@ -179,7 +181,7 @@ def main() -> int:
 
     lines += [
         "",
-        f"## 4. 对手二本 / 三本与关键兵种前置（{base}）",
+        f"## 4. 对手二本 / 三本与关键兵种前置（{base} = 1.27 基准）",
         "",
         "| id | 名称 | 前置 |",
         "|---|---|---|",
@@ -205,7 +207,29 @@ def main() -> int:
                 changes.append(
                     f"- `{uid}` {ent['name']} 的{label}: " + "，".join(f"{v}={fmt(values[v])}" for v in versions)
                 )
-    lines += ["", "## 5. 自动检出的跨版本数值变化", "", *(changes or ["（无）"]), ""]
+    if "1.27.1" in data and base == "1.24.4":
+        verify: list[str] = []
+        for uid in NE_UNITS + NE_UPGRADES + OPPONENT_KEY:
+            ent = entity(data["1.27.1"], uid)
+            if not ent:
+                continue
+            for key, label in fields:
+                a_val, b_val = stat(data[base], uid, key), stat(data["1.27.1"], uid, key)
+                if a_val != b_val:
+                    verify.append(f"- `{uid}` {name_of(data[base], uid)} 的{label}: {fmt(a_val)} → {fmt(b_val)}")
+        lines += [
+            "",
+            "## 5. 核验：1.24.4 → 1.27.1（验证「1.24–1.28 无平衡改动」）",
+            "",
+            *(verify or ["（无差异）"]),
+            "",
+            "## 6. 自动检出的跨版本数值变化",
+            "",
+            *(changes or ["（无）"]),
+            "",
+        ]
+    else:
+        lines += ["", "## 5. 自动检出的跨版本数值变化", "", *(changes or ["（无）"]), ""]
 
     OUT.write_text("\n".join(lines), encoding="utf-8")
     print(f"已写入 {OUT}（{len(lines)} 行）")
@@ -213,7 +237,7 @@ def main() -> int:
     # ---- knowledge.md 的紧凑摘要 ----
     summary: list[str] = [
         BEGIN,
-        f"数值以 {base} 官方数据为准，完整各版本表见 `reference/gamedata.md`。",
+        f"数值以 {base}（= 1.27 经典基准）为权威，完整各版本表见 `reference/gamedata.md`。",
         "",
         "| 单位 | 金/木 | 口粮 | 建造 | HP |",
         "|---|---|---|---|---|",
@@ -232,14 +256,13 @@ def main() -> int:
         f"- 奇美拉栖木：{requires(data[base], 'edos')}；知识古树：{requires(data[base], 'eaoe')}；风之古树：{requires(data[base], 'eaow')}",
         f"- 升级月刃：{requires(data[base], 'Remg')}；哨兵：{requires(data[base], 'Resc')}；守护古树：{requires(data[base], 'etrp')}",
     ]
-    older = versions[0]
     diffs = []
     for uid in ("edos", "Remg", "Resc", "Reht", "Reuv"):
-        old_req, new_req = requires(data[older], uid), requires(data[base], uid)
-        if old_req != new_req and "n/a" not in old_req:
-            diffs.append(f"- {name_of(data[base], uid)}：{older} 需要 {old_req} → {base} 需要 {new_req}")
+        base_req, modern_req = requires(data[base], uid), requires(data[modern], uid)
+        if base_req != modern_req and "n/a" not in modern_req:
+            diffs.append(f"- {name_of(data[base], uid)}：1.27 基准需要 {base_req} → {modern} 需要 {modern_req}")
     if diffs:
-        summary += ["", "跨版本前置变化（复盘老录像时注意）：", *diffs]
+        summary += ["", f"相对 1.27 基准的前置变化（{modern}）：", *diffs]
     summary.append(END)
     block = "\n".join(summary)
 

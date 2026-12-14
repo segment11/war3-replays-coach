@@ -4,6 +4,10 @@ An AI-agent skill that turns your Warcraft III replays into actionable post-game
 
 只做**录像复盘**：输入打完的 `.w3g`，输出复盘报告、跨局画像和物品参考表。不做实时对局教练。
 
+## 基准版本
+
+知识库以 **1.27（经典时代）** 为基准：1.24–1.28 是同一个平衡环境，门槛、基准表与战术都按它写；1.29 之后的版本按 `reference/patches.md` 的偏离速查叠加。
+
 ## 它怎么工作
 
 **脚本算，agent 写。** 确定性部分（解析录像、门槛判定、关键 timing、对手状态、物品时间线）由 CLI 完成；

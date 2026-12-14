@@ -41,7 +41,7 @@ npm run coach -- db     [--reset]
 | `src/db.ts` | SQLite 持久化、历史画像、门槛结果、指纹去重 |
 | `src/cli.ts` | 命令入口、参数解析、追问交互 |
 | `src/knowledge.ts` | 读取 `reference/knowledge.md` 并按 `[prompt]` / `[review]` 段切分 |
-| `reference/README.md` | 知识文档索引（先看这个） |
+| `reference/README.md` | 知识文档索引（先看这个）；**文档基准版本是 1.27**，1.29 之后按 `patches.md` 的偏离表叠加 |
 | `reference/knowledge.md` | **单一事实来源**：门槛定义、基准表、证据表、待验证问题、修订记录 |
 | `reference/patches.md` | 各版本平衡改动清单 + 对 timing / 门槛的影响判断（版本分组依据） |
 | `reference/names.md` | `src/ids.ts` 中文名与官方译名的对照表（`scripts/check-names.py` 生成） |
