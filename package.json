@@ -1,0 +1,21 @@
+{
+  "name": "wc3-coach",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Warcraft III 1v1 录像复盘分析：解析 .w3g，输出门槛判定、关键 timing、侦察窗口真值、物品节奏与跨局画像（也可作为 AI agent skill 使用）",
+  "scripts": {
+    "coach": "tsx src/cli.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "msedge-tts": "^2.1.1",
+    "w3gjs": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

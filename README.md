@@ -1,0 +1,101 @@
+# war3-replays-coach
+
+An AI-agent skill that turns your Warcraft III replays into actionable post-game analysis.
+
+只做**录像复盘**：输入打完的 `.w3g`，输出复盘报告、跨局画像和物品参考表。不做实时对局教练。
+
+## 它怎么工作
+
+**脚本算，agent 写。** 确定性部分（解析录像、门槛判定、关键 timing、对手状态、物品时间线）由 CLI 完成；
+判断部分（报告怎么写、哪三条最该改、问哪几个澄清问题）由 AI agent 读 `SKILL.md` + `reference/knowledge.md` 完成。
+
+```
+replays/xxx.w3g ──► npm run coach -- dump ──► 门槛表 / timing / 侦察窗口真值 / 物品时间线
+                                                   │
+                          SKILL.md + reference/knowledge.md ──► agent 写复盘报告
+```
+
+## 快速开始
+
+```bash
+npm install                      # Node 22+
+```
+
+**交给 AI agent（推荐）**
+
+```
+请按 SKILL.md 复盘 replays/xxx.w3g，我方是暗夜（名字含 Trunks）
+```
+
+**自己跑**
+
+```bash
+npm run coach -- dump   replays/xxx.w3g --players          # 先看玩家列表
+npm run coach -- dump   replays/xxx.w3g --me Trunks        # 无 LLM，输出全部复盘素材
+npm run coach -- stats  --race N --last 20                 # 跨局画像
+npm run coach -- items  replays --race N                   # 物品节奏参考表
+npm run coach -- review replays/xxx.w3g --me Trunks        # 内置 LLM 一次性生成报告（fallback）
+npm run coach -- db     --reset                            # 查看 / 清空本地数据库
+```
+
+`dump` / `stats` / `items` / `db` 不需要 API key；`review` / `batch` / `ask` 会调 LLM，需要设置
+`LLM_PROVIDER`（`dashscope` 或 `minimax`）与对应的 `DASHSCOPE_API_KEY` / `MINIMAX_API_KEY`。
+
+## 报告内容
+
+1. **本局结论** — 胜负关键，不确定的因果标注「推测」
+2. **门槛自检** — G1-G10 由代码判定（`src/gates.ts`），agent 原样照抄并解释
+3. **最该改的 3 条** — `触发时间 → 当时应该做什么`
+4. **侦察窗口与对手路线** — 每个窗口对手的真实状态 → 路线 → 当时该做什么
+5. **物品节奏** — 对比样本基准
+6. **可复用知识** — 「如果看到 X，就做 Y，最晚 Z」
+
+## 目录
+
+```
+SKILL.md                 skill 主文件（工作流 + 硬规则 + 常见错误）
+reference/knowledge.md   门槛定义、基准表、证据表、待验证问题（单一事实来源）
+reference/samples.json   9 局样本的 sha1，用于循环性警告
+PROMPTS.md               给人用的提示词手册
+src/                     CLI 实现：replay / gates / metrics / items / scout / db / dump
+test/                    31 个测试
+replays/                 9 局暗夜 vs 非暗夜样本（4 胜 5 负）+ 1 局测试用
+```
+
+## 作为 skill 安装
+
+把整个目录复制或软链到 agent 的 skills 目录：
+
+```bash
+ln -s ~/ws/war3-replays-coach ~/.claude/skills/wc3-replay-review
+# 或 ~/.agents/skills/wc3-replay-review
+```
+
+## 数据边界（重要）
+
+录像里**有**：订单时间线（建造 / 训练 / 科技 / 物品 / 英雄召唤 / 学技能 / 取消复活）、聊天、APM、胜负。
+
+录像里**没有**：金钱、木材、人口、兵力、战损、单位位置、战斗结果、掉落表、物品栏。
+所以本工具只分析建造顺序、timing、科技路线、英雄加点、物品节奏与操作结构；涉及经济与战况的结论必须标注「推测」。
+
+门槛清单目前只对暗夜（Night Elf）生效，其他种族判为「不适用」。
+
+## 开发
+
+```bash
+npm test            # 31 个测试
+npm run typecheck   # tsc --noEmit
+```
+
+改门槛阈值时，`src/gates.ts` 与 `reference/knowledge.md` 的「门槛与口径备注」要一起改。
+
+## 样本录像来源
+
+`replays/` 里的对局来自 [PBug90/w3gjs](https://github.com/PBug90/w3gjs) 的公开测试录像（1.26-2.0 时代），
+对手包含 Changer、FoCuS、DeMusliM、Moon 等选手。样本只有 9 局，门槛与基准都只是假设，欢迎用你自己的对局验证。
+
+## 已知限制
+
+- 练级路线、宝物刷新 / 掉落表需要地图数据（营地坐标、掉落表），尚未接入
+- 资源（金币 / 木材）参考无法从录像获得，只能做订单投入结构
+- 物品订单无法区分「购买」与「使用」

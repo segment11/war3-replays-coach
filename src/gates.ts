@@ -1,0 +1,256 @@
+import { fmtTime } from "./ids.js";
+import type { PlayerInfo, Replay } from "./types.js";
+import {
+  KEY_UNIT_IDS,
+  NE_COMBAT_UPGRADE_IDS,
+  NE_TECH_UNIT_NAMES,
+  SUPPLY_IDS,
+  TECH_BUILDING_IDS,
+  TIER2_IDS,
+  TIER3_IDS,
+  TOWER_IDS,
+  WORKER_IDS,
+  distinctHeroSummons,
+  expansionOrders,
+} from "./wc3data.js";
+
+export type GateStatus = "pass" | "fail" | "warn" | "na";
+
+export interface GateResult {
+  gate: string;
+  status: GateStatus;
+  evidence: string;
+}
+
+const MIN = 60_000;
+
+/**
+ * 暗夜 1v1 门槛清单的**代码判定**。
+ * 门槛由订单数据直接算，不交给模型打分——模型知道胜负，打分会有系统性偏差。
+ * 判定规则与 reference/knowledge.md 的「暗夜 1v1 门槛清单」一一对应；改阈值时两边一起改。
+ */
+export function evaluateGates(replay: Replay, me: PlayerInfo, hideOpponent = false): GateResult[] {
+  if (me.race !== "N") return [];
+
+  const mine = replay.events.filter((e) => e.playerId === me.id);
+  const opponent = replay.players.find((p) => p.team !== me.team);
+  const theirs = opponent && !hideOpponent ? replay.events.filter((e) => e.playerId === opponent.id) : [];
+  const duration = replay.meta.durationMs;
+
+  const firstBuilding = (events: typeof mine, ids: Set<string>): number | undefined =>
+    events.find((e) => e.kind === "building" && ids.has(e.id))?.ms;
+  const countBuildings = (events: typeof mine, ids: Set<string>, untilMs = Number.MAX_SAFE_INTEGER): number =>
+    events.filter((e) => e.kind === "building" && ids.has(e.id) && e.ms <= untilMs).length;
+
+  const heroEvents = distinctHeroSummons(mine, me.id);
+  const tier2Ms = firstBuilding(mine, TIER2_IDS);
+  const tier3Ms = firstBuilding(mine, TIER3_IDS);
+  const altarMs = firstBuilding(mine, new Set(["eate"]));
+  const techUnits = mine.filter((e) => e.kind === "unit" && NE_TECH_UNIT_NAMES.has(e.name));
+  const firstTechUnit = techUnits[0];
+  const techUnitKinds = new Set(techUnits.map((e) => e.name));
+  const upgrades = mine.filter((e) => e.kind === "upgrade" && NE_COMBAT_UPGRADE_IDS.has(e.id));
+  const supplyOrders = mine.filter((e) => e.kind === "building" && SUPPLY_IDS.has(e.id));
+  const expansions = expansionOrders(mine, me.id);
+  const armyOrders = mine.filter((e) => e.kind === "unit" && !WORKER_IDS.has(e.id));
+
+  const results: GateResult[] = [];
+
+  // G1 英雄召唤 ≤ 01:15（祭坛 ≤ 00:10）
+  if (heroEvents.length === 0) {
+    results.push({ gate: "G1", status: duration >= 90_000 ? "fail" : "na", evidence: "全程无英雄召唤订单" });
+  } else {
+    const summon = heroEvents[0].ms;
+    const status: GateStatus = summon <= 75_000 ? "pass" : summon <= 105_000 ? "warn" : "fail";
+    results.push({
+      gate: "G1",
+      status,
+      evidence: `祭坛 ${altarMs !== undefined ? fmtTime(altarMs) : "未见"}，英雄召唤 ${fmtTime(summon)}（门槛 ≤01:15）`,
+    });
+  }
+
+  // G2 二本 ≤ 04:30
+  if (tier2Ms === undefined) {
+    results.push({
+      gate: "G2",
+      status: duration >= 270_000 ? "fail" : "na",
+      evidence: `全程无二本订单（对局 ${fmtTime(duration)}）`,
+    });
+  } else {
+    const status: GateStatus = tier2Ms <= 270_000 ? "pass" : tier2Ms <= 330_000 ? "warn" : "fail";
+    results.push({ gate: "G2", status, evidence: `二本 ${fmtTime(tier2Ms)}（门槛 ≤04:30）` });
+  }
+
+  // G3 首个科技兵 ≤ 07:30
+  if (!firstTechUnit) {
+    results.push({
+      gate: "G3",
+      status: duration >= 450_000 ? "fail" : "na",
+      evidence: `全程无科技兵订单（对局 ${fmtTime(duration)}）`,
+    });
+  } else {
+    const status: GateStatus = firstTechUnit.ms <= 450_000 ? "pass" : firstTechUnit.ms <= 540_000 ? "warn" : "fail";
+    results.push({
+      gate: "G3",
+      status,
+      evidence: `首个科技兵 ${firstTechUnit.name} ${fmtTime(firstTechUnit.ms)}（门槛 ≤07:30）`,
+    });
+  }
+
+  // G4 至少 2 种科技兵
+  if (techUnitKinds.size === 0) {
+    results.push({ gate: "G4", status: duration >= 450_000 ? "fail" : "na", evidence: "科技兵种类 0" });
+  } else {
+    results.push({
+      gate: "G4",
+      status: techUnitKinds.size >= 2 ? "pass" : "warn",
+      evidence: `科技兵 ${techUnitKinds.size} 种: ${[...techUnitKinds].join("、")}`,
+    });
+  }
+
+  // G5 对手二本 / 三本（必需）或关键兵种（辅助）出现后 90 秒内有针对性应对
+  const tierTriggers = [
+    { label: "二本", ms: firstBuilding(theirs, TIER2_IDS) },
+    { label: "三本", ms: firstBuilding(theirs, TIER3_IDS) },
+  ].filter((t): t is { label: string; ms: number } => t.ms !== undefined);
+  const unitTriggers: { label: string; ms: number }[] = [];
+  for (const event of theirs) {
+    if (event.kind !== "unit" || !KEY_UNIT_IDS.has(event.id)) continue;
+    if (unitTriggers.some((t) => t.label === event.name)) continue;
+    unitTriggers.push({ label: event.name, ms: event.ms });
+    if (unitTriggers.length >= 3) break;
+  }
+  if (tierTriggers.length === 0 && unitTriggers.length === 0) {
+    results.push({ gate: "G5", status: "na", evidence: "对手全程未升二本 / 三本，也无关键兵种订单" });
+  } else {
+    const isResponse = (e: (typeof mine)[number]): boolean =>
+      (e.kind === "building" && TECH_BUILDING_IDS.has(e.id)) ||
+      (e.kind === "unit" && NE_TECH_UNIT_NAMES.has(e.name)) ||
+      (e.kind === "upgrade" && NE_COMBAT_UPGRADE_IDS.has(e.id));
+    const describe = (trigger: { label: string; ms: number }, kind: string): { ok: boolean; text: string } => {
+      const response = mine.find((e) => e.ms >= trigger.ms && e.ms <= trigger.ms + 90_000 && isResponse(e));
+      return {
+        ok: response !== undefined,
+        text: response
+          ? `对手${kind}${trigger.label} ${fmtTime(trigger.ms)} → 我方 ${fmtTime(response.ms)} ${response.name}`
+          : `对手${kind}${trigger.label} ${fmtTime(trigger.ms)} → 90 秒内无科技建筑 / 科技兵 / 攻防科技应对`,
+      };
+    };
+    const tierResults = tierTriggers.map((t) => describe(t, ""));
+    const unitResults = unitTriggers.map((t) => describe(t, "关键兵种 "));
+    const tierMissed = tierResults.filter((r) => !r.ok).length;
+    const unitMissed = unitResults.filter((r) => !r.ok).length;
+    const status: GateStatus =
+      tierMissed > 0 ? "fail" : unitMissed > 0 ? "warn" : "pass";
+    results.push({
+      gate: "G5",
+      status,
+      evidence: [...tierResults, ...unitResults].map((r) => r.text).join("；"),
+    });
+  }
+
+  // G6 二本后 3 分钟内具备产能 / 科技建筑
+  if (tier2Ms === undefined) {
+    results.push({ gate: "G6", status: "na", evidence: "未升二本，该门槛不适用" });
+  } else {
+    const techBuilding = mine.find((e) => e.kind === "building" && TECH_BUILDING_IDS.has(e.id));
+    if (!techBuilding) {
+      results.push({ gate: "G6", status: "fail", evidence: `二本 ${fmtTime(tier2Ms)}，全程无猎手大厅 / 知识古树 / 风之古树` });
+    } else {
+      const gap = techBuilding.ms - tier2Ms;
+      const status: GateStatus = gap <= 180_000 ? "pass" : gap <= 300_000 ? "warn" : "fail";
+      results.push({
+        gate: "G6",
+        status,
+        evidence:
+          gap >= 0
+            ? `二本 ${fmtTime(tier2Ms)} → ${techBuilding.name} ${fmtTime(techBuilding.ms)}（+${Math.round(gap / 1000)}s，门槛 ≤180s）`
+            : `${techBuilding.name} ${fmtTime(techBuilding.ms)} 早于二本 ${fmtTime(tier2Ms)}，已具备`,
+      });
+    }
+  }
+
+  // G7 第二英雄 ≤ 06:00
+  if (heroEvents.length < 2) {
+    results.push({
+      gate: "G7",
+      status: duration >= 360_000 ? "fail" : "na",
+      evidence: `全程只有 ${heroEvents.length} 个英雄（对局 ${fmtTime(duration)}）`,
+    });
+  } else {
+    const second = heroEvents[1].ms;
+    const status: GateStatus = second <= 360_000 ? "pass" : second <= 480_000 ? "warn" : "fail";
+    results.push({ gate: "G7", status, evidence: `第二英雄 ${heroEvents[1].name} ${fmtTime(second)}（门槛 ≤06:00）` });
+  }
+
+  // G8 开矿三件套：兵 + 井 + 至少 1 座远古守护者
+  if (expansions.length === 0) {
+    results.push({ gate: "G8", status: "na", evidence: "全程未开矿" });
+  } else {
+    const details: string[] = [];
+    let ok = 0;
+    for (const expansion of expansions) {
+      const wells = countBuildings(mine, SUPPLY_IDS, expansion.ms);
+      const army = armyOrders.filter((e) => e.ms <= expansion.ms).length;
+      const tower = mine.find(
+        (e) => e.kind === "building" && TOWER_IDS.has(e.id) && e.ms <= expansion.ms + 60_000,
+      );
+      const good = wells >= 3 && army >= 6 && tower !== undefined;
+      if (good) ok += 1;
+      details.push(
+        `分矿 ${fmtTime(expansion.ms)}: 井${wells} 兵力订单${army} 塔${tower ? fmtTime(tower.ms) : "无"}${good ? "" : "（缺件）"}`,
+      );
+    }
+    results.push({
+      gate: "G8",
+      status: ok === expansions.length ? "pass" : ok > 0 ? "warn" : "fail",
+      evidence: details.join("；"),
+    });
+  }
+
+  // G9 08:00 前开始 ≥1 项攻防科技
+  if (upgrades.length === 0) {
+    results.push({
+      gate: "G9",
+      status: duration >= 480_000 ? "fail" : "na",
+      evidence: `全程无科技研究订单（对局 ${fmtTime(duration)}）`,
+    });
+  } else {
+    const first = upgrades[0];
+    const status: GateStatus = first.ms <= 480_000 ? "pass" : first.ms <= 600_000 ? "warn" : "fail";
+    results.push({
+      gate: "G9",
+      status,
+      evidence: `首项科技 ${first.name} ${fmtTime(first.ms)}（门槛 ≤08:00）`,
+    });
+  }
+
+  // G10 全程井 ≥5（8:00 前 ≥3）
+  const wellsTotal = supplyOrders.length;
+  const wellsBy8 = supplyOrders.filter((e) => e.ms <= 8 * MIN).length;
+  const totalOk = wellsTotal >= 5;
+  const earlyOk = wellsBy8 >= 3;
+  results.push({
+    gate: "G10",
+    status: totalOk && earlyOk ? "pass" : totalOk || earlyOk ? "warn" : "fail",
+    evidence: `井 全程${wellsTotal}（门槛 ≥5），8:00 前 ${wellsBy8}（门槛 ≥3）`,
+  });
+
+  // 三本信息只作为补充，不设门槛
+  if (tier3Ms !== undefined) {
+    results.push({ gate: "INFO", status: "na", evidence: `三本 ${fmtTime(tier3Ms)}` });
+  }
+
+  return results.filter((r) => r.gate !== "INFO");
+}
+
+const ICON: Record<GateStatus, string> = { pass: "✅", fail: "❌", warn: "⚠️", na: "不适用" };
+
+export function renderGateTable(results: GateResult[]): string {
+  if (results.length === 0) return "（该种族暂无门槛清单）";
+  const lines = ["| 门槛 | 结果 | 证据 |", "|---|---|---|"];
+  for (const result of results) {
+    lines.push(`| ${result.gate} | ${ICON[result.status]} | ${result.evidence} |`);
+  }
+  return lines.join("\n");
+}

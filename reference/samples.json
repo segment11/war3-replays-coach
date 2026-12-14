@@ -1,0 +1,50 @@
+{
+  "note": "知识库 9 局样本的指纹；dump 用它判断被复盘的对局是否就是样本之一（循环引用）",
+  "samples": [
+    {
+      "sha1": "afcc4b43263c93f22b8cc8d572112552727933b9",
+      "file": "ne-loss_vs-human_changer_concealedhill.w3g",
+      "label": "负 vs Human Changer"
+    },
+    {
+      "sha1": "ada93f155160f052316ed822b09f9c0cb85d9f18",
+      "file": "ne-loss_vs-human_demuslim_lastrefuge.w3g",
+      "label": "负 vs Human DeMusliM"
+    },
+    {
+      "sha1": "841a2be0542f479498ff797cca6a21a9f4f427bf",
+      "file": "ne-loss_vs-orc_focus_hammerfall.w3g",
+      "label": "负 vs Orc FoCuS"
+    },
+    {
+      "sha1": "08d0c2c01448af2f0d74a8101117c9efc6c9d71a",
+      "file": "ne-loss_vs-undead_lastrefuge.w3g",
+      "label": "负 vs Undead LexBG"
+    },
+    {
+      "sha1": "022b7f9119d2a2d448788a0885b52ed0877880f4",
+      "file": "ne-win_vs-human_cechi_autumnleaves.w3g",
+      "label": "胜 vs Human anXieTy"
+    },
+    {
+      "sha1": "8f8a88784d4aa0639ec3c70948a0785180f2bc1e",
+      "file": "ne-win_vs-human_changer_springtime.w3g",
+      "label": "胜 vs Human Changer"
+    },
+    {
+      "sha1": "58813e42871dbac30f6ea74d32dd6a74bc487626",
+      "file": "ne-win_vs-orc_moonbg_concealedhill.w3g",
+      "label": "胜 vs Orc NightSix"
+    },
+    {
+      "sha1": "acbe54581db30bd7038910b398ed356c780f2a51",
+      "file": "ne-win_vs-undead_lastrefuge.w3g",
+      "label": "胜 vs Undead Wartoni"
+    },
+    {
+      "sha1": "800356a82d370b6534625f2557088427c948ffce",
+      "file": "wan_vs_trunks.w3g",
+      "label": "负 vs Undead WaN"
+    }
+  ]
+}
