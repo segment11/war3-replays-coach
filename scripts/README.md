@@ -43,6 +43,7 @@ node --import tsx scripts/inspect-player.mts corpus/replays/xxx.w3g --race N --u
 | `list-repo-replays.py` | 深度列某个 GitHub 仓库里的 `.w3g`（处理 recursive tree 被截断） | 每个仓库的文件数、总体积、前 15 个路径 |
 | `fetch-war3-data.py` | 下载各版本原版游戏数据（SLK + 字符串 + func）到 `corpus/war3-data/` | 1.24.4 / 1.27.1 / 1.30.4 / 1.32.8 / 3.0 五份 |
 | `war3-data-to-json.py` | SLK + 字符串 + func → 一个 JSON（单位 / 技能 / 科技 / 物品，按 FourCC 索引） | `corpus/war3-data/<版本>/war3-data.json` |
+| `check-names.py` | 校对 `src/ids.ts` 的中文名与官方数据、检查 `src/war3data.ts` 分类集合 | 终端报告；`--markdown reference/names.md` 生成对照表 |
 | `fetch-liquipedia.py` | 抓 Liquipedia 基础页面（单位 / 英雄 / 建筑 / 技能 / 物品 / 地图）并结构化成 JSON | `reference/liquipedia/<分类>.json` + `index.json`；HTML 缓存放 `corpus/liquipedia/html` |
 
 ## 原版游戏数据（推荐）
