@@ -1,0 +1,58 @@
+# scripts/ — 语料分析与门槛重校工具
+
+门槛阈值不是拍脑袋定的，是用一批公开录像统计出来的。这套脚本让「下载 → 扫描 → 统计 → 核对」可以复现。
+
+**录像本身不进仓库**（体积大、来源各异），下载到 `corpus/`（已在 `.gitignore`）。
+
+## 依赖
+
+- Node ≥ 22.5（`node:sqlite`），仓库已 `npm install`
+- `python3` + `curl` + `gh` CLI（已登录，`gh auth status`）—— 只有下载需要
+- 代理走环境变量 `HTTPS_PROXY` / `https_proxy`（没设就直连）
+
+## 流程
+
+```bash
+# 1. 下载公开录像（默认 7 个仓库，按 sha1 去重）
+python3 scripts/fetch-replays.py
+#    -> corpus/replays/<owner>__<repo>/*.w3g + corpus/replays/manifest.json
+
+# 2. 全量扫描：解析成功/失败、解析告警、版本、是否 1v1、指纹
+node --import tsx scripts/scan-replays.mts
+#    -> corpus/scan.json
+
+# 3. 门槛分布 + timing 中位数（默认暗夜 N 的 1v1）
+node --import tsx scripts/gate-stats.mts
+#    -> corpus/gate-stats.json
+
+# 4. 核对单局：某个玩家的全部订单
+node --import tsx scripts/inspect-player.mts corpus/replays/xxx.w3g --race N --until 3
+```
+
+## 各脚本输出什么
+
+| 脚本 | 用途 | 关键输出 |
+|---|---|---|
+| `fetch-replays.py` | 列 GitHub 文件树 → 并行下载 → sha1 去重 | `corpus/replays/`、`manifest.json` |
+| `scan-replays.mts` | 逐个 `loadReplay`，记录失败原因与解析告警 | `corpus/scan.json`；终端给版本分布、失败与不完整清单 |
+| `gate-stats.mts` | 对 1v1 局跑 `buildDump`，聚合门槛状态 | 各门槛 pass/warn/fail/na、timing 中位数、祭坛→英雄间隔、分矿塔统计 |
+| `inspect-player.mts` | 单局订单明细 | 按种类分组的订单首末时间与次数、完整事件流 |
+
+## 排除规则（与 `src/gates.ts` 保持一致）
+
+`gate-stats.mts` 会跳过：解析失败、**解析不完整**（`hasUnreliableData`）、非 1v1、**指纹重复**（同一局多个文件）、没有该种族玩家。跳过原因会打印出来，方便核对「是不是漏掉了本该统计的局」。
+
+## 复现 v8 门槛重校
+
+`reference/knowledge.md` v8 的阈值（G1 祭坛 ≤00:15 + 间隔 ≤90s、G3 ≤08:00、G5 状态判定、G7 ≤06:30、G8 塔降为加分）来自这样一次统计：
+
+- 语料 145 个文件，136 解析成功、6 抛错、5 有解析告警
+- 含暗夜 1v1 共 44 局，剔除 3 局解析不完整 → 41 局
+- 关键数字：祭坛→英雄间隔全部 60-70s（中位 63s）；首个科技兵中位 07:35；第二英雄中位 06:08；47 次分矿里 39 次无塔
+
+重新跑一遍就能验证这些数字是否还成立（w3gjs 升级或仓库内容变化都会让数字漂移）。
+
+## 注意
+
+- `gate-stats.mts` 的门槛状态来自 `src/gates.ts`，**不要在脚本里另写一套判定**，否则统计和实际报告会对不上。
+- 语料里的版本从 1.01 到 3.00 都有，混着职业对局、w3arena 天梯和现代天梯；统计时留意 `--race` 和版本分布，必要时按版本分组。
