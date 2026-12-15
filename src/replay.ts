@@ -73,7 +73,14 @@ const targetOf = (action: Action): [number, number] | undefined => {
   return Array.isArray(target) ? target : undefined;
 };
 
-/** 同一建筑在短时间内、相近位置重复下单视为重复点击（w3gjs 会把两次点击都记成订单） */
+/**
+ * 同一建筑在短时间内、几乎同一落点重复下单视为重复点击（w3gjs 会把两次点击都记成订单）。
+ *
+ * 判重条件刻意收紧成「落点距离 <100 单位且间隔 ≤10 秒」：
+ * 不能只按距离判重——人口建筑（井 / 兽栏 / 地穴 / 农舍）经常紧贴着摆，中心间距只有 150-200 单位，
+ * 早先的规则（<200 单位、不限时间）会把一排井合并成一座，导致井数、口粮上限、G8 / G10 全部偏低
+ * （实测 Moon vs Lyn 那局 4 口井被合并成 2 口，对手 6 个兽栏被合并成 4 个）。
+ */
 export const dedupeBuildings = (events: GameEvent[]): GameEvent[] => {
   const lastByPlayer = new Map<number, GameEvent[]>();
   const out: GameEvent[] = [];
@@ -85,13 +92,13 @@ export const dedupeBuildings = (events: GameEvent[]): GameEvent[] => {
     const previous = lastByPlayer.get(event.playerId) ?? [];
     const duplicate = previous.some((prev) => {
       if (prev.id !== event.id) return false;
+      const gap = Math.abs(event.ms - prev.ms);
       const distance =
         prev.pos && event.pos ? Math.hypot(prev.pos[0] - event.pos[0], prev.pos[1] - event.pos[1]) : null;
-      // 真正的落位订单（0x11）落在同一处（<200 单位）视为重复下单，不限时间
-      if (prev.placed && event.placed && distance !== null && distance < 200) return true;
-      if (event.ms - prev.ms > 3000) return false;
-      if (distance === null) return event.ms - prev.ms < 1200;
-      return distance < 400;
+      // 无落点的订单（升本 / 变身）: 1.2 秒内重复 = 重复点击
+      if (distance === null) return gap < 1200;
+      // 有落点的订单: 同一落点（<100 单位）且 10 秒内重复 = 重复点击
+      return distance < 100 && gap <= 10_000;
     });
     if (duplicate) continue;
     previous.push(event);

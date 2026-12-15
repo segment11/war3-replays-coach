@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import W3GReplay from "w3gjs";
 import { classify, decodeOrderId, fmtTime, heroName, nameOf, raceName } from "../src/ids.js";
@@ -76,10 +76,10 @@ test("建筑重复点击去重", async () => {
       const a = buildings[i];
       const b = buildings[j];
       if (a.playerId !== b.playerId || a.id !== b.id) continue;
-      if (b.ms - a.ms > 3000) continue;
+      if (b.ms - a.ms > 10_000) continue;
       if (!a.pos || !b.pos) continue;
       const distance = Math.hypot(a.pos[0] - b.pos[0], a.pos[1] - b.pos[1]);
-      assert.ok(distance >= 400, `重复建筑订单未去重: ${a.id} @ ${a.ms} / ${b.ms}`);
+      assert.ok(distance >= 100, `重复建筑订单未去重: ${a.id} @ ${a.ms} / ${b.ms}`);
     }
   }
 });
@@ -114,16 +114,35 @@ test("完整时间线包含双方与英雄信息", async () => {
   assert.doesNotMatch(fog, /=== 对手/);
 });
 
-test("建筑去重规则：同落点重复下单合并，异地建筑保留", () => {
-  const base = { playerId: 1, kind: "building" as const, id: "uzig", name: "通灵塔" };
+test("建筑去重规则：同一落点短时间重复下单合并，贴着摆的人口建筑保留", () => {
+  const base = { playerId: 1, kind: "building" as const, id: "emow", name: "月亮井" };
   const events = [
     { ...base, ms: 1000, pos: [0, 0] as [number, number], placed: true },
-    { ...base, ms: 61_000, pos: [100, 50] as [number, number], placed: true }, // 同落点，1 分钟后重下 → 合并
-    { ...base, ms: 62_000, pos: [900, 900] as [number, number], placed: true }, // 异地 → 保留
-    { ...base, ms: 200_000, pos: [900, 900] as [number, number], placed: true }, // 同落点再重下 → 合并
+    { ...base, ms: 2000, pos: [10, 10] as [number, number], placed: true }, // 同落点 1 秒后重下 → 合并
+    { ...base, ms: 61_000, pos: [0, 192] as [number, number], placed: true }, // 贴着摆的井（192 单位）→ 保留
+    { ...base, ms: 62_000, pos: [192, 0] as [number, number], placed: true }, // 另一口井 → 保留
+    { ...base, ms: 200_000, pos: [0, 0] as [number, number], placed: true }, // 同落点但 3 分钟后（重建）→ 保留
     { ...base, ms: 300_000 }, // 无坐标、无 placed → 保留
     { ...base, ms: 301_000 }, // 1 秒内无坐标重复 → 合并
   ];
   const kept = dedupeBuildings(events);
-  assert.deepEqual(kept.map((e) => e.ms), [1000, 62_000, 300_000]);
+  assert.deepEqual(kept.map((e) => e.ms), [1000, 61_000, 62_000, 200_000, 300_000]);
+});
+
+test("人口建筑不会被去重合并掉（回归：旧规则把紧贴着摆的农舍 / 井 / 兽栏合并）", async () => {
+  const SUPPLY = new Set(["hhou", "emow", "otrb", "uzig"]);
+  for (const file of readdirSync("replays").filter((f) => f.endsWith(".w3g")).sort()) {
+    const path = `replays/${file}`;
+    const replay = await loadReplay(path);
+    const parser = new W3GReplay();
+    await parser.parse(readFileSync(path));
+    for (const raw of Object.values(parser.players) as any[]) {
+      const rawCount = (raw.buildings?.order ?? []).filter((o: any) => SUPPLY.has(o.id)).length;
+      const ours = replay.events.filter(
+        (e) => e.kind === "building" && e.playerId === raw.id && SUPPLY.has(e.id),
+      ).length;
+      // 只允许合并掉「同一落点 10 秒内重复点击」的那一两座，不能把一排建筑合并掉
+      assert.ok(rawCount - ours <= 1, `${file} ${raw.name}: w3gjs ${rawCount} 座人口建筑，我们只剩 ${ours} 座`);
+    }
+  }
 });
