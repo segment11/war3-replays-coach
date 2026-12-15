@@ -16,7 +16,7 @@ Not for live-match coaching: input is always a finished replay.
 
 ## Prerequisites
 
-Node 22+. In the skill directory run `npm install` once (skip if `node_modules` already
+Node ≥ 22.5 (`node:sqlite`). In the skill directory run `npm install` once (skip if `node_modules` already
 exists). No API key needed for `dump` / `stats` / `items` / `db`; the `review` / `ask`
 fallback commands call an LLM and need one.
 
