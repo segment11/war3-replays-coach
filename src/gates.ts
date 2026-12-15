@@ -34,7 +34,10 @@ const G2_PASS = 270_000;
 const G2_WARN = 330_000;
 const G3_PASS = 480_000;
 const G3_WARN = 570_000;
-const G5_WINDOW = 90_000;
+/** G5：90 秒内应对算及时（✅），90–180 秒算偏慢（⚠️），180 秒内完全没有才判 ❌。
+ *  1,096 局 1.27 基准样本里，被判「90 秒内没应对」的触发有 81% 在 180 秒内补上了科技（中位延迟 149s）。 */
+const G5_FAST = 90_000;
+const G5_WINDOW = 180_000;
 const G6_PASS = 180_000;
 const G6_WARN = 300_000;
 const G7_PASS = 390_000;
@@ -182,31 +185,30 @@ export function evaluateGates(replay: Replay, me: PlayerInfo, hideOpponent = fal
       (e.kind === "building" && TECH_BUILDING_IDS.has(e.id)) ||
       (e.kind === "unit" && NE_TECH_UNIT_IDS.has(e.id)) ||
       (e.kind === "upgrade" && NE_COMBAT_UPGRADE_IDS.has(e.id));
-    const describe = (trigger: { label: string; ms: number }, kind: string): { ok: boolean; text: string } => {
-      const response = mine.find((e) => e.ms >= trigger.ms && e.ms <= trigger.ms + G5_WINDOW && isResponse(e));
+    type TriggerVerdict = { level: "ok" | "late" | "missed"; text: string };
+    const describe = (trigger: { label: string; ms: number }, kind: string): TriggerVerdict => {
+      const head = `对手${kind}${trigger.label} ${fmtTime(trigger.ms)}`;
+      const response = mine.find((e) => e.ms >= trigger.ms && e.ms <= trigger.ms + G5_FAST && isResponse(e));
       if (response) {
-        return {
-          ok: true,
-          text: `对手${kind}${trigger.label} ${fmtTime(trigger.ms)} → 我方 ${fmtTime(response.ms)} ${response.name}`,
-        };
+        return { level: "ok", text: `${head} → 我方 ${fmtTime(response.ms)} ${response.name}` };
       }
       const already = mine.find((e) => e.ms <= trigger.ms && isResponse(e));
       if (already) {
-        return {
-          ok: true,
-          text: `对手${kind}${trigger.label} ${fmtTime(trigger.ms)} → 我方已具备 ${already.name} ${fmtTime(already.ms)}`,
-        };
+        return { level: "ok", text: `${head} → 我方已具备 ${already.name} ${fmtTime(already.ms)}` };
       }
-      return {
-        ok: false,
-        text: `对手${kind}${trigger.label} ${fmtTime(trigger.ms)} → 90 秒内无科技建筑 / 科技兵 / 攻防科技应对`,
-      };
+      const slow = mine.find((e) => e.ms > trigger.ms + G5_FAST && e.ms <= trigger.ms + G5_WINDOW && isResponse(e));
+      if (slow) {
+        const gap = Math.round((slow.ms - trigger.ms) / 1000);
+        return { level: "late", text: `${head} → 我方 ${fmtTime(slow.ms)} 才补 ${slow.name}（+${gap}s，门槛 ≤90s）` };
+      }
+      return { level: "missed", text: `${head} → 180 秒内无科技建筑 / 科技兵 / 攻防科技应对` };
     };
     const tierResults = tierTriggers.map((t) => describe(t, ""));
     const unitResults = unitTriggers.map((t) => describe(t, "关键兵种 "));
-    const tierMissed = tierResults.filter((r) => !r.ok).length;
-    const unitMissed = unitResults.filter((r) => !r.ok).length;
-    const status: GateStatus = tierMissed > 0 ? "fail" : unitMissed > 0 ? "warn" : "pass";
+    const tierMissed = tierResults.filter((r) => r.level === "missed").length;
+    const tierLate = tierResults.filter((r) => r.level === "late").length;
+    const unitNotOk = unitResults.filter((r) => r.level !== "ok").length;
+    const status: GateStatus = tierMissed > 0 ? "fail" : tierLate > 0 || unitNotOk > 0 ? "warn" : "pass";
     results.push({
       gate: "G5",
       status,
