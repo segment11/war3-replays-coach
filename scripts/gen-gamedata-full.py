@@ -419,7 +419,45 @@ def main() -> int:
             )
     lines.append("")
 
-    lines += ["## 9. 其他版本相对 1.27 的差异", ""]
+    # 人口与维护费
+    lines += ["## 9. 人口与维护费", "", "### 9.1 提供口粮的建筑（数据）", "",
+              "| id | 名称 | 族 | 金 | 木 | 建造(s) | 提供口粮 |", "|---|---|---|---|---|---|---|"]
+    race_prefix = {"h": "人类", "o": "兽族", "u": "亡灵", "e": "暗夜"}
+    for uid, ent in sorted(base["units"].items()):
+        fp = str(ent.get("stats", {}).get("foodProvided") or "").strip()
+        if not fp.isdigit() or int(fp) <= 0:
+            continue
+        race = race_prefix.get(uid[0].lower())
+        if not race:
+            continue
+        lines.append(
+            f"| `{uid}` | {display_name(base, zh, uid)} | {race} | {clean(stat(ent, 'goldcost'))} | {clean(stat(ent, 'lumbercost'))} | "
+            f"{clean(stat(ent, 'buildTime'))} | +{fp} |"
+        )
+    lines += [
+        "",
+        "### 9.2 维护费（upkeep）规则",
+        "",
+        "> 手册值：维护费是**引擎常量**，不在 SLK 数据里，无法用游戏数据核对。",
+        "",
+        "| 当前口粮 | 档位 | 金币税率 | 实际到手 |",
+        "|---|---|---|---|",
+        "| 0-50 | 无维护费 | 0% | 100% |",
+        "| 51-80 | 低维护费 | 30% | 70% |",
+        "| 81-100 | 高维护费 | 60% | 40% |",
+        "",
+        "- 税只扣**金币收入**（采金、击杀野怪、卖物品等），不扣木材。",
+        "- 农民交一趟 10 金：51-80 口粮时到手 7 金，81-100 口粮时到手 4 金。",
+        "- 3.0 起兽族要塞 `ostr` 的口粮由 10 改为 11（版本差异见下一节）。",
+        "",
+        "### 9.3 复盘口径",
+        "",
+        "- 录像里**没有阵亡事件**，所以「累计单位口粮」只会偏高（1.27 语料 3,204 个玩家样本里有 2,631 人累计口粮超过口粮上限）。",
+        "- 判断「是不是刻意控人口」要看**口粮上限曲线**（人口建筑订单累加），它才是玩家的主动决策。",
+        "",
+    ]
+
+    lines += ["## 10. 其他版本相对 1.27 的差异", ""]
     for version in OTHERS:
         if (DATA / version / "war3-data.json").exists():
             lines += diff_section(base, load(version), version)
