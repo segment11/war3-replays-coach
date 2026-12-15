@@ -143,13 +143,17 @@ def main() -> int:
             return original, dest, None, "exists"
         for attempt in range(3):
             ok, status, _ = curl(url, dest=dest, timeout=args.timeout)
-            if ok and os.path.exists(dest) and os.path.getsize(dest) > 1000:
-                with open(dest, "rb") as f:
-                    head = f.read(32)  # 魔数 "Warcraft III recorded game" 有 26 字节，读 24 会截断
-                # 存档站有时会返回 HTML 错误页，录像文件头必须是 "Warcraft III recorded game"
-                if head.startswith(b"Warcraft III recorded game"):
-                    return original, dest, url, "ok"
-                break  # 拿到的是错误页，重试没有意义
+            try:
+                if ok and os.path.exists(dest) and os.path.getsize(dest) > 1000:
+                    with open(dest, "rb") as f:
+                        head = f.read(32)  # 魔数 "Warcraft III recorded game" 有 26 字节，读 24 会截断
+                    # 存档站有时会返回 HTML 错误页，录像文件头必须是 "Warcraft III recorded game"
+                    if head.startswith(b"Warcraft III recorded game"):
+                        return original, dest, url, "ok"
+                    break  # 拿到的是错误页，重试没有意义
+            except FileNotFoundError:
+                # 同一个 ReplayID 可能对应多条存档 URL，另一个线程已经处理并删掉了同名文件
+                return original, dest, url, "exists"
             if status == "404":
                 break  # 这个时间戳没有存档，重试也没有意义
             time.sleep(2 * (attempt + 1))
@@ -166,7 +170,11 @@ def main() -> int:
             if status == "exists":
                 dup += 1
                 continue
-            digest = sha1_file(dest)
+            try:
+                digest = sha1_file(dest)
+            except FileNotFoundError:
+                dup += 1
+                continue
             if digest in existing:
                 os.remove(dest)
                 dup += 1
