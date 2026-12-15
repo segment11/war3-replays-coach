@@ -17,6 +17,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,6 +36,22 @@ TIER_CHAIN = {
     "nightelf": ["etol", "etoa", "etoe"],
 }
 
+EFFECT_ZH = {
+    "radl": "攻击伤害衰减", "rart": "护甲类型", "rasd": "溅射距离", "rasr": "溅射半径",
+    "ratc": "攻击目标数", "ratd": "攻击骰子", "ratr": "射程", "rats": "攻速",
+    "ratx": "攻击伤害", "raud": "光环范围", "rent": "缠绕金矿量", "renw": "启用武器",
+    "rhpo": "生命%", "rhpr": "生命回复", "rhpx": "生命", "rlev": "技能等级",
+    "rlum": "伐木量", "rman": "法力%", "rmin": "采金量", "rmnr": "法力回复",
+    "rmnx": "法力", "rmov": "移速%", "rmvx": "移速", "rrai": "亡灵持续时间",
+    "rroo": "根着地武器", "rsig": "视野", "rspi": "尖刺伤害", "rtma": "科技上限",
+    "ruro": "根着地武器",
+    "rarm": "护甲（每级 +defUp）",
+    "rauv": "未知效果（rauv）",
+}
+WORKERS = ["hpea", "opeo", "uaco", "ewsp"]
+HARVEST_IDS = {"Ahar", "Awha", "Aaha", "ANha", "Ahrl", "Ahr2", "Ahr3"}
+GOLD_MINE_ABILITIES = ["Agld", "Aegm", "Abgm"]
+
 UNIT_FIELDS = [
     ("goldcost", "金"),
     ("lumbercost", "木"),
@@ -42,6 +59,7 @@ UNIT_FIELDS = [
     ("bldtm", "建造(s)"),
     ("HP", "HP"),
     ("def", "护甲"),
+    ("defUp", "护甲/级"),
     ("defType", "护甲类型"),
     ("mindmg1", "最小伤害"),
     ("maxdmg1", "最大伤害"),
@@ -62,6 +80,53 @@ UPGRADE_FIELDS = [
 
 def load(version: str) -> dict:
     return json.loads((DATA / version / "war3-data.json").read_text(encoding="utf-8"))
+
+
+def effect_legend() -> dict[str, str]:
+    """升级效果 id → 含义（基准版本没有该文件时用 1.30.4 / 3.0 的，id 跨版本稳定）。"""
+    for version in [BASE, *OTHERS]:
+        path = DATA / version / "war3-data.json"
+        if not path.exists():
+            continue
+        rows = json.loads(path.read_text(encoding="utf-8")).get("effectLegend") or []
+        if rows:
+            return {row["effectID"]: str(row.get("comment") or "") for row in rows}
+    return {}
+
+
+def effects_text(raw: dict, legend: dict[str, str]) -> str:
+    parts: list[str] = []
+    for i in range(1, 6):
+        eid = raw.get(f"effect{i}")
+        if not eid or str(eid).strip() in ("_", "-", "", " - "):
+            continue
+        eid = str(eid).strip()
+        name = EFFECT_ZH.get(eid) or legend.get(eid) or eid
+        bits = []
+        for key, label in ((f"base{i}", "基础"), (f"mod{i}", "每级"), (f"code{i}", "代码")):
+            value = raw.get(key)
+            if value not in (None, "-", " - ", ""):
+                bits.append(f"{label} {clean(value)}")
+        parts.append(f"{name}({eid})" + ("：" + "，".join(bits) if bits else ""))
+    return "；".join(parts) or "—"
+
+
+def ability_line(ability: dict) -> str:
+    raw = ability.get("data") or {}
+    levels = int(clean(raw.get("levels")) or 1) if str(raw.get("levels", "")).strip().isdigit() else 1
+
+    def series(prefix: str, count: int = levels) -> str:
+        values = []
+        for i in range(1, count + 1):
+            value = raw.get(f"{prefix}{i}")
+            if value not in (None, "-", " - ", ""):
+                values.append(clean(value))
+        return "/".join(values) if values else "—"
+
+    return (
+        f"耗蓝 {series('Cost')}｜冷却 {series('Cool')}｜射程 {series('Rng')}｜持续 {series('Dur')}｜"
+        f"DataA {series('DataA')}｜DataB {series('DataB')}"
+    )
 
 
 def clean(value) -> str:
@@ -91,6 +156,20 @@ def trains(entity: dict) -> str:
     return "；".join(parts) if parts else "—"
 
 
+def entity(data: dict, uid: str) -> dict | None:
+    """在 units / abilities / upgrades / items 里找这个 id。"""
+    for kind in ("units", "abilities", "upgrades", "items"):
+        if uid in data.get(kind, {}):
+            return {"kind": kind, **data[kind][uid]}
+    return None
+
+
+def display_name(base: dict, zh: dict, uid: str, kind: str = "units") -> str:
+    entity = base.get(kind, {}).get(uid) or {}
+    zh_entity = zh.get(kind, {}).get(uid) or {}
+    return str(zh_entity.get("name") or entity.get("name") or uid)
+
+
 def is_hero(uid: str) -> bool:
     return uid[:1].isupper()
 
@@ -99,10 +178,14 @@ def stat(entity: dict, key: str):
     stats = entity.get("stats") or {}
     if key in stats:
         return stats[key]
-    return (entity.get("data") or {}).get(key)
+    for section in ("balance", "data", "ui"):
+        block = entity.get(section) or {}
+        if key in block:
+            return block[key]
+    return None
 
 
-def rows_for(base: dict, zh: dict, race: str):
+def rows_for(base: dict, zh: dict, race: str, legend: dict[str, str]):
     units = base["units"]
     zh_units = zh["units"]
     buildings, army, heroes = [], [], []
@@ -117,6 +200,13 @@ def rows_for(base: dict, zh: dict, race: str):
             "trains": trains(entity),
             "fields": {key: stat(entity, key) for key, _ in UNIT_FIELDS},
             "building": str(stat(entity, "isbldg")) == "1",
+            "attrs": (
+                f"力 {clean(stat(entity, 'STR'))}(+{clean(stat(entity, 'STRplus'))}) "
+                f"敏 {clean(stat(entity, 'AGI'))}(+{clean(stat(entity, 'AGIplus'))}) "
+                f"智 {clean(stat(entity, 'INT'))}(+{clean(stat(entity, 'INTplus'))}) "
+                f"主属性 {clean(stat(entity, 'Primary'))}"
+            ),
+            "skills": (entity.get("abilities") or {}).get("heroAbilList") or "",
         }
         if is_hero(uid):
             heroes.append(row)
@@ -135,6 +225,7 @@ def rows_for(base: dict, zh: dict, race: str):
                 "zh": zh["upgrades"].get(uid, {}).get("name", entity.get("name")),
                 "en": entity.get("name"),
                 "requires": requires(entity),
+                "effects": effects_text(raw, legend),
                 "fields": {key: raw.get(key) for key, _ in UPGRADE_FIELDS},
             }
         )
@@ -196,6 +287,7 @@ def diff_section(base: dict, other: dict, version: str) -> list[str]:
 def main() -> int:
     base = load(BASE)
     zh = load(ZH)
+    legend = effect_legend()
     lines: list[str] = [
         "# 四族基础数据全表（1.27 基准）",
         "",
@@ -227,14 +319,88 @@ def main() -> int:
     lines.append("")
 
     for race, label in RACES:
-        buildings, army, heroes, upgrades = rows_for(base, zh, race)
+        buildings, army, heroes, upgrades = rows_for(base, zh, race, legend)
         lines += [f"## {RACES.index((race, label)) + 1}. {label}", ""]
         lines += table("建筑", buildings, UNIT_FIELDS, [("requires", "前置"), ("trains", "训练/研究")])
         lines += table("单位", army, UNIT_FIELDS, [("requires", "前置")])
-        lines += table("英雄", heroes, UNIT_FIELDS, [("requires", "前置")])
-        lines += table("升级", upgrades, UPGRADE_FIELDS, [("requires", "前置")])
+        lines += table("英雄", heroes, UNIT_FIELDS, [("requires", "前置"), ("attrs", "属性")])
+        lines += table("升级", upgrades, UPGRADE_FIELDS, [("requires", "前置"), ("effects", "效果")])
 
-    lines += ["## 5. 其他版本相对 1.27 的差异", ""]
+    # 采集与经济参数
+    lines += ["## 5. 采集与经济参数", "", "工人与金矿的采集参数来自技能数据（`abilitydata.slk`）。字段语义是**推断**的：", ""]
+    lines += ["| 实体 | 技能 | 名称 | 参数 |", "|---|---|---|---|"]
+    for uid in WORKERS + GOLD_MINE_ABILITIES:
+        ent = entity(base, uid)
+        if not ent:
+            continue
+        if uid in WORKERS:
+            abil_list = [a.strip() for a in str((ent.get("abilities") or {}).get("abilList") or "").split(",") if a.strip()]
+            names = [display_name(base, zh, uid)]
+            for code in abil_list:
+                ability = base["abilities"].get(code)
+                if not ability:
+                    continue
+                raw = ability.get("data") or {}
+                if code not in HARVEST_IDS and not re.search(r"(?i)harvest|gather", str(ability.get("name", ""))):
+                    continue
+                lines.append(
+                    f"| {names[0]} | `{code}` | {ability.get('name')} | "
+                    f"持续 {clean(raw.get('Dur1'))}s｜DataA {clean(raw.get('DataA1'))}｜DataB {clean(raw.get('DataB1'))}｜DataC {clean(raw.get('DataC1'))} |"
+                )
+        else:
+            ability = base["abilities"].get(uid)
+            if ability:
+                raw = ability.get("data") or {}
+                lines.append(
+                    f"| 金矿 | `{uid}` | {ability.get('name')} | "
+                    f"DataA {clean(raw.get('DataA1'))}｜DataB {clean(raw.get('DataB1'))}｜DataC {clean(raw.get('DataC1'))}｜DataD {clean(raw.get('DataD1'))} |"
+                )
+    lines += [
+        "",
+        "推断口径：`Ahar`（农民 / 苦工）的 DataB=10、DataC=10 对应每趟 10 金 / 10 木；`Awha`（小精灵）是每 8 秒一趟、DataA=5；",
+        "`Agld` 的 DataA=12500 是金矿容量。伐木效率的**升级**效果见各族升级表的「效果」列（人族 `Rhlh` → `rlum` 伐木量 +10/级）。",
+        "",
+    ]
+
+    # 英雄技能
+    lines += ["## 6. 英雄技能", "", "| 英雄 | 技能 | 名称 | 每级参数 |", "|---|---|---|---|"]
+    for uid, ent in base["units"].items():
+        if not is_hero(uid) or ent.get("race") not in ("human", "orc", "undead", "nightelf", "creeps"):
+            continue
+        hero_name = display_name(base, zh, uid)
+        for code in [c.strip() for c in str((ent.get("abilities") or {}).get("heroAbilList") or "").split(",") if c.strip()]:
+            ability = base["abilities"].get(code)
+            if not ability:
+                continue
+            lines.append(f"| {hero_name} | `{code}` | {ability.get('name')} | {ability_line(ability)} |")
+    lines.append("")
+
+    # 商店物品
+    shops_of: dict[str, list[str]] = {}
+    for uid, ent in base["units"].items():
+        func = ent.get("func") or {}
+        items = []
+        for key in ("Makeitems", "Sellitems"):
+            value = func.get(key)
+            if value and value not in ("-", " - "):
+                items += [x.strip() for x in str(value).split(",") if x.strip()]
+        for item_id in items:
+            shops_of.setdefault(item_id, []).append(display_name(base, zh, uid))
+
+    lines += ["## 7. 物品（有售价的）", "", "| id | 名称 | 金 | 木 | 库存上限 | 补货(s) | 等级 | 类别 | 出售商店 |", "|---|---|---|---|---|---|---|---|---|"]
+    for uid, item in base["items"].items():
+        raw = item.get("data") or {}
+        gold = raw.get("goldcost")
+        if gold in (None, "-", " - ", 0, "0"):
+            continue
+        shops = "、".join(dict.fromkeys(shops_of.get(uid, []))) or "—"
+        lines.append(
+            f"| `{uid}` | {display_name(base, zh, uid, kind='items')} | {clean(gold)} | {clean(raw.get('lumbercost'))} | "
+            f"{clean(raw.get('stockMax'))} | {clean(raw.get('stockRegen'))} | {clean(raw.get('Level'))} | {clean(raw.get('class'))} | {shops} |"
+        )
+    lines.append("")
+
+    lines += ["## 8. 其他版本相对 1.27 的差异", ""]
     for version in OTHERS:
         if (DATA / version / "war3-data.json").exists():
             lines += diff_section(base, load(version), version)

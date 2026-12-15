@@ -27,6 +27,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import urllib.parse
 
 UA = "war3-replays-coach/0.1 (research; https://github.com/segment11/war3-replays-coach; dingyong87@163.com)"
@@ -90,15 +91,19 @@ DATA_FILES = [
     "itemdata.slk",
 ]
 # 描述列语义的元数据（可选）
-META_FILES = ["unitmetadata.slk", "abilitymetadata.slk", "upgrademetadata.slk"]
+META_FILES = ["unitmetadata.slk", "abilitymetadata.slk", "upgrademetadata.slk", "upgradeeffectmetadata.slk"]
 
 
 def gh(*args: str) -> str | None:
-    result = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=120)
-    if result.returncode != 0:
-        print(f"  gh 失败: {result.stderr.strip()[:160]}", file=sys.stderr)
-        return None
-    return result.stdout.strip()
+    last = ""
+    for attempt in range(4):
+        result = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=180)
+        if result.returncode == 0:
+            return result.stdout.strip()
+        last = result.stderr.strip()[:160]
+        time.sleep(2 * (attempt + 1))
+    print(f"  gh 失败: {last}", file=sys.stderr)
+    return None
 
 
 def list_dir(repo: str, branch: str, directory: str) -> dict[str, str]:

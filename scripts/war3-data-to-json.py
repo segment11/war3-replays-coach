@@ -295,7 +295,23 @@ def build_version(version_dir: str) -> dict:
             }
         return out
 
+    legend: list[dict] = []
+    legend_path = os.path.join(data_dir, "upgradeeffectmetadata.slk")
+    if os.path.exists(legend_path):
+        for row in parse_slk(legend_path):
+            if row.get("effectID"):
+                legend.append(
+                    {
+                        "effectID": row["effectID"],
+                        "comment": row.get("comment"),
+                        "dataType": row.get("dataType"),
+                        "field": row.get("ID"),
+                        "type": row.get("type"),
+                    }
+                )
+
     return {
+        "effectLegend": legend,
         "meta": {
             "version": os.path.basename(version_dir),
             "generatedAt": datetime.now(timezone.utc).isoformat(),

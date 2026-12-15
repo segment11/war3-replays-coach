@@ -14,7 +14,7 @@
 | `samples.json` | 9 局样本的 sha1，用于循环性警告 | 代码 | 手工 |
 | `patches.md` | 1.24 → 3.0.1 的平衡改动 + 对 timing / 门槛的影响 | 审阅者 / 玩家 | 手工；数值用 `gamedata.md` 核对 |
 | `gamedata.md` | 暗夜相关的数值速查（单位造价、科技前置、跨版本变化） | 审阅者 / agent | 生成：`python3 scripts/gen-gamedata-md.py` |
-| `gamedata-full.md` | 四族全部建筑 / 单位 / 英雄 / 升级的造价、时间、前置（1.27 基准 + 其他版本差异） | 审阅者 / 玩家 | 生成：`python3 scripts/gen-gamedata-full.py` |
+| `gamedata-full.md` | 四族全部建筑 / 单位 / 英雄 / 升级的造价、时间、护甲（含每级加成）、前置、升级效果、英雄技能、物品、采集参数（1.27 基准 + 其他版本差异） | 审阅者 / 玩家 | 生成：`python3 scripts/gen-gamedata-full.py` |
 | `tactics.md` | 暗夜对四族的战术手册（思路 / 节奏 / 版本地图 / 反制 / 复盘看什么） | 玩家 / agent | 手工；每条标 `[数据]` / `[语料]` / `[社区]` |
 | `names.md` | id ↔ 官方译名 / 旧名对照 | 开发者 | 生成：`python3 scripts/check-names.py --markdown reference/names.md` |
 

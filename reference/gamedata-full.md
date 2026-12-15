@@ -28,519 +28,1159 @@
 
 **建筑**（46 个）
 
-| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 | 训练/研究 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `halt` | 国王祭坛 | Altar of Kings | 180 | 50 | — | 60 | 900 | 5 | fort | — | — | — | — | — | — | Hamg,Hmkg,Hpal,Hblm |
-| `harm` | 车间 | Workshop | 140 | 140 | — | 60 | 1200 | 5 | fort | — | — | — | — | — | hkee,hbla | hgyr,hmtm,hmtt,hrtt；Rhgb,Rhfl,Rhrt,Rhfc,Rhfs |
-| `hars` | 神秘圣地 | Arcane Sanctum | 150 | 140 | — | 70 | 1050 | 5 | fort | — | — | — | — | — | hkee | hmpr,hsor,hspt；Rhpt,Rhst,Rhse,Rhss |
-| `hatw` | 神秘之塔 | Arcane Tower | 100 | 70 | — | 50 | 500 | 5 | large | 8 | 10 | 800 | 1 | — | — | — |
-| `hbar` | 兵营 | Barracks | 160 | 60 | — | 60 | 1500 | 5 | fort | — | — | — | — | — | — | hfoo,hrif,hkni；Rhde,Rhan,Rhri |
-| `hbla` | 铁匠铺 | Blacksmith | 140 | 60 | — | 70 | 1200 | 5 | fort | — | — | — | — | — | htow | Rhme,Rhar,Rhla,Rhra |
-| `hcas` | 城堡 | Castle | 1065 | 625 | — | 140 | 2500 | 5 | fort | — | — | — | — | — | halt | hpea；Rhpm |
-| `hctw` | 炮塔 | Cannon Tower | 200 | 120 | — | 75 | 600 | 5 | fort | 90 | 111 | 800 | 2.5 | — | harm | — |
-| `hgra` | 狮鹫笼 | Gryphon Aviary | 140 | 150 | — | 75 | 1200 | 5 | fort | — | — | — | — | — | hkee,hlum | hgry,hdhw；Rhhb,Rhcd |
-| `hgtw` | 防御塔 | Guard Tower | 100 | 70 | — | 50 | 500 | 5 | large | 23 | 27 | 700 | 0.9 | — | hlum | — |
-| `hhou` | 农场 | Farm | 80 | 20 | — | 35 | 500 | 5 | fort | — | — | — | — | — | — | — |
-| `hkee` | 主城 | Keep | 705 | 415 | — | 140 | 2000 | 5 | fort | — | — | — | — | — | — | hpea；Rhpm |
-| `hlum` | 伐木场 | Lumber Mill | 120 | 0 | — | 60 | 900 | 5 | fort | — | — | — | — | — | — | Rhac,Rhlh |
-| `hshy` | 人族船坞 | Human Shipyard | 50 | 0 | — | 60 | 1200 | 5 | fort | — | — | — | — | — | — | — |
-| `htow` | 城镇大厅 | Town Hall | 385 | 205 | — | 180 | 1500 | 5 | fort | — | — | — | — | — | — | hpea；Rhpm |
-| `hvlt` | 神秘藏宝室 | Arcane Vault | 130 | 30 | — | 60 | 485 | 5 | fort | — | — | — | 0 | — | — | — |
-| `hwtw` | 哨塔 | Scout Tower | 30 | 20 | — | 25 | 300 | 0 | small | — | — | — | — | — | — | — |
-| `ngwr` | 谷仓 | Grain Warehouse | 0 | 0 | — | 3 | 400 | 0 | fort | — | — | — | 0 | — | — | — |
-| `haro` | 神秘了望台 | Arcane Observatory | 240 | 100 | — | 80 | 1200 | 5 | fort | — | — | — | — | — | — | — |
-| `nbt1` | 巨石之塔 | Boulder Tower | 120 | 60 | — | 45 | 500 | 5 | fort | 90 | 111 | 800 | 2.5 | — | — | — |
-| `nbt2` | 高级巨石之塔 | Advanced Boulder Tower | 120 | 60 | — | 45 | 500 | 5 | fort | 90 | 111 | 800 | 2.5 | — | — | — |
-| `ndgt` | 达拉然守卫塔 | Dalaran Guard Tower | 120 | 60 | — | 45 | 500 | 5 | fort | 21 | 29 | 600 | 1 | — | — | — |
-| `ndt1` | 冰霜之塔 | Cold Tower | 120 | 60 | — | 45 | 500 | 5 | fort | 21 | 29 | 600 | 1 | — | — | — |
-| `ndt2` | 高级冰霜之塔 | Advanced Cold Tower | 120 | 60 | — | 45 | 500 | 5 | fort | 21 | 29 | 600 | 1 | — | — | — |
-| `nef0` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 500 | 1 | fort | — | — | — | 0 | — | — | — |
-| `nef1` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 500 | 1 | fort | — | — | — | 0 | — | — | — |
-| `nef2` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 500 | 1 | fort | — | — | — | 0 | — | — | — |
-| `nef3` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 500 | 1 | fort | — | — | — | 0 | — | — | — |
-| `nef4` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 500 | 1 | fort | — | — | — | 0 | — | — | — |
-| `nef5` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 500 | 1 | fort | — | — | — | 0 | — | — | — |
-| `nef6` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 500 | 1 | fort | — | — | — | 0 | — | — | — |
-| `nef7` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 500 | 1 | fort | — | — | — | 0 | — | — | — |
-| `nefm` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 400 | 5 | fort | — | — | — | 0 | — | — | — |
-| `negf` | 地怒之塔 | Earth-Fury Tower | 120 | 60 | — | 45 | 550 | 5 | fort | 21 | 29 | 600 | 1 | — | — | — |
-| `negm` | 天怒之塔 | Sky-Fury Tower | 120 | 60 | — | 45 | 450 | 5 | fort | 21 | 29 | 700 | 1.2 | — | — | — |
-| `negt` | 高等精灵防御塔 | High Elven Guard Tower | 120 | 60 | — | 45 | 500 | 5 | fort | 21 | 29 | 600 | 1 | — | — | — |
-| `net1` | 能量之塔 | Energy Tower | 120 | 60 | — | 45 | 500 | 5 | fort | 21 | 29 | 600 | 1 | — | — | — |
-| `net2` | 高级能量之塔 | Advanced Energy Tower | 120 | 60 | — | 45 | 500 | 5 | fort | 21 | 29 | 600 | 1 | — | — | — |
-| `nfrt` | 水果店 | Fruit Stand | 50 | 0 | — | 3 | 1200 | 0 | fort | — | — | — | 0 | — | — | — |
-| `nft1` | 火焰之塔 | Flame Tower | 120 | 60 | — | 45 | 500 | 5 | fort | 21 | 29 | 600 | 1 | — | — | — |
-| `nft2` | 高级火焰之塔 | Advanced Flame Tower | 120 | 60 | — | 45 | 500 | 5 | fort | 21 | 29 | 600 | 1 | — | — | — |
-| `nheb` | 高等精灵兵营 | High Elven Barracks | 255 | 80 | — | 60 | 1200 | 5 | fort | — | — | — | 0 | — | — | hhes,nhea,nws1；Rhde |
-| `nitb` | 冰之宝盒 | Icy Treasure Box | 50 | 0 | — | 3 | 500 | 0 | fort | — | — | — | 0 | — | — | — |
-| `nmgv` | 魔法宝箱 | Magic Vault | 50 | 0 | — | 3 | 500 | 0 | fort | — | — | — | 0 | — | — | — |
-| `ntt1` | 死亡之塔 | Death Tower | 120 | 60 | — | 45 | 500 | 5 | fort | 21 | 29 | 600 | 1 | — | — | — |
-| `ntx2` | 高级死亡之塔 | Advanced Death Tower | 120 | 60 | — | 45 | 500 | 5 | fort | 21 | 29 | 600 | 1 | — | — | — |
+| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲/级 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 | 训练/研究 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `halt` | 国王祭坛 | Altar of Kings | 180 | 50 | — | 60 | 900 | 5 | 1 | fort | — | — | — | — | — | — | Hamg,Hmkg,Hpal,Hblm |
+| `harm` | 车间 | Workshop | 140 | 140 | — | 60 | 1200 | 5 | 1 | fort | — | — | — | — | — | hkee,hbla | hgyr,hmtm,hmtt,hrtt；Rhgb,Rhfl,Rhrt,Rhfc,Rhfs |
+| `hars` | 神秘圣地 | Arcane Sanctum | 150 | 140 | — | 70 | 1050 | 5 | 1 | fort | — | — | — | — | — | hkee | hmpr,hsor,hspt；Rhpt,Rhst,Rhse,Rhss |
+| `hatw` | 神秘之塔 | Arcane Tower | 100 | 70 | — | 50 | 500 | 5 | 1 | large | 8 | 10 | 800 | 1 | — | — | — |
+| `hbar` | 兵营 | Barracks | 160 | 60 | — | 60 | 1500 | 5 | 1 | fort | — | — | — | — | — | — | hfoo,hrif,hkni；Rhde,Rhan,Rhri |
+| `hbla` | 铁匠铺 | Blacksmith | 140 | 60 | — | 70 | 1200 | 5 | 1 | fort | — | — | — | — | — | htow | Rhme,Rhar,Rhla,Rhra |
+| `hcas` | 城堡 | Castle | 1065 | 625 | — | 140 | 2500 | 5 | 1 | fort | — | — | — | — | — | halt | hpea；Rhpm |
+| `hctw` | 炮塔 | Cannon Tower | 200 | 120 | — | 75 | 600 | 5 | 1 | fort | 90 | 111 | 800 | 2.5 | — | harm | — |
+| `hgra` | 狮鹫笼 | Gryphon Aviary | 140 | 150 | — | 75 | 1200 | 5 | 1 | fort | — | — | — | — | — | hkee,hlum | hgry,hdhw；Rhhb,Rhcd |
+| `hgtw` | 防御塔 | Guard Tower | 100 | 70 | — | 50 | 500 | 5 | 1 | large | 23 | 27 | 700 | 0.9 | — | hlum | — |
+| `hhou` | 农场 | Farm | 80 | 20 | — | 35 | 500 | 5 | 1 | fort | — | — | — | — | — | — | — |
+| `hkee` | 主城 | Keep | 705 | 415 | — | 140 | 2000 | 5 | 1 | fort | — | — | — | — | — | — | hpea；Rhpm |
+| `hlum` | 伐木场 | Lumber Mill | 120 | 0 | — | 60 | 900 | 5 | 1 | fort | — | — | — | — | — | — | Rhac,Rhlh |
+| `hshy` | 人族船坞 | Human Shipyard | 50 | 0 | — | 60 | 1200 | 5 | 2 | fort | — | — | — | — | — | — | — |
+| `htow` | 城镇大厅 | Town Hall | 385 | 205 | — | 180 | 1500 | 5 | 1 | fort | — | — | — | — | — | — | hpea；Rhpm |
+| `hvlt` | 神秘藏宝室 | Arcane Vault | 130 | 30 | — | 60 | 485 | 5 | 1 | fort | — | — | — | 0 | — | — | — |
+| `hwtw` | 哨塔 | Scout Tower | 30 | 20 | — | 25 | 300 | 0 | 1 | small | — | — | — | — | — | — | — |
+| `ngwr` | 谷仓 | Grain Warehouse | 0 | 0 | — | 3 | 400 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `haro` | 神秘了望台 | Arcane Observatory | 240 | 100 | — | 80 | 1200 | 5 | 0 | fort | — | — | — | — | — | — | — |
+| `nbt1` | 巨石之塔 | Boulder Tower | 120 | 60 | — | 45 | 500 | 5 | 1 | fort | 90 | 111 | 800 | 2.5 | — | — | — |
+| `nbt2` | 高级巨石之塔 | Advanced Boulder Tower | 120 | 60 | — | 45 | 500 | 5 | 1 | fort | 90 | 111 | 800 | 2.5 | — | — | — |
+| `ndgt` | 达拉然守卫塔 | Dalaran Guard Tower | 120 | 60 | — | 45 | 500 | 5 | 1 | fort | 21 | 29 | 600 | 1 | — | — | — |
+| `ndt1` | 冰霜之塔 | Cold Tower | 120 | 60 | — | 45 | 500 | 5 | 1 | fort | 21 | 29 | 600 | 1 | — | — | — |
+| `ndt2` | 高级冰霜之塔 | Advanced Cold Tower | 120 | 60 | — | 45 | 500 | 5 | 1 | fort | 21 | 29 | 600 | 1 | — | — | — |
+| `nef0` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 500 | 1 | 1 | fort | — | — | — | 0 | — | — | — |
+| `nef1` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 500 | 1 | 1 | fort | — | — | — | 0 | — | — | — |
+| `nef2` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 500 | 1 | 1 | fort | — | — | — | 0 | — | — | — |
+| `nef3` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 500 | 1 | 1 | fort | — | — | — | 0 | — | — | — |
+| `nef4` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 500 | 1 | 1 | fort | — | — | — | 0 | — | — | — |
+| `nef5` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 500 | 1 | 1 | fort | — | — | — | 0 | — | — | — |
+| `nef6` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 500 | 1 | 1 | fort | — | — | — | 0 | — | — | — |
+| `nef7` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 500 | 1 | 1 | fort | — | — | — | 0 | — | — | — |
+| `nefm` | 高等精灵农场 | High Elven Farm | 70 | 20 | — | 40 | 400 | 5 | 1 | fort | — | — | — | 0 | — | — | — |
+| `negf` | 地怒之塔 | Earth-Fury Tower | 120 | 60 | — | 45 | 550 | 5 | 1 | fort | 21 | 29 | 600 | 1 | — | — | — |
+| `negm` | 天怒之塔 | Sky-Fury Tower | 120 | 60 | — | 45 | 450 | 5 | 1 | fort | 21 | 29 | 700 | 1.2 | — | — | — |
+| `negt` | 高等精灵防御塔 | High Elven Guard Tower | 120 | 60 | — | 45 | 500 | 5 | 1 | fort | 21 | 29 | 600 | 1 | — | — | — |
+| `net1` | 能量之塔 | Energy Tower | 120 | 60 | — | 45 | 500 | 5 | 1 | fort | 21 | 29 | 600 | 1 | — | — | — |
+| `net2` | 高级能量之塔 | Advanced Energy Tower | 120 | 60 | — | 45 | 500 | 5 | 1 | fort | 21 | 29 | 600 | 1 | — | — | — |
+| `nfrt` | 水果店 | Fruit Stand | 50 | 0 | — | 3 | 1200 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `nft1` | 火焰之塔 | Flame Tower | 120 | 60 | — | 45 | 500 | 5 | 1 | fort | 21 | 29 | 600 | 1 | — | — | — |
+| `nft2` | 高级火焰之塔 | Advanced Flame Tower | 120 | 60 | — | 45 | 500 | 5 | 1 | fort | 21 | 29 | 600 | 1 | — | — | — |
+| `nheb` | 高等精灵兵营 | High Elven Barracks | 255 | 80 | — | 60 | 1200 | 5 | 1 | fort | — | — | — | 0 | — | — | hhes,nhea,nws1；Rhde |
+| `nitb` | 冰之宝盒 | Icy Treasure Box | 50 | 0 | — | 3 | 500 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `nmgv` | 魔法宝箱 | Magic Vault | 50 | 0 | — | 3 | 500 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `ntt1` | 死亡之塔 | Death Tower | 120 | 60 | — | 45 | 500 | 5 | 1 | fort | 21 | 29 | 600 | 1 | — | — | — |
+| `ntx2` | 高级死亡之塔 | Advanced Death Tower | 120 | 60 | — | 45 | 500 | 5 | 1 | fort | 21 | 29 | 600 | 1 | — | — | — |
 
 **单位**（42 个）
 
-| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `hbot` | 人族运输船 | Human Transport Ship | 170 | 50 | 0 | 25 | 1500 | 0 | large | — | — | — | — | 320 | — |
-| `hbsh` | 人族战舰 | Human Battleship | 500 | 200 | 0 | 35 | 1000 | 5 | large | 78 | 105 | 900 | 2 | 270 | — |
-| `hdes` | 人族护卫舰 | Human Frigate | 250 | 100 | 0 | 30 | 575 | 0 | small | 55 | 69 | 600 | 1.5 | 350 | — |
-| `hdhw` | 龙鹰骑士 | Dragonhawk Rider | 200 | 30 | 3 | 28 | 575 | 1 | small | 18 | 20 | 300 | 1.75 | 350 | hvlt |
-| `hfoo` | 步兵 | Footman | 135 | 0 | 2 | 20 | 420 | 2 | large | 12 | 13 | 90 | 1.35 | 270 | — |
-| `hgry` | 狮鹫骑士 | Gryphon Rider | 280 | 70 | 4 | 45 | 825 | 0 | small | 45 | 55 | 450 | 2.2 | 320 | hcas |
-| `hgyr` | 飞行机器 | Flying Machine | 90 | 30 | 1 | 13 | 200 | 2 | large | 14 | 15 | 500 | 2 | 400 | — |
-| `hkni` | 骑士 | Knight | 245 | 60 | 4 | 40 | 835 | 5 | large | 30 | 38 | 100 | 1.4 | 350 | hlum,hcas,hbla |
-| `hmil` | 民兵 | Militia | 75 | 0 | 1 | 15 | 220 | 4 | large | 12 | 13 | 90 | 1.2 | 270 | — |
-| `hmpr` | 牧师 | Priest | 135 | 10 | 2 | 28 | 290 | 0 | none | 8 | 9 | 600 | 2 | 270 | — |
-| `hmtm` | 迫击炮小队 | Mortar Team | 180 | 70 | 3 | 32 | 360 | 0 | large | 52 | 64 | 1150 | 3.5 | 270 | — |
-| `hmtt` | 蒸汽机车 | Siege Engine | 195 | 60 | 3 | 55 | 700 | 2 | fort | 45 | 55 | 192 | 2.1 | 220 | hcas |
-| `hpea` | 农民 | Peasant | 75 | 0 | 1 | 15 | 220 | 0 | medium | 5 | 6 | 90 | 2 | 190 | — |
-| `hphx` | 火凤凰 | Phoenix | 0 | 0 | — | 45 | 1250 | 1 | small | 61 | 75 | 600 | 1.4 | 320 | — |
-| `hpxe` | 凤凰蛋 | Phoenix Egg | 0 | 0 | — | 45 | 200 | 0 | large | — | — | — | — | — | — |
-| `hrif` | 矮人火枪手 | Rifleman | 205 | 30 | 3 | 26 | 535 | 0 | medium | 18 | 24 | 400 | 1.5 | 270 | hbla |
-| `hrtt` | 蒸汽机车 | Siege Engine | 195 | 60 | 3 | 55 | 700 | 2 | fort | 45 | 55 | 192 | 2.1 | 220 | hcas |
-| `hsor` | 女巫 | Sorceress | 155 | 20 | 2 | 30 | 325 | 0 | none | 10 | 12 | 600 | 1.75 | 270 | — |
-| `hspt` | 魔法破坏者 | Spell Breaker | 215 | 30 | 3 | 28 | 600 | 3 | medium | 13 | 15 | 250 | 1.9 | 300 | hvlt,hkee |
-| `hwat` | 水元素 | Water Elemental | 0 | 0 | — | 1 | 525 | 0 | large | 18 | 22 | 300 | 1.5 | 220 | — |
-| `hwt2` | 水元素 | Water Elemental | 0 | 0 | — | 1 | 675 | 1 | large | 31 | 39 | 300 | 1.5 | 220 | — |
-| `hwt3` | 水元素 | Water Elemental | 0 | 0 | — | 1 | 900 | 2 | large | 41 | 49 | 300 | 1.5 | 220 | — |
-| `nws1` | 龙鹰 | Dragon Hawk | 350 | 70 | 4 | 45 | 700 | 1 | small | 41 | 50 | 600 | 2 | 270 | — |
-| `nchp` | 牧师 | Chaplain | 135 | 10 | 2 | 28 | 370 | 0 | none | 8 | 9 | 600 | 2 | 270 | — |
-| `nhym` | 术士 | Hydromancer | 155 | 20 | 2 | 30 | 405 | 0 | none | 8 | 10 | 600 | 1.75 | 270 | — |
-| `hbew` | 车 | Wagon | 195 | 35 | — | 30 | 600 | 0 | large | — | — | — | 0 | 180 | — |
-| `hcth` | 船长 | Captain | 130 | 0 | — | 18 | 600 | 3 | large | 20 | 21 | 100 | 1 | 270 | — |
-| `hhdl` | 无人之马 | Riderless Horse | 240 | 40 | — | 30 | 100 | 0 | large | — | — | — | 0 | 320 | — |
-| `hhes` | 剑士 | Swordsman | 135 | 0 | 2 | 20 | 420 | 2 | large | 12 | 13 | 90 | 1.35 | 270 | — |
-| `hrdh` | 背负背包的马 | Pack Horse | 240 | 40 | — | 30 | 100 | 0 | large | — | — | — | 0 | 320 | — |
-| `nbee` | 血精灵工程师 | Blood Elf Engineer | 75 | 0 | 1 | 15 | 220 | 0 | large | 7 | 8 | 90 | 3 | 240 | — |
-| `nbel` | 血精灵中尉 | Blood Elf Lieutenant | 155 | 20 | 2 | 28 | 750 | 5 | large | 37 | 47 | 200 | 1.9 | 270 | — |
-| `nemi` | 使者 | Emissary | 205 | 0 | 2 | 28 | 220 | 0 | medium | 8 | 13 | 600 | 2 | 270 | — |
-| `nhea` | 弓箭手 | Archer | 130 | 10 | 2 | 20 | 310 | 0 | medium | 16 | 18 | 500 | 1.5 | 270 | — |
-| `nhef` | 高等精灵 | High Elf | 0 | 0 | — | 10 | 15 | 0 | medium | — | — | — | 0 | 190 | — |
-| `nhem` | 高等精灵 | High Elf | 0 | 0 | — | 10 | 15 | 0 | medium | — | — | — | 0 | 190 | — |
-| `nhew` | 工人 | Worker | 75 | 0 | 1 | 15 | 220 | 0 | medium | 7 | 8 | 90 | 3 | 190 | — |
-| `njks` | 监狱小卒 | Jailor Kassan | 85 | 0 | 1 | 20 | 240 | 0 | large | 39 | 44 | 100 | 1.35 | 270 | — |
-| `nmdm` | 麦迪文 | Medivh | 185 | 0 | — | 22 | 280 | 0 | large | 9 | 24 | 600 | 1.1 | 240 | — |
-| `nmed` | 麦迪文 | Medivh | 185 | 0 | — | 22 | 280 | 0 | large | 9 | 24 | 600 | 1.1 | 240 | — |
-| `nser` | 西里诺克斯 | Searinox | 510 | 120 | 6 | 60 | 1250 | 0 | small | 25 | 100 | 500 | 1.1 | 280 | — |
-| `hprt` | 传送门 | Portal | 0 | 0 | — | 1 | 100 | 0 | fort | — | — | — | 0 | — | — |
+| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲/级 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `hbot` | 人族运输船 | Human Transport Ship | 170 | 50 | 0 | 25 | 1500 | 0 | 2 | large | — | — | — | — | 320 | — |
+| `hbsh` | 人族战舰 | Human Battleship | 500 | 200 | 0 | 35 | 1000 | 5 | 2 | large | 78 | 105 | 900 | 2 | 270 | — |
+| `hdes` | 人族护卫舰 | Human Frigate | 250 | 100 | 0 | 30 | 575 | 0 | 2 | small | 55 | 69 | 600 | 1.5 | 350 | — |
+| `hdhw` | 龙鹰骑士 | Dragonhawk Rider | 200 | 30 | 3 | 28 | 575 | 1 | 2 | small | 18 | 20 | 300 | 1.75 | 350 | hvlt |
+| `hfoo` | 步兵 | Footman | 135 | 0 | 2 | 20 | 420 | 2 | 2 | large | 12 | 13 | 90 | 1.35 | 270 | — |
+| `hgry` | 狮鹫骑士 | Gryphon Rider | 280 | 70 | 4 | 45 | 825 | 0 | 2 | small | 45 | 55 | 450 | 2.2 | 320 | hcas |
+| `hgyr` | 飞行机器 | Flying Machine | 90 | 30 | 1 | 13 | 200 | 2 | 2 | large | 14 | 15 | 500 | 2 | 400 | — |
+| `hkni` | 骑士 | Knight | 245 | 60 | 4 | 40 | 835 | 5 | 2 | large | 30 | 38 | 100 | 1.4 | 350 | hlum,hcas,hbla |
+| `hmil` | 民兵 | Militia | 75 | 0 | 1 | 15 | 220 | 4 | 2 | large | 12 | 13 | 90 | 1.2 | 270 | — |
+| `hmpr` | 牧师 | Priest | 135 | 10 | 2 | 28 | 290 | 0 | 2 | none | 8 | 9 | 600 | 2 | 270 | — |
+| `hmtm` | 迫击炮小队 | Mortar Team | 180 | 70 | 3 | 32 | 360 | 0 | 2 | large | 52 | 64 | 1150 | 3.5 | 270 | — |
+| `hmtt` | 蒸汽机车 | Siege Engine | 195 | 60 | 3 | 55 | 700 | 2 | 2 | fort | 45 | 55 | 192 | 2.1 | 220 | hcas |
+| `hpea` | 农民 | Peasant | 75 | 0 | 1 | 15 | 220 | 0 | 2 | medium | 5 | 6 | 90 | 2 | 190 | — |
+| `hphx` | 火凤凰 | Phoenix | 0 | 0 | — | 45 | 1250 | 1 | 2 | small | 61 | 75 | 600 | 1.4 | 320 | — |
+| `hpxe` | 凤凰蛋 | Phoenix Egg | 0 | 0 | — | 45 | 200 | 0 | 2 | large | — | — | — | — | — | — |
+| `hrif` | 矮人火枪手 | Rifleman | 205 | 30 | 3 | 26 | 535 | 0 | 2 | medium | 18 | 24 | 400 | 1.5 | 270 | hbla |
+| `hrtt` | 蒸汽机车 | Siege Engine | 195 | 60 | 3 | 55 | 700 | 2 | 2 | fort | 45 | 55 | 192 | 2.1 | 220 | hcas |
+| `hsor` | 女巫 | Sorceress | 155 | 20 | 2 | 30 | 325 | 0 | 2 | none | 10 | 12 | 600 | 1.75 | 270 | — |
+| `hspt` | 魔法破坏者 | Spell Breaker | 215 | 30 | 3 | 28 | 600 | 3 | 2 | medium | 13 | 15 | 250 | 1.9 | 300 | hvlt,hkee |
+| `hwat` | 水元素 | Water Elemental | 0 | 0 | — | 1 | 525 | 0 | 2 | large | 18 | 22 | 300 | 1.5 | 220 | — |
+| `hwt2` | 水元素 | Water Elemental | 0 | 0 | — | 1 | 675 | 1 | 2 | large | 31 | 39 | 300 | 1.5 | 220 | — |
+| `hwt3` | 水元素 | Water Elemental | 0 | 0 | — | 1 | 900 | 2 | 2 | large | 41 | 49 | 300 | 1.5 | 220 | — |
+| `nws1` | 龙鹰 | Dragon Hawk | 350 | 70 | 4 | 45 | 700 | 1 | 2 | small | 41 | 50 | 600 | 2 | 270 | — |
+| `nchp` | 牧师 | Chaplain | 135 | 10 | 2 | 28 | 370 | 0 | 2 | none | 8 | 9 | 600 | 2 | 270 | — |
+| `nhym` | 术士 | Hydromancer | 155 | 20 | 2 | 30 | 405 | 0 | 2 | none | 8 | 10 | 600 | 1.75 | 270 | — |
+| `hbew` | 车 | Wagon | 195 | 35 | — | 30 | 600 | 0 | 2 | large | — | — | — | 0 | 180 | — |
+| `hcth` | 船长 | Captain | 130 | 0 | — | 18 | 600 | 3 | 2 | large | 20 | 21 | 100 | 1 | 270 | — |
+| `hhdl` | 无人之马 | Riderless Horse | 240 | 40 | — | 30 | 100 | 0 | 2 | large | — | — | — | 0 | 320 | — |
+| `hhes` | 剑士 | Swordsman | 135 | 0 | 2 | 20 | 420 | 2 | 2 | large | 12 | 13 | 90 | 1.35 | 270 | — |
+| `hrdh` | 背负背包的马 | Pack Horse | 240 | 40 | — | 30 | 100 | 0 | 2 | large | — | — | — | 0 | 320 | — |
+| `nbee` | 血精灵工程师 | Blood Elf Engineer | 75 | 0 | 1 | 15 | 220 | 0 | 2 | large | 7 | 8 | 90 | 3 | 240 | — |
+| `nbel` | 血精灵中尉 | Blood Elf Lieutenant | 155 | 20 | 2 | 28 | 750 | 5 | 2 | large | 37 | 47 | 200 | 1.9 | 270 | — |
+| `nemi` | 使者 | Emissary | 205 | 0 | 2 | 28 | 220 | 0 | 2 | medium | 8 | 13 | 600 | 2 | 270 | — |
+| `nhea` | 弓箭手 | Archer | 130 | 10 | 2 | 20 | 310 | 0 | 2 | medium | 16 | 18 | 500 | 1.5 | 270 | — |
+| `nhef` | 高等精灵 | High Elf | 0 | 0 | — | 10 | 15 | 0 | 2 | medium | — | — | — | 0 | 190 | — |
+| `nhem` | 高等精灵 | High Elf | 0 | 0 | — | 10 | 15 | 0 | 2 | medium | — | — | — | 0 | 190 | — |
+| `nhew` | 工人 | Worker | 75 | 0 | 1 | 15 | 220 | 0 | 2 | medium | 7 | 8 | 90 | 3 | 190 | — |
+| `njks` | 监狱小卒 | Jailor Kassan | 85 | 0 | 1 | 20 | 240 | 0 | 2 | large | 39 | 44 | 100 | 1.35 | 270 | — |
+| `nmdm` | 麦迪文 | Medivh | 185 | 0 | — | 22 | 280 | 0 | 2 | large | 9 | 24 | 600 | 1.1 | 240 | — |
+| `nmed` | 麦迪文 | Medivh | 185 | 0 | — | 22 | 280 | 0 | 2 | large | 9 | 24 | 600 | 1.1 | 240 | — |
+| `nser` | 西里诺克斯 | Searinox | 510 | 120 | 6 | 60 | 1250 | 0 | 2 | small | 25 | 100 | 500 | 1.1 | 280 | — |
+| `hprt` | 传送门 | Portal | 0 | 0 | — | 1 | 100 | 0 | 2 | fort | — | — | — | 0 | — | — |
 
 **英雄**（20 个）
 
-| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `Hamg` | 大魔法师 | Archmage | 425 | 100 | 5 | 55 | 100 | 0 | hero | 2 | 8 | 600 | 2.13 | 320 | hkee, hcas |
-| `Hblm` | bloodmage | Blood Mage | 425 | 100 | 5 | 55 | 100 | 0 | hero | 2 | 8 | 600 | 1.64 | 300 | hkee, hcas |
-| `Hmkg` | 山丘之王 | Mountain King | 425 | 100 | 5 | 55 | 100 | 1 | hero | 2 | 12 | 100 | 2.22 | 270 | hkee, hcas |
-| `Hpal` | 圣骑士 | Paladin | 425 | 100 | 5 | 55 | 100 | 2 | hero | 2 | 12 | 100 | 2.2 | 270 | hkee, hcas |
-| `Hant` | 大魔法师 | Archmage | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 8 | 600 | 2.13 | 320 | hkee, hcas |
-| `Hapm` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | hero | 24 | 34 | 100 | 2.2 | 270 | — |
-| `Harf` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | hero | 24 | 34 | 100 | 2.2 | 270 | — |
-| `Hart` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | hero | 2 | 12 | 100 | 2.2 | 270 | — |
-| `Hdgo` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | hero | 2 | 12 | 100 | 2.2 | 270 | — |
-| `Hhkl` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | hero | 2 | 12 | 100 | 2.2 | 270 | — |
-| `Hjai` | 大魔法师 | Archmage | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 8 | 600 | 2.13 | 270 | — |
-| `Hkal` | 血魔法师 | Blood Mage | 425 | 100 | — | 40 | 100 | 0 | hero | 2 | 8 | 600 | 2.13 | 270 | — |
-| `Hlgr` | 黑暗骑士 | Dark Knight | 425 | 100 | — | 40 | 100 | 2 | hero | 2 | 12 | 100 | 2.2 | 270 | — |
-| `Hmbr` | 山丘之王 | Mountain King | 425 | 100 | — | 55 | 100 | 1 | hero | 2 | 12 | 100 | 2.22 | 270 | — |
-| `Hmgd` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | hero | 2 | 12 | 100 | 2.2 | 270 | — |
-| `Hpb1` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | hero | 2 | 12 | 100 | 2.2 | 270 | — |
-| `Hpb2` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | hero | 2 | 12 | 100 | 2.2 | 270 | — |
-| `Huth` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | hero | 2 | 12 | 100 | 2.2 | 270 | — |
-| `Hvwd` | 游侠 | Ranger | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 12 | 600 | 2.46 | 350 | — |
-| `Hgam` | 幽灵大魔法师 | Ghostly Archmage | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 8 | 600 | 2.13 | 320 | — |
+| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲/级 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 | 属性 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `Hamg` | 大魔法师 | Archmage | 425 | 100 | 5 | 55 | 100 | 0 | 0 | hero | 2 | 8 | 600 | 2.13 | 320 | hkee, hcas | 力 14(+1.8) 敏 17(+1) 智 19(+3.2) 主属性 INT |
+| `Hblm` | bloodmage | Blood Mage | 425 | 100 | 5 | 55 | 100 | 0 | 0 | hero | 2 | 8 | 600 | 1.64 | 300 | hkee, hcas | 力 18(+2) 敏 14(+1) 智 19(+3) 主属性 INT |
+| `Hmkg` | 山丘之王 | Mountain King | 425 | 100 | 5 | 55 | 100 | 1 | 0 | hero | 2 | 12 | 100 | 2.22 | 270 | hkee, hcas | 力 24(+3) 敏 11(+1.5) 智 15(+1.5) 主属性 STR |
+| `Hpal` | 圣骑士 | Paladin | 425 | 100 | 5 | 55 | 100 | 2 | 0 | hero | 2 | 12 | 100 | 2.2 | 270 | hkee, hcas | 力 22(+2.7) 敏 13(+1.5) 智 17(+1.8) 主属性 STR |
+| `Hant` | 大魔法师 | Archmage | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 8 | 600 | 2.13 | 320 | hkee, hcas | 力 15(+1.8) 敏 17(+1) 智 19(+3.2) 主属性 INT |
+| `Hapm` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | 0 | hero | 24 | 34 | 100 | 2.2 | 270 | — | 力 22(+2.7) 敏 13(+1.5) 智 17(+1.8) 主属性 STR |
+| `Harf` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | 0 | hero | 24 | 34 | 100 | 2.2 | 270 | — | 力 22(+2.7) 敏 13(+1.5) 智 17(+1.8) 主属性 STR |
+| `Hart` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | 0 | hero | 2 | 12 | 100 | 2.2 | 270 | — | 力 22(+2.7) 敏 13(+1.5) 智 17(+1.8) 主属性 STR |
+| `Hdgo` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | 0 | hero | 2 | 12 | 100 | 2.2 | 270 | — | 力 22(+2.7) 敏 13(+1.5) 智 17(+1.8) 主属性 STR |
+| `Hhkl` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | 0 | hero | 2 | 12 | 100 | 2.2 | 270 | — | 力 22(+2.7) 敏 13(+1.5) 智 17(+1.8) 主属性 STR |
+| `Hjai` | 大魔法师 | Archmage | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 8 | 600 | 2.13 | 270 | — | 力 15(+1.8) 敏 17(+1) 智 19(+3.2) 主属性 INT |
+| `Hkal` | 血魔法师 | Blood Mage | 425 | 100 | — | 40 | 100 | 0 | 0 | hero | 2 | 8 | 600 | 2.13 | 270 | — | 力 16(+2) 敏 15(+1) 智 19(+3) 主属性 INT |
+| `Hlgr` | 黑暗骑士 | Dark Knight | 425 | 100 | — | 40 | 100 | 2 | 0 | hero | 2 | 12 | 100 | 2.2 | 270 | — | 力 22(+2.7) 敏 13(+1.5) 智 17(+1.8) 主属性 STR |
+| `Hmbr` | 山丘之王 | Mountain King | 425 | 100 | — | 55 | 100 | 1 | 0 | hero | 2 | 12 | 100 | 2.22 | 270 | — | 力 24(+3) 敏 11(+1.5) 智 15(+1.5) 主属性 STR |
+| `Hmgd` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | 0 | hero | 2 | 12 | 100 | 2.2 | 270 | — | 力 22(+2.7) 敏 13(+1.5) 智 17(+1.8) 主属性 STR |
+| `Hpb1` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | 0 | hero | 2 | 12 | 100 | 2.2 | 270 | — | 力 22(+2.7) 敏 13(+1.5) 智 17(+1.8) 主属性 STR |
+| `Hpb2` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | 0 | hero | 2 | 12 | 100 | 2.2 | 270 | — | 力 22(+2.7) 敏 13(+1.5) 智 17(+1.8) 主属性 STR |
+| `Huth` | 圣骑士 | Paladin | 425 | 100 | — | 55 | 100 | 2 | 0 | hero | 2 | 12 | 100 | 2.2 | 270 | — | 力 22(+2.7) 敏 13(+1.5) 智 17(+1.8) 主属性 STR |
+| `Hvwd` | 游侠 | Ranger | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 12 | 600 | 2.46 | 350 | — | 力 18(+1.9) 敏 19(+1.5) 智 15(+2.6) 主属性 AGI |
+| `Hgam` | 幽灵大魔法师 | Ghostly Archmage | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 8 | 600 | 2.13 | 320 | — | 力 14(+1.8) 敏 17(+1) 智 19(+3.2) 主属性 INT |
 
 **升级**（21 个）
 
-| id | 中文名 | 英文名 | 金 | 金/级 | 木 | 木/级 | 研究(s) | 研究/级 | 等级 | 前置 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| `Rhme` | 铁剑术,钢剑术,毒剑术 | Iron Forged Swords,Steel Forged Swords,Mithril Forged Swords | 100 | 75 | 50 | 125 | 60 | 15 | 3 | hkee, hcas |
-| `Rhra` | 黑火药,精练火药,终极火药 | Black Gunpowder,Refined Gunpowder,Imbued Gunpowder | 100 | 75 | 50 | 125 | 60 | 15 | 3 | hkee, hcas |
-| `Rhhb` | 风暴战锤 | Storm Hammers | 125 | 0 | 225 | 0 | 45 | 0 | 1 | hcas |
-| `Rhar` | 铁甲,钢甲,重金甲 | Iron Plating,Steel Plating,Mithril Plating | 125 | 25 | 75 | 100 | 60 | 15 | 3 | hkee, hcas |
-| `Rhgb` | 飞行机器炸弹 | Flying Machine Bombs | 150 | 50 | 100 | 0 | 35 | 0 | 1 | hcas |
-| `Rhac` | 加强型石工技术,高级石工技术,终极石工技术 | Improved Masonry,Advanced Masonry,Imbued Masonry | 100 | 25 | 25 | 25 | 60 | 15 | 3 | hkee, hcas |
-| `Rhde` | 防御 | Defend | 150 | 0 | 100 | 0 | 45 | 0 | 1 | — |
-| `Rhan` | 动物作战训练 | Animal War Training | 125 | 0 | 175 | 0 | 40 | 0 | 1 | hlum,hcas,hbla |
-| `Rhpt` | 牧师专家训练,牧师大师训练 | Priest Adept Training,Priest Master Training | 100 | 0 | 50 | 100 | 60 | 15 | 2 | hcas |
-| `Rhst` | 女巫专家训练,女巫大师训练 | Sorceress Adept Training,Sorceress Master Training | 100 | 0 | 50 | 100 | 60 | 15 | 2 | hcas |
-| `Rhla` | 镶皮甲,加强型镶皮甲,龙甲 | Studded Leather Armor,Reinforced Leather Armor,Dragonhide Armor | 100 | 50 | 100 | 75 | 60 | 15 | 3 | hkee, hcas |
-| `Rhri` | 长管火枪 | Long Rifles | 75 | 0 | 125 | 0 | 30 | 0 | 1 | hkee |
-| `Rhlh` | 改进型伐木效率,高级伐木效率 | Improved Lumber Harvesting,Advanced Lumber Harvesting | 100 | 100 | 0 | 0 | 60 | 15 | 2 | hkee, hcas |
-| `Rhse` | 魔法岗哨 | Magic Sentry | 50 | 0 | 50 | 0 | 30 | 0 | 1 | — |
-| `Rhfl` | 照明弹 | Flare | 50 | 0 | 50 | 0 | 30 | 0 | 1 | hkee |
-| `Rhss` | 控制魔法 | Control Magic | 75 | 0 | 75 | 0 | 45 | 0 | 1 | hvlt,hcas |
-| `Rhrt` | 弹幕攻击 | Barrage | 50 | 0 | 150 | 0 | 40 | 0 | 1 | hcas |
-| `Rhpm` | 背包技能 | Backpack | 50 | 0 | 25 | 0 | 20 | 0 | 1 | hvlt |
-| `Rhfc` | 高射炮火 | Flak Cannons | 100 | 0 | 150 | 0 | 40 | 0 | 1 | hcas |
-| `Rhfs` | 碎片攻击 | Fragmentation Shards | 50 | 0 | 100 | 0 | 40 | 0 | 1 | hcas |
-| `Rhcd` | 乌云技能 | Cloud | 50 | 0 | 100 | 0 | 35 | 0 | 1 | hvlt |
+| id | 中文名 | 英文名 | 金 | 金/级 | 木 | 木/级 | 研究(s) | 研究/级 | 等级 | 前置 | 效果 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `Rhme` | 铁剑术,钢剑术,毒剑术 | Iron Forged Swords,Steel Forged Swords,Mithril Forged Swords | 100 | 75 | 50 | 125 | 60 | 15 | 3 | hkee, hcas | 攻击骰子(ratd)：基础 1，每级 1 |
+| `Rhra` | 黑火药,精练火药,终极火药 | Black Gunpowder,Refined Gunpowder,Imbued Gunpowder | 100 | 75 | 50 | 125 | 60 | 15 | 3 | hkee, hcas | 攻击骰子(ratd)：基础 1，每级 1 |
+| `Rhhb` | 风暴战锤 | Storm Hammers | 125 | 0 | 225 | 0 | 45 | 0 | 1 | hcas | 溅射距离(rasd)：基础 200 |
+| `Rhar` | 铁甲,钢甲,重金甲 | Iron Plating,Steel Plating,Mithril Plating | 125 | 25 | 75 | 100 | 60 | 15 | 3 | hkee, hcas | 护甲（每级 +defUp）(rarm) |
+| `Rhgb` | 飞行机器炸弹 | Flying Machine Bombs | 150 | 50 | 100 | 0 | 35 | 0 | 1 | hcas | 启用武器(renw)：基础 3 |
+| `Rhac` | 加强型石工技术,高级石工技术,终极石工技术 | Improved Masonry,Advanced Masonry,Imbued Masonry | 100 | 25 | 25 | 25 | 60 | 15 | 3 | hkee, hcas | 护甲（每级 +defUp）(rarm)；生命%(rhpo)：基础 0.1，每级 0.1 |
+| `Rhde` | 防御 | Defend | 150 | 0 | 100 | 0 | 45 | 0 | 1 | — | — |
+| `Rhan` | 动物作战训练 | Animal War Training | 125 | 0 | 175 | 0 | 40 | 0 | 1 | hlum,hcas,hbla | 生命(rhpx)：基础 150 |
+| `Rhpt` | 牧师专家训练,牧师大师训练 | Priest Adept Training,Priest Master Training | 100 | 0 | 50 | 100 | 60 | 15 | 2 | hcas | 法力(rmnx)：基础 100，每级 100；法力回复(rmnr)：基础 0.325，每级 0.325；生命(rhpx)：基础 40，每级 40；攻击骰子(ratd)：基础 0，每级 0 |
+| `Rhst` | 女巫专家训练,女巫大师训练 | Sorceress Adept Training,Sorceress Master Training | 100 | 0 | 50 | 100 | 60 | 15 | 2 | hcas | 法力(rmnx)：基础 100，每级 100；法力回复(rmnr)：基础 0.325，每级 0.325；生命(rhpx)：基础 40，每级 40；攻击骰子(ratd)：基础 0，每级 0 |
+| `Rhla` | 镶皮甲,加强型镶皮甲,龙甲 | Studded Leather Armor,Reinforced Leather Armor,Dragonhide Armor | 100 | 50 | 100 | 75 | 60 | 15 | 3 | hkee, hcas | 护甲（每级 +defUp）(rarm) |
+| `Rhri` | 长管火枪 | Long Rifles | 75 | 0 | 125 | 0 | 30 | 0 | 1 | hkee | 射程(ratr)：基础 200，每级 200 |
+| `Rhlh` | 改进型伐木效率,高级伐木效率 | Improved Lumber Harvesting,Advanced Lumber Harvesting | 100 | 100 | 0 | 0 | 60 | 15 | 2 | hkee, hcas | 伐木量(rlum)：基础 10，每级 10 |
+| `Rhse` | 魔法岗哨 | Magic Sentry | 50 | 0 | 50 | 0 | 30 | 0 | 1 | — | — |
+| `Rhfl` | 照明弹 | Flare | 50 | 0 | 50 | 0 | 30 | 0 | 1 | hkee | — |
+| `Rhss` | 控制魔法 | Control Magic | 75 | 0 | 75 | 0 | 45 | 0 | 1 | hvlt,hcas | — |
+| `Rhrt` | 弹幕攻击 | Barrage | 50 | 0 | 150 | 0 | 40 | 0 | 1 | hcas | 科技上限(rtma)：基础 1，代码 hmtt；科技上限(rtma)：基础 -1，代码 hrtt |
+| `Rhpm` | 背包技能 | Backpack | 50 | 0 | 25 | 0 | 20 | 0 | 1 | hvlt | — |
+| `Rhfc` | 高射炮火 | Flak Cannons | 100 | 0 | 150 | 0 | 40 | 0 | 1 | hcas | — |
+| `Rhfs` | 碎片攻击 | Fragmentation Shards | 50 | 0 | 100 | 0 | 40 | 0 | 1 | hcas | — |
+| `Rhcd` | 乌云技能 | Cloud | 50 | 0 | 100 | 0 | 35 | 0 | 1 | hvlt | — |
 
 ## 2. 兽族
 
 **建筑**（21 个）
 
-| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 | 训练/研究 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `oalt` | altarofstorms | Altar of Storms | 180 | 50 | — | 60 | 900 | 5 | fort | — | — | — | — | — | — | Obla,Ofar,Otch,Oshd |
-| `obar` | 兵营 | Barracks | 180 | 50 | — | 60 | 1200 | 5 | fort | — | — | — | — | — | — | ogru,ohun,otbk,ocat；Robs,Rotr,Robk,Robf |
-| `obea` | 兽栏 | Beastiary | 145 | 140 | — | 60 | 1100 | 5 | fort | — | — | — | — | — | ostr | orai,okod,owyv,otbr；Roen,Rovs,Rwdm,Rolf |
-| `ofor` | 战争磨坊 | War Mill | 205 | 0 | — | 70 | 1000 | 5 | fort | — | — | — | — | — | — | Rome,Roar,Rora,Rosp,Rorb |
-| `ofrt` | 堡垒 | Fortress | 1025 | 565 | — | 140 | 2500 | 5 | fort | — | — | — | — | — | oalt | opeo；Ropg,Ropm |
-| `ogre` | 大厅 | Great Hall | 385 | 185 | — | 150 | 1500 | 5 | fort | — | — | — | — | — | — | opeo；Ropg,Ropm |
-| `oshy` | 兽族船坞 | Orc Shipyard | 50 | 0 | — | 60 | 1200 | 5 | fort | — | — | — | — | — | — | — |
-| `osld` | 灵魂归宿 | Spirit Lodge | 150 | 150 | — | 70 | 800 | 5 | fort | — | — | — | — | — | ostr | oshm,odoc,ospm；Rowd,Rost,Rowt |
-| `ostr` | 要塞 | Stronghold | 700 | 375 | — | 140 | 2000 | 5 | fort | — | — | — | — | — | — | opeo；Ropg,Ropm |
-| `otrb` | 兽族地洞 | Orc Burrow | 160 | 40 | — | 50 | 600 | 5 | large | 23 | 27 | 700 | 4 | — | — | — |
-| `otto` | 牛头人图腾 | Tauren Totem | 135 | 155 | — | 70 | 1200 | 5 | fort | — | — | — | — | — | ofrt,ofor | otau；Rows |
-| `ovln` | 巫毒商店 | Voodoo Lounge | 130 | 30 | — | 60 | 500 | 5 | fort | — | — | — | 0 | — | — | — |
-| `owtw` | 了望塔 | Watch Tower | 110 | 80 | — | 60 | 500 | 3 | large | 16 | 18 | 800 | 0.6 | — | ofor | — |
-| `nbfl` | 血浴之泉 | Fountain of Blood | 50 | 0 | — | 3 | 150000 | 0 | fort | — | — | — | 0 | — | — | — |
-| `ndfl` | 被污染的生命之泉 | Defiled Fountain of Life | 50 | 0 | — | 3 | 150000 | 0 | fort | — | — | — | 0 | — | — | — |
-| `ndrb` | 龙之栖木 | Dragon Roost | 50 | 0 | — | 60 | 1200 | 5 | fort | — | — | — | 0 | — | — | nrwm |
-| `npgf` | 猪圈农场 | Pig Farm | 115 | 40 | — | 45 | 500 | 5 | fort | — | — | — | 0 | — | — | — |
-| `npgr` | 能量产生器 | Power Generator | 50 | 0 | — | 3 | 500 | 0 | fort | — | — | — | 0 | — | — | — |
-| `nwc1` | 双足飞龙牢笼 | Wyvern Cage | 50 | 0 | — | 3 | 500 | 0 | fort | — | — | — | 0 | — | — | — |
-| `nwc2` | 双足飞龙牢笼 | Wyvern Cage | 50 | 0 | — | 3 | 500 | 0 | fort | — | — | — | 0 | — | — | — |
-| `ocbw` | 邪恶兽族地洞 | Fel Orc Burrow | 160 | 70 | — | 60 | 600 | 2 | large | 34 | 41 | 700 | 4 | — | — | — |
+| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲/级 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 | 训练/研究 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `oalt` | altarofstorms | Altar of Storms | 180 | 50 | — | 60 | 900 | 5 | 0 | fort | — | — | — | — | — | — | Obla,Ofar,Otch,Oshd |
+| `obar` | 兵营 | Barracks | 180 | 50 | — | 60 | 1200 | 5 | 1 | fort | — | — | — | — | — | — | ogru,ohun,otbk,ocat；Robs,Rotr,Robk,Robf |
+| `obea` | 兽栏 | Beastiary | 145 | 140 | — | 60 | 1100 | 5 | 1 | fort | — | — | — | — | — | ostr | orai,okod,owyv,otbr；Roen,Rovs,Rwdm,Rolf |
+| `ofor` | 战争磨坊 | War Mill | 205 | 0 | — | 70 | 1000 | 5 | 1 | fort | — | — | — | — | — | — | Rome,Roar,Rora,Rosp,Rorb |
+| `ofrt` | 堡垒 | Fortress | 1025 | 565 | — | 140 | 2500 | 5 | 1 | fort | — | — | — | — | — | oalt | opeo；Ropg,Ropm |
+| `ogre` | 大厅 | Great Hall | 385 | 185 | — | 150 | 1500 | 5 | 1 | fort | — | — | — | — | — | — | opeo；Ropg,Ropm |
+| `oshy` | 兽族船坞 | Orc Shipyard | 50 | 0 | — | 60 | 1200 | 5 | 2 | fort | — | — | — | — | — | — | — |
+| `osld` | 灵魂归宿 | Spirit Lodge | 150 | 150 | — | 70 | 800 | 5 | 1 | fort | — | — | — | — | — | ostr | oshm,odoc,ospm；Rowd,Rost,Rowt |
+| `ostr` | 要塞 | Stronghold | 700 | 375 | — | 140 | 2000 | 5 | 1 | fort | — | — | — | — | — | — | opeo；Ropg,Ropm |
+| `otrb` | 兽族地洞 | Orc Burrow | 160 | 40 | — | 50 | 600 | 5 | 1 | large | 23 | 27 | 700 | 4 | — | — | — |
+| `otto` | 牛头人图腾 | Tauren Totem | 135 | 155 | — | 70 | 1200 | 5 | 1 | fort | — | — | — | — | — | ofrt,ofor | otau；Rows |
+| `ovln` | 巫毒商店 | Voodoo Lounge | 130 | 30 | — | 60 | 500 | 5 | 1 | fort | — | — | — | 0 | — | — | — |
+| `owtw` | 了望塔 | Watch Tower | 110 | 80 | — | 60 | 500 | 3 | 1 | large | 16 | 18 | 800 | 0.6 | — | ofor | — |
+| `nbfl` | 血浴之泉 | Fountain of Blood | 50 | 0 | — | 3 | 150000 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `ndfl` | 被污染的生命之泉 | Defiled Fountain of Life | 50 | 0 | — | 3 | 150000 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `ndrb` | 龙之栖木 | Dragon Roost | 50 | 0 | — | 60 | 1200 | 5 | 2 | fort | — | — | — | 0 | — | — | nrwm |
+| `npgf` | 猪圈农场 | Pig Farm | 115 | 40 | — | 45 | 500 | 5 | 1 | fort | — | — | — | 0 | — | — | — |
+| `npgr` | 能量产生器 | Power Generator | 50 | 0 | — | 3 | 500 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `nwc1` | 双足飞龙牢笼 | Wyvern Cage | 50 | 0 | — | 3 | 500 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `nwc2` | 双足飞龙牢笼 | Wyvern Cage | 50 | 0 | — | 3 | 500 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `ocbw` | 邪恶兽族地洞 | Fel Orc Burrow | 160 | 70 | — | 60 | 600 | 2 | 0 | large | 34 | 41 | 700 | 4 | — | — | — |
 
 **单位**（47 个）
 
-| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `nwad` | 观察守卫 | Watcher Ward | 0 | 0 | — | 1 | 200 | 0 | medium | — | — | — | — | — | — |
-| `obot` | 兽族运输船 | Orc Transport Ship | 170 | 50 | 0 | 25 | 1500 | 0 | large | — | — | — | — | 320 | — |
-| `ocat` | 粉碎者 | Demolisher | 220 | 50 | 4 | 40 | 425 | 2 | large | 72 | 89 | 1150 | 4.5 | 220 | ofor,ostr |
-| `odes` | 兽族护卫舰 | Orc Frigate | 250 | 100 | 0 | 30 | 575 | 0 | small | 55 | 69 | 600 | 1.5 | 350 | — |
-| `odoc` | 巨魔巫医 | Troll Witch Doctor | 145 | 25 | 2 | 30 | 315 | 0 | none | 10 | 14 | 600 | 1.75 | 270 | — |
-| `oeye` | 岗哨守卫 | Sentry Ward | 0 | 0 | — | 1 | 200 | 0 | medium | — | — | — | — | — | — |
-| `ogru` | 兽族步兵 | Grunt | 200 | 0 | 3 | 30 | 700 | 1 | large | 18 | 21 | 100 | 1.6 | 270 | — |
-| `ohun` | 巨魔猎头者 | Troll Headhunter | 135 | 20 | 2 | 20 | 350 | 0 | medium | 23 | 27 | 450 | 2.31 | 270 | ofor |
-| `ohwd` | 治疗守卫 | Healing Ward | 0 | 0 | — | 1 | 5 | 0 | medium | — | — | — | — | — | — |
-| `okod` | 科多兽 | Kodo Beast | 255 | 60 | 4 | 30 | 1000 | 1 | none | 16 | 20 | 500 | 1.44 | 220 | ofor |
-| `opeo` | 苦工 | Peon | 75 | 0 | 1 | 15 | 250 | 0 | medium | 7 | 8 | 90 | 3 | 190 | — |
-| `orai` | 掠夺者 | Raider | 180 | 40 | 3 | 28 | 610 | 1 | medium | 23 | 27 | 100 | 1.85 | 350 | — |
-| `oshm` | 萨满祭司 | Shaman | 130 | 20 | 2 | 30 | 335 | 0 | none | 8 | 9 | 600 | 2.1 | 270 | — |
-| `osp1` | 毒蛇守卫 | Serpent Ward | 0 | 0 | — | 20 | 75 | 0 | large | 11 | 13 | 600 | 1.5 | 0 | — |
-| `osp2` | 毒蛇守卫 | Serpent Ward | 0 | 0 | — | 20 | 135 | 0 | large | 23 | 26 | 600 | 1.5 | 0 | — |
-| `osp3` | 毒蛇守卫 | Serpent Ward | 0 | 0 | — | 20 | 135 | 0 | large | 41 | 45 | 600 | 1.5 | 0 | — |
-| `osp4` | 毒蛇守卫 | Serpent Ward | 0 | 0 | — | 20 | 135 | 0 | large | 41 | 45 | 600 | 1.5 | 0 | — |
-| `ospm` | 灵魂行者 | Spirit Walker | 195 | 35 | 3 | 38 | 500 | 0 | none | — | — | — | — | 270 | — |
-| `ospw` | 灵魂行者 | Spirit Walker | 195 | 35 | 3 | 38 | 500 | 0 | none | 17 | 22 | 400 | 1.75 | 270 | — |
-| `osw1` | 幽魂之狼 | Spirit Wolf | 0 | 0 | — | 20 | 200 | 0 | large | 11 | 12 | 90 | 1 | 320 | — |
-| `osw2` | 恐惧之狼 | Dire Wolf | 0 | 0 | — | 20 | 300 | 0 | large | 16 | 17 | 90 | 1 | 350 | — |
-| `osw3` | 阴影之狼 | Shadow Wolf | 0 | 0 | — | 20 | 500 | 0 | large | 21 | 22 | 90 | 1 | 350 | — |
-| `otau` | 牛头人 | Tauren | 280 | 80 | 5 | 44 | 1300 | 3 | large | 30 | 36 | 100 | 1.9 | 270 | otto |
-| `otbk` | 巨魔狂暴战士 | Troll Berserker | 135 | 20 | 2 | 20 | 450 | 0 | medium | 23 | 27 | 450 | 2.31 | 270 | ofor |
-| `otbr` | 巨魔蝙蝠骑士 | Troll Batrider | 160 | 40 | 2 | 28 | 325 | 0 | small | 13 | 15 | 300 | 1.8 | 320 | ovln |
-| `otot` | 静止陷阱 | Stasis Trap | 0 | 0 | — | 1 | 100 | 0 | medium | — | — | — | — | — | — |
-| `owyv` | 风骑士 | Wind Rider | 265 | 40 | 4 | 35 | 570 | 0 | small | 36 | 44 | 450 | 2 | 320 | — |
-| `nchg` | 邪恶的兽族步兵 | Fel Orc Grunt | 200 | 0 | 3 | 28 | 780 | 1 | large | 23 | 27 | 100 | 1.2 | 270 | — |
-| `nchr` | 邪恶的掠夺者 | Fel Orc Raider | 180 | 40 | 3 | 28 | 690 | 0 | small | 23 | 27 | 100 | 1.65 | 350 | — |
-| `nchw` | 邪恶的巫师 | Fel Orc Warlock | 220 | 0 | 2 | 22 | 360 | 0 | medium | 21 | 29 | 600 | 1.75 | 270 | — |
-| `nckb` | 邪恶的科多兽 | Fel Orc Kodo Beast | 255 | 60 | 4 | 40 | 900 | 1 | small | 16 | 20 | 500 | 1.2 | 220 | — |
-| `ncpn` | 邪恶的苦工 | Fel Orc Peon | 70 | 0 | 1 | 15 | 320 | 0 | large | 7 | 8 | 90 | 3 | 190 | — |
-| `negz` | 工程师加兹劳 | Engineer Gazlowe | 215 | 100 | 2 | 25 | 100 | 0 | large | — | — | — | 0 | 270 | — |
-| `ngbl` | 地精爆破工 | Goblin Blaster | 375 | 100 | — | 50 | 600 | 3 | large | 34 | 61 | 200 | 1.4 | 240 | — |
-| `nmsh` | 米纱 | Misha | 155 | 0 | 3 | 40 | 475 | 2 | large | 21 | 25 | 128 | 1.35 | 300 | — |
-| `nspc` | 支柱 | Support Column | 50 | 0 | — | 3 | 50 | 0 | fort | — | — | — | 0 | — | — |
-| `nw2w` | 兽族巫师 | Orc Warlock | 215 | 0 | 2 | 25 | 250 | 0 | large | 16 | 20 | 600 | 1.75 | 270 | — |
-| `odkt` | 德拉克苏尔 | Drak'thul | 145 | 20 | 2 | 30 | 675 | 2 | medium | 28 | 37 | 600 | 1.8 | 270 | — |
-| `ogrk` | 加索克 | Gar'thok | 200 | 0 | 3 | 30 | 700 | 1 | large | 18 | 21 | 100 | 1.6 | 270 | — |
-| `ojgn` | 兽族魔力战舰 | Orc Juggernaught | 500 | 200 | 0 | 35 | 1000 | 5 | large | 78 | 105 | 900 | 2 | 270 | — |
-| `omtg` | 马索格 | Mathog | 130 | 0 | 2 | 20 | 340 | 0 | large | 4 | 18 | 100 | 1.1 | 240 | — |
-| `onzg` | 那滋盖尔 | Nazgrel | 180 | 40 | 3 | 28 | 610 | 0 | medium | 23 | 27 | 100 | 1.85 | 350 | — |
-| `oosc` | 科多兽 | Kodo Beast | 195 | 35 | — | 30 | 330 | 0 | large | — | — | — | 0 | 180 | — |
-| `oswy` | 灵魂飞龙 | Spirit Wyvern | 130 | 0 | 3 | 40 | 520 | 0 | small | — | — | — | 0 | 350 | — |
-| `ovlj` | 沃尔京 | Vol'jin | 145 | 25 | 2 | 30 | 315 | 0 | none | 10 | 14 | 600 | 1.75 | 270 | — |
-| `owar` | 兽族战争首领 | Orc Warchief | 130 | 0 | 2 | 20 | 340 | 0 | large | 4 | 18 | 100 | 1.1 | 240 | — |
-| `ownr` | 双足飞龙 | Wyvern | 130 | 0 | 3 | 40 | 520 | 0 | small | 38 | 42 | 128 | 1.2 | 350 | — |
+| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲/级 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `nwad` | 观察守卫 | Watcher Ward | 0 | 0 | — | 1 | 200 | 0 | 2 | medium | — | — | — | — | — | — |
+| `obot` | 兽族运输船 | Orc Transport Ship | 170 | 50 | 0 | 25 | 1500 | 0 | 2 | large | — | — | — | — | 320 | — |
+| `ocat` | 粉碎者 | Demolisher | 220 | 50 | 4 | 40 | 425 | 2 | 2 | large | 72 | 89 | 1150 | 4.5 | 220 | ofor,ostr |
+| `odes` | 兽族护卫舰 | Orc Frigate | 250 | 100 | 0 | 30 | 575 | 0 | 2 | small | 55 | 69 | 600 | 1.5 | 350 | — |
+| `odoc` | 巨魔巫医 | Troll Witch Doctor | 145 | 25 | 2 | 30 | 315 | 0 | 2 | none | 10 | 14 | 600 | 1.75 | 270 | — |
+| `oeye` | 岗哨守卫 | Sentry Ward | 0 | 0 | — | 1 | 200 | 0 | 2 | medium | — | — | — | — | — | — |
+| `ogru` | 兽族步兵 | Grunt | 200 | 0 | 3 | 30 | 700 | 1 | 2 | large | 18 | 21 | 100 | 1.6 | 270 | — |
+| `ohun` | 巨魔猎头者 | Troll Headhunter | 135 | 20 | 2 | 20 | 350 | 0 | 2 | medium | 23 | 27 | 450 | 2.31 | 270 | ofor |
+| `ohwd` | 治疗守卫 | Healing Ward | 0 | 0 | — | 1 | 5 | 0 | 2 | medium | — | — | — | — | — | — |
+| `okod` | 科多兽 | Kodo Beast | 255 | 60 | 4 | 30 | 1000 | 1 | 2 | none | 16 | 20 | 500 | 1.44 | 220 | ofor |
+| `opeo` | 苦工 | Peon | 75 | 0 | 1 | 15 | 250 | 0 | 2 | medium | 7 | 8 | 90 | 3 | 190 | — |
+| `orai` | 掠夺者 | Raider | 180 | 40 | 3 | 28 | 610 | 1 | 2 | medium | 23 | 27 | 100 | 1.85 | 350 | — |
+| `oshm` | 萨满祭司 | Shaman | 130 | 20 | 2 | 30 | 335 | 0 | 2 | none | 8 | 9 | 600 | 2.1 | 270 | — |
+| `osp1` | 毒蛇守卫 | Serpent Ward | 0 | 0 | — | 20 | 75 | 0 | 2 | large | 11 | 13 | 600 | 1.5 | 0 | — |
+| `osp2` | 毒蛇守卫 | Serpent Ward | 0 | 0 | — | 20 | 135 | 0 | 2 | large | 23 | 26 | 600 | 1.5 | 0 | — |
+| `osp3` | 毒蛇守卫 | Serpent Ward | 0 | 0 | — | 20 | 135 | 0 | 2 | large | 41 | 45 | 600 | 1.5 | 0 | — |
+| `osp4` | 毒蛇守卫 | Serpent Ward | 0 | 0 | — | 20 | 135 | 0 | 2 | large | 41 | 45 | 600 | 1.5 | 0 | — |
+| `ospm` | 灵魂行者 | Spirit Walker | 195 | 35 | 3 | 38 | 500 | 0 | 2 | none | — | — | — | — | 270 | — |
+| `ospw` | 灵魂行者 | Spirit Walker | 195 | 35 | 3 | 38 | 500 | 0 | 2 | none | 17 | 22 | 400 | 1.75 | 270 | — |
+| `osw1` | 幽魂之狼 | Spirit Wolf | 0 | 0 | — | 20 | 200 | 0 | 2 | large | 11 | 12 | 90 | 1 | 320 | — |
+| `osw2` | 恐惧之狼 | Dire Wolf | 0 | 0 | — | 20 | 300 | 0 | 2 | large | 16 | 17 | 90 | 1 | 350 | — |
+| `osw3` | 阴影之狼 | Shadow Wolf | 0 | 0 | — | 20 | 500 | 0 | 2 | large | 21 | 22 | 90 | 1 | 350 | — |
+| `otau` | 牛头人 | Tauren | 280 | 80 | 5 | 44 | 1300 | 3 | 2 | large | 30 | 36 | 100 | 1.9 | 270 | otto |
+| `otbk` | 巨魔狂暴战士 | Troll Berserker | 135 | 20 | 2 | 20 | 450 | 0 | 2 | medium | 23 | 27 | 450 | 2.31 | 270 | ofor |
+| `otbr` | 巨魔蝙蝠骑士 | Troll Batrider | 160 | 40 | 2 | 28 | 325 | 0 | 2 | small | 13 | 15 | 300 | 1.8 | 320 | ovln |
+| `otot` | 静止陷阱 | Stasis Trap | 0 | 0 | — | 1 | 100 | 0 | 2 | medium | — | — | — | — | — | — |
+| `owyv` | 风骑士 | Wind Rider | 265 | 40 | 4 | 35 | 570 | 0 | 2 | small | 36 | 44 | 450 | 2 | 320 | — |
+| `nchg` | 邪恶的兽族步兵 | Fel Orc Grunt | 200 | 0 | 3 | 28 | 780 | 1 | 2 | large | 23 | 27 | 100 | 1.2 | 270 | — |
+| `nchr` | 邪恶的掠夺者 | Fel Orc Raider | 180 | 40 | 3 | 28 | 690 | 0 | 2 | small | 23 | 27 | 100 | 1.65 | 350 | — |
+| `nchw` | 邪恶的巫师 | Fel Orc Warlock | 220 | 0 | 2 | 22 | 360 | 0 | 2 | medium | 21 | 29 | 600 | 1.75 | 270 | — |
+| `nckb` | 邪恶的科多兽 | Fel Orc Kodo Beast | 255 | 60 | 4 | 40 | 900 | 1 | 2 | small | 16 | 20 | 500 | 1.2 | 220 | — |
+| `ncpn` | 邪恶的苦工 | Fel Orc Peon | 70 | 0 | 1 | 15 | 320 | 0 | 2 | large | 7 | 8 | 90 | 3 | 190 | — |
+| `negz` | 工程师加兹劳 | Engineer Gazlowe | 215 | 100 | 2 | 25 | 100 | 0 | 2 | large | — | — | — | 0 | 270 | — |
+| `ngbl` | 地精爆破工 | Goblin Blaster | 375 | 100 | — | 50 | 600 | 3 | 2 | large | 34 | 61 | 200 | 1.4 | 240 | — |
+| `nmsh` | 米纱 | Misha | 155 | 0 | 3 | 40 | 475 | 2 | 2 | large | 21 | 25 | 128 | 1.35 | 300 | — |
+| `nspc` | 支柱 | Support Column | 50 | 0 | — | 3 | 50 | 0 | 2 | fort | — | — | — | 0 | — | — |
+| `nw2w` | 兽族巫师 | Orc Warlock | 215 | 0 | 2 | 25 | 250 | 0 | 2 | large | 16 | 20 | 600 | 1.75 | 270 | — |
+| `odkt` | 德拉克苏尔 | Drak'thul | 145 | 20 | 2 | 30 | 675 | 2 | 2 | medium | 28 | 37 | 600 | 1.8 | 270 | — |
+| `ogrk` | 加索克 | Gar'thok | 200 | 0 | 3 | 30 | 700 | 1 | 2 | large | 18 | 21 | 100 | 1.6 | 270 | — |
+| `ojgn` | 兽族魔力战舰 | Orc Juggernaught | 500 | 200 | 0 | 35 | 1000 | 5 | 2 | large | 78 | 105 | 900 | 2 | 270 | — |
+| `omtg` | 马索格 | Mathog | 130 | 0 | 2 | 20 | 340 | 0 | 2 | large | 4 | 18 | 100 | 1.1 | 240 | — |
+| `onzg` | 那滋盖尔 | Nazgrel | 180 | 40 | 3 | 28 | 610 | 0 | 2 | medium | 23 | 27 | 100 | 1.85 | 350 | — |
+| `oosc` | 科多兽 | Kodo Beast | 195 | 35 | — | 30 | 330 | 0 | 2 | large | — | — | — | 0 | 180 | — |
+| `oswy` | 灵魂飞龙 | Spirit Wyvern | 130 | 0 | 3 | 40 | 520 | 0 | 2 | small | — | — | — | 0 | 350 | — |
+| `ovlj` | 沃尔京 | Vol'jin | 145 | 25 | 2 | 30 | 315 | 0 | 2 | none | 10 | 14 | 600 | 1.75 | 270 | — |
+| `owar` | 兽族战争首领 | Orc Warchief | 130 | 0 | 2 | 20 | 340 | 0 | 2 | large | 4 | 18 | 100 | 1.1 | 240 | — |
+| `ownr` | 双足飞龙 | Wyvern | 130 | 0 | 3 | 40 | 520 | 0 | 2 | small | 38 | 42 | 128 | 1.2 | 350 | — |
 
 **英雄**（17 个）
 
-| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `Obla` | 剑圣 | Blademaster | 425 | 100 | 5 | 55 | 100 | 0 | hero | 2 | 24 | 100 | 1.77 | 320 | ostr, ofrt |
-| `Ofar` | 先知 | Far Seer | 425 | 100 | 5 | 55 | 100 | 0 | hero | 2 | 8 | 600 | 2.28 | 320 | ostr, ofrt |
-| `Oshd` | 暗影猎手 | Shadow Hunter | 425 | 100 | 5 | 55 | 100 | 0 | hero | 2 | 8 | 600 | 2.28 | 320 | ostr, ofrt |
-| `Otch` | 牛头人酋长 | Tauren Chieftain | 425 | 100 | 5 | 55 | 100 | 1 | hero | 2 | 12 | 128 | 2.05 | 270 | ostr, ofrt |
-| `Nbbc` | 剑圣 | Blademaster | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 24 | 100 | 1.77 | 320 | — |
-| `Nsjs` | 熊猫酒仙 | Pandaren Brewmaster | 425 | 100 | — | 55 | 100 | 1 | hero | 2 | 12 | 100 | 2.22 | 320 | — |
-| `Ocbh` | 牛头人酋长 | Tauren Chieftain | 425 | 100 | — | 55 | 100 | 1 | hero | 2 | 12 | 128 | 2.05 | 250 | — |
-| `Ocb2` | 牛头人酋长 | Tauren Chieftain | 425 | 100 | — | 55 | 100 | 1 | hero | 2 | 12 | 128 | 2.05 | 250 | — |
-| `Odrt` | 先知 | Far Seer | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 8 | 600 | 2.28 | 320 | — |
-| `Ogld` | 巫师 | Warlock | 425 | 100 | — | 55 | 100 | 2 | hero | 84 | 160 | 1500 | 2.28 | 270 | — |
-| `Ogrh` | 剑圣 | Blademaster | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 24 | 100 | 1.77 | 320 | — |
-| `Opgh` | 剑圣 | Blademaster | 425 | 100 | — | 55 | 100 | 0 | hero | 14 | 36 | 100 | 1.77 | 320 | — |
-| `Orex` | 驯兽师 | Beastmaster | 425 | 100 | — | 40 | 100 | 1 | hero | 12 | 22 | 128 | 2.05 | 320 | — |
-| `Orkn` | 暗影猎手 | Shadow Hunter | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 8 | 600 | 2.28 | 320 | — |
-| `Osam` | 剑圣 | Blademaster | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 24 | 100 | 1.77 | 300 | — |
-| `Otcc` | 牛头人酋长 | Tauren Chieftain | 425 | 100 | — | 55 | 100 | 1 | hero | 2 | 12 | 128 | 2.05 | 250 | — |
-| `Othr` | 先知 | Far Seer | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 8 | 600 | 2.28 | 320 | — |
+| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲/级 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 | 属性 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `Obla` | 剑圣 | Blademaster | 425 | 100 | 5 | 55 | 100 | 0 | 0 | hero | 2 | 24 | 100 | 1.77 | 320 | ostr, ofrt | 力 18(+2) 敏 24(+1.75) 智 16(+2.25) 主属性 AGI |
+| `Ofar` | 先知 | Far Seer | 425 | 100 | 5 | 55 | 100 | 0 | 0 | hero | 2 | 8 | 600 | 2.28 | 320 | ostr, ofrt | 力 15(+2) 敏 18(+1) 智 19(+3) 主属性 INT |
+| `Oshd` | 暗影猎手 | Shadow Hunter | 425 | 100 | 5 | 55 | 100 | 0 | 0 | hero | 2 | 8 | 600 | 2.28 | 320 | ostr, ofrt | 力 15(+2) 敏 20(+1.5) 智 17(+2.5) 主属性 AGI |
+| `Otch` | 牛头人酋长 | Tauren Chieftain | 425 | 100 | 5 | 55 | 100 | 1 | 0 | hero | 2 | 12 | 128 | 2.05 | 270 | ostr, ofrt | 力 25(+3.2) 敏 10(+1.5) 智 15(+1.3) 主属性 STR |
+| `Nbbc` | 剑圣 | Blademaster | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 24 | 100 | 1.77 | 320 | — | 力 19(+2) 敏 23(+1.75) 智 16(+2.25) 主属性 AGI |
+| `Nsjs` | 熊猫酒仙 | Pandaren Brewmaster | 425 | 100 | — | 55 | 100 | 1 | 0 | hero | 2 | 12 | 100 | 2.22 | 320 | — | 力 23(+3) 敏 12(+1.5) 智 15(+1.5) 主属性 STR |
+| `Ocbh` | 牛头人酋长 | Tauren Chieftain | 425 | 100 | — | 55 | 100 | 1 | 0 | hero | 2 | 12 | 128 | 2.05 | 250 | — | 力 25(+3.2) 敏 10(+1.5) 智 14(+1.3) 主属性 STR |
+| `Ocb2` | 牛头人酋长 | Tauren Chieftain | 425 | 100 | — | 55 | 100 | 1 | 0 | hero | 2 | 12 | 128 | 2.05 | 250 | — | 力 25(+3.2) 敏 10(+1.5) 智 14(+1.3) 主属性 STR |
+| `Odrt` | 先知 | Far Seer | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 8 | 600 | 2.28 | 320 | — | 力 15(+2) 敏 18(+1) 智 19(+3) 主属性 INT |
+| `Ogld` | 巫师 | Warlock | 425 | 100 | — | 55 | 100 | 2 | 0 | hero | 84 | 160 | 1500 | 2.28 | 270 | — | 力 22(+2.7) 敏 13(+1.5) 智 17(+1.8) 主属性 STR |
+| `Ogrh` | 剑圣 | Blademaster | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 24 | 100 | 1.77 | 320 | — | 力 19(+2) 敏 23(+1.75) 智 16(+2.25) 主属性 AGI |
+| `Opgh` | 剑圣 | Blademaster | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 14 | 36 | 100 | 1.77 | 320 | — | 力 19(+2) 敏 23(+1.75) 智 16(+2.25) 主属性 AGI |
+| `Orex` | 驯兽师 | Beastmaster | 425 | 100 | — | 40 | 100 | 1 | 0 | hero | 12 | 22 | 128 | 2.05 | 320 | — | 力 25(+2.9) 敏 14(+1.3) 智 18(+2) 主属性 STR |
+| `Orkn` | 暗影猎手 | Shadow Hunter | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 8 | 600 | 2.28 | 320 | — | 力 15(+2) 敏 20(+1.5) 智 18(+2.5) 主属性 AGI |
+| `Osam` | 剑圣 | Blademaster | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 24 | 100 | 1.77 | 300 | — | 力 18(+2) 敏 23(+1.75) 智 16(+2.25) 主属性 AGI |
+| `Otcc` | 牛头人酋长 | Tauren Chieftain | 425 | 100 | — | 55 | 100 | 1 | 0 | hero | 2 | 12 | 128 | 2.05 | 250 | — | 力 25(+3.2) 敏 10(+1.5) 智 14(+1.3) 主属性 STR |
+| `Othr` | 先知 | Far Seer | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 8 | 600 | 2.28 | 320 | — | 力 16(+2) 敏 18(+1) 智 19(+3) 主属性 INT |
 
 **升级**（19 个）
 
-| id | 中文名 | 英文名 | 金 | 金/级 | 木 | 木/级 | 研究(s) | 研究/级 | 等级 | 前置 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| `Rome` | 钢铁近战武器,金属近战武器,终极近战武器 | Steel Melee Weapons,Thorium Melee Weapons,Arcanite Melee Weapons | 100 | 50 | 75 | 100 | 60 | 15 | 3 | ostr, ofrt |
-| `Rora` | 钢铁远程武器,金属远程武器,终极远程武器 | Steel Ranged Weapons,Thorium Ranged Weapons,Arcanite Ranged Weapons | 100 | 50 | 100 | 100 | 60 | 15 | 3 | ostr, ofrt |
-| `Roar` | 钢铁护甲,金属护甲,终极护甲 | Steel Armor,Thorium Armor,Arcanite Armor | 150 | 75 | 75 | 150 | 60 | 15 | 3 | ostr, ofrt |
-| `Rwdm` | 战鼓攻击力升级 | War Drums Damage Increase | 100 | 0 | 150 | 0 | 40 | 0 | 1 | ofrt,ofor |
-| `Ropg` | 掠夺 | Pillage | 75 | 0 | 25 | 0 | 45 | 0 | 1 | — |
-| `Robs` | 狂暴力量 | Berserker Strength | 50 | 0 | 150 | 0 | 40 | 0 | 1 | ostr |
-| `Rows` | 粉碎 | Pulverize | 100 | 0 | 250 | 0 | 40 | 0 | 1 | — |
-| `Roen` | 诱捕 | Ensnare | 50 | 0 | 75 | 0 | 40 | 0 | 1 | — |
-| `Rovs` | 浸毒武器 | Envenomed Spears | 100 | 0 | 150 | 0 | 40 | 0 | 1 | ofrt |
-| `Rowd` | 巫医专家训练,巫医大师训练 | Witch Doctor Adept Training,Witch Doctor Master Training | 100 | 0 | 50 | 100 | 60 | 15 | 2 | ofrt |
-| `Rost` | 萨满祭司专家训练,萨满祭司大师训练 | Shaman Adept Training,Shaman Master Training | 100 | 0 | 50 | 100 | 60 | 15 | 2 | ofrt |
-| `Rosp` | 尖刺障碍,中级尖刺障碍,高级尖刺障碍 | Spiked Barricades,Improved Spiked Barricades,Advanced Spiked Barricades | 25 | 25 | 75 | 100 | 60 | 15 | 3 | ostr, ofrt |
-| `Rotr` | 巨魔再生,中级巨魔再生,高级巨魔再生 | Troll Regeneration,Improved Troll Regeneration,Advanced Troll Regeneration | 100 | 0 | 100 | 0 | 35 | 0 | 1 | ostr,ofor |
-| `Rolf` | 液体炸弹 | Liquid Fire | 75 | 0 | 125 | 0 | 75 | 0 | 1 | ofrt,ovln |
-| `Rowt` | 灵魂行者专家训练,灵魂行者大师训练 | Spirit Walker Adept Training,Spirit Walker Master Training | 100 | 0 | 50 | 100 | 60 | 15 | 2 | ofrt |
-| `Rorb` | 加强型防御 | Reinforced Defenses | 50 | 0 | 200 | 0 | 60 | 0 | 1 | ofrt |
-| `Robk` | 狂暴愤怒升级 | Berserker Upgrade | 75 | 0 | 175 | 0 | 40 | 0 | 1 | ofrt,ofor |
-| `Ropm` | 背包技能 | Backpack | 50 | 0 | 25 | 0 | 20 | 0 | 1 | ovln |
-| `Robf` | 燃烧之油 | Burning Oil | 50 | 0 | 150 | 0 | 30 | 0 | 1 | ofrt |
+| id | 中文名 | 英文名 | 金 | 金/级 | 木 | 木/级 | 研究(s) | 研究/级 | 等级 | 前置 | 效果 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `Rome` | 钢铁近战武器,金属近战武器,终极近战武器 | Steel Melee Weapons,Thorium Melee Weapons,Arcanite Melee Weapons | 100 | 50 | 75 | 100 | 60 | 15 | 3 | ostr, ofrt | 攻击骰子(ratd)：基础 1，每级 1 |
+| `Rora` | 钢铁远程武器,金属远程武器,终极远程武器 | Steel Ranged Weapons,Thorium Ranged Weapons,Arcanite Ranged Weapons | 100 | 50 | 100 | 100 | 60 | 15 | 3 | ostr, ofrt | 攻击骰子(ratd)：基础 1，每级 1 |
+| `Roar` | 钢铁护甲,金属护甲,终极护甲 | Steel Armor,Thorium Armor,Arcanite Armor | 150 | 75 | 75 | 150 | 60 | 15 | 3 | ostr, ofrt | 护甲（每级 +defUp）(rarm) |
+| `Rwdm` | 战鼓攻击力升级 | War Drums Damage Increase | 100 | 0 | 150 | 0 | 40 | 0 | 1 | ofrt,ofor | 光环范围(raud)：基础 0.1，每级 0.1，代码 Aakb |
+| `Ropg` | 掠夺 | Pillage | 75 | 0 | 25 | 0 | 45 | 0 | 1 | — | — |
+| `Robs` | 狂暴力量 | Berserker Strength | 50 | 0 | 150 | 0 | 40 | 0 | 1 | ostr | 生命(rhpx)：基础 100；攻击伤害(ratx)：基础 3 |
+| `Rows` | 粉碎 | Pulverize | 100 | 0 | 250 | 0 | 40 | 0 | 1 | — | — |
+| `Roen` | 诱捕 | Ensnare | 50 | 0 | 75 | 0 | 40 | 0 | 1 | — | — |
+| `Rovs` | 浸毒武器 | Envenomed Spears | 100 | 0 | 150 | 0 | 40 | 0 | 1 | ofrt | — |
+| `Rowd` | 巫医专家训练,巫医大师训练 | Witch Doctor Adept Training,Witch Doctor Master Training | 100 | 0 | 50 | 100 | 60 | 15 | 2 | ofrt | 法力(rmnx)：基础 100，每级 100；法力回复(rmnr)：基础 0.325，每级 0.325；生命(rhpx)：基础 40，每级 40；攻击骰子(ratd)：基础 0，每级 0 |
+| `Rost` | 萨满祭司专家训练,萨满祭司大师训练 | Shaman Adept Training,Shaman Master Training | 100 | 0 | 50 | 100 | 60 | 15 | 2 | ofrt | 法力(rmnx)：基础 100，每级 100；法力回复(rmnr)：基础 0.325，每级 0.325；生命(rhpx)：基础 40，每级 40；攻击骰子(ratd)：基础 0，每级 0 |
+| `Rosp` | 尖刺障碍,中级尖刺障碍,高级尖刺障碍 | Spiked Barricades,Improved Spiked Barricades,Advanced Spiked Barricades | 25 | 25 | 75 | 100 | 60 | 15 | 3 | ostr, ofrt | 尖刺伤害(rspi)：基础 4，每级 6 |
+| `Rotr` | 巨魔再生,中级巨魔再生,高级巨魔再生 | Troll Regeneration,Improved Troll Regeneration,Advanced Troll Regeneration | 100 | 0 | 100 | 0 | 35 | 0 | 1 | ostr,ofor | 生命回复(rhpr)：基础 0.8，每级 1 |
+| `Rolf` | 液体炸弹 | Liquid Fire | 75 | 0 | 125 | 0 | 75 | 0 | 1 | ofrt,ovln | — |
+| `Rowt` | 灵魂行者专家训练,灵魂行者大师训练 | Spirit Walker Adept Training,Spirit Walker Master Training | 100 | 0 | 50 | 100 | 60 | 15 | 2 | ofrt | 法力(rmnx)：基础 150，每级 150；法力回复(rmnr)：基础 0.42，每级 0.42；生命(rhpx)：基础 60，每级 60；攻击骰子(ratd)：基础 0，每级 0 |
+| `Rorb` | 加强型防御 | Reinforced Defenses | 50 | 0 | 200 | 0 | 60 | 0 | 1 | ofrt | 护甲类型(rart)：基础 1 |
+| `Robk` | 狂暴愤怒升级 | Berserker Upgrade | 75 | 0 | 175 | 0 | 40 | 0 | 1 | ofrt,ofor | 科技上限(rtma)：基础 1，代码 ohun；科技上限(rtma)：基础 -1，代码 otbk |
+| `Ropm` | 背包技能 | Backpack | 50 | 0 | 25 | 0 | 20 | 0 | 1 | ovln | — |
+| `Robf` | 燃烧之油 | Burning Oil | 50 | 0 | 150 | 0 | 30 | 0 | 1 | ofrt | — |
 
 ## 3. 不死
 
 **建筑**（21 个）
 
-| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 | 训练/研究 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `uaod` | 黑暗祭坛 | Altar of Darkness | 180 | 50 | — | 60 | 900 | 5 | fort | — | — | — | 0 | — | — | Udea,Ulic,Udre,Ucrl |
-| `ubon` | 埋骨地 | Boneyard | 175 | 200 | — | 70 | 1500 | 5 | fort | — | — | — | 0 | — | unp2,usap | ufro；Rufb |
-| `ugol` | 闹鬼金矿 | Haunted Gold Mine | 255 | 220 | — | 100 | 950 | 5 | fort | — | — | — | 0 | — | — | — |
-| `ugrv` | 坟场 | Graveyard | 215 | 0 | — | 80 | 900 | 5 | fort | — | — | — | 0 | — | — | Rume,Ruar,Rura,Rucr |
-| `unp1` | 亡者大厅 | Halls of the Dead | 575 | 210 | — | 140 | 1750 | 5 | fort | 11 | 12 | 800 | 1 | — | — | uaco；Rupm |
-| `unp2` | 黑色城堡 | Black Citadel | 900 | 440 | — | 140 | 2000 | 5 | fort | 13 | 15 | 800 | 1 | — | uaod | uaco；Rupm |
-| `unpl` | 大墓地 | Necropolis | 255 | 0 | — | 100 | 1500 | 5 | fort | — | — | — | — | — | — | uaco；Rupm |
-| `usap` | 牺牲深渊 | Sacrificial Pit | 75 | 150 | — | 45 | 900 | 5 | fort | — | — | — | — | — | unp1 | — |
-| `usep` | 地穴 | Crypt | 200 | 50 | — | 60 | 1300 | 5 | fort | — | — | — | — | — | — | ugho,ucry,ugar；Ruac,Ruwb,Rugf,Rusf,Rubu |
-| `ushp` | 不死族船坞 | Undead Shipyard | 50 | 0 | — | 60 | 750 | 2 | fort | — | — | — | 0 | — | — | — |
-| `uslh` | 屠宰场 | Slaughterhouse | 140 | 135 | — | 60 | 1200 | 5 | fort | — | — | — | — | — | unp1,ugrv | umtw,uabo,uobs；Rupc,Rusp,Ruex |
-| `utod` | 诅咒神庙 | Temple of the Damned | 155 | 140 | — | 60 | 1100 | 5 | fort | — | — | — | — | — | unp1,ugrv | unec,uban；Rusl,Rusm |
-| `utom` | 古墓废墟 | Tomb of Relics | 130 | 30 | — | 60 | 475 | 5 | fort | — | — | — | 0 | — | — | — |
-| `uzg1` | 幽魂之塔 | Spirit Tower | 295 | 90 | — | 35 | 550 | 5 | fort | 27 | 32 | 700 | 1 | — | ugrv | — |
-| `uzg2` | 蛛网怪塔 | Nerubian Tower | 250 | 70 | — | 30 | 550 | 5 | fort | 9 | 10 | 700 | 1 | — | — | — |
-| `uzig` | 通灵塔 | Ziggurat | 150 | 50 | — | 50 | 550 | 5 | fort | — | — | — | — | — | — | — |
-| `ngni` | 腐烂谷仓 | Infected Granary | 0 | 0 | — | 3 | 500 | 0 | fort | — | — | — | 0 | — | — | — |
-| `nbsm` | 召唤底座之书 | Book of Summoning Pedestal | 50 | 0 | — | 3 | 50 | 0 | fort | — | — | — | 0 | — | — | — |
-| `ndmg` | 恶魔之门 | Demon Gate | 50 | 0 | — | 3 | 2000 | 5 | fort | — | — | — | 0 | — | — | nfel,ninf,nbal |
-| `nfrm` | 霜之哀伤底座 | Frostmourne Pedestal | 50 | 0 | — | 3 | 150000 | 0 | fort | — | — | — | 0 | — | — | — |
-| `nshr` | 神殿 | Shrine | 50 | 0 | — | 3 | 1200 | 0 | fort | — | — | — | 0 | — | — | — |
+| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲/级 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 | 训练/研究 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `uaod` | 黑暗祭坛 | Altar of Darkness | 180 | 50 | — | 60 | 900 | 5 | 1 | fort | — | — | — | 0 | — | — | Udea,Ulic,Udre,Ucrl |
+| `ubon` | 埋骨地 | Boneyard | 175 | 200 | — | 70 | 1500 | 5 | 1 | fort | — | — | — | 0 | — | unp2,usap | ufro；Rufb |
+| `ugol` | 闹鬼金矿 | Haunted Gold Mine | 255 | 220 | — | 100 | 950 | 5 | 1 | fort | — | — | — | 0 | — | — | — |
+| `ugrv` | 坟场 | Graveyard | 215 | 0 | — | 80 | 900 | 5 | 1 | fort | — | — | — | 0 | — | — | Rume,Ruar,Rura,Rucr |
+| `unp1` | 亡者大厅 | Halls of the Dead | 575 | 210 | — | 140 | 1750 | 5 | 1 | fort | 11 | 12 | 800 | 1 | — | — | uaco；Rupm |
+| `unp2` | 黑色城堡 | Black Citadel | 900 | 440 | — | 140 | 2000 | 5 | 1 | fort | 13 | 15 | 800 | 1 | — | uaod | uaco；Rupm |
+| `unpl` | 大墓地 | Necropolis | 255 | 0 | — | 100 | 1500 | 5 | 1 | fort | — | — | — | — | — | — | uaco；Rupm |
+| `usap` | 牺牲深渊 | Sacrificial Pit | 75 | 150 | — | 45 | 900 | 5 | 1 | fort | — | — | — | — | — | unp1 | — |
+| `usep` | 地穴 | Crypt | 200 | 50 | — | 60 | 1300 | 5 | 1 | fort | — | — | — | — | — | — | ugho,ucry,ugar；Ruac,Ruwb,Rugf,Rusf,Rubu |
+| `ushp` | 不死族船坞 | Undead Shipyard | 50 | 0 | — | 60 | 750 | 2 | 2 | fort | — | — | — | 0 | — | — | — |
+| `uslh` | 屠宰场 | Slaughterhouse | 140 | 135 | — | 60 | 1200 | 5 | 1 | fort | — | — | — | — | — | unp1,ugrv | umtw,uabo,uobs；Rupc,Rusp,Ruex |
+| `utod` | 诅咒神庙 | Temple of the Damned | 155 | 140 | — | 60 | 1100 | 5 | 1 | fort | — | — | — | — | — | unp1,ugrv | unec,uban；Rusl,Rusm |
+| `utom` | 古墓废墟 | Tomb of Relics | 130 | 30 | — | 60 | 475 | 5 | 1 | fort | — | — | — | 0 | — | — | — |
+| `uzg1` | 幽魂之塔 | Spirit Tower | 295 | 90 | — | 35 | 550 | 5 | 1 | fort | 27 | 32 | 700 | 1 | — | ugrv | — |
+| `uzg2` | 蛛网怪塔 | Nerubian Tower | 250 | 70 | — | 30 | 550 | 5 | 1 | fort | 9 | 10 | 700 | 1 | — | — | — |
+| `uzig` | 通灵塔 | Ziggurat | 150 | 50 | — | 50 | 550 | 5 | 1 | fort | — | — | — | — | — | — | — |
+| `ngni` | 腐烂谷仓 | Infected Granary | 0 | 0 | — | 3 | 500 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `nbsm` | 召唤底座之书 | Book of Summoning Pedestal | 50 | 0 | — | 3 | 50 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `ndmg` | 恶魔之门 | Demon Gate | 50 | 0 | — | 3 | 2000 | 5 | 2 | fort | — | — | — | 0 | — | — | nfel,ninf,nbal |
+| `nfrm` | 霜之哀伤底座 | Frostmourne Pedestal | 50 | 0 | — | 3 | 150000 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `nshr` | 神殿 | Shrine | 50 | 0 | — | 3 | 1200 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
 
 **单位**（35 个）
 
-| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `uabo` | 憎恶 | Abomination | 240 | 70 | 4 | 40 | 1175 | 2 | large | 33 | 39 | 128 | 1.9 | 270 | unp2 |
-| `uaco` | 侍僧 | Acolyte | 75 | 0 | 1 | 15 | 220 | 0 | medium | 9 | 10 | 90 | 2.5 | 220 | — |
-| `uban` | 女妖 | Banshee | 155 | 30 | 2 | 28 | 285 | 0 | none | 9 | 13 | 600 | 1.5 | 270 | — |
-| `ubsp` | 破坏者 | Destroyer | 300 | 85 | 5 | 1 | 900 | 3 | small | 19 | 21 | 450 | 1.35 | 320 | — |
-| `ucrm` | 钻入地下的穴居恶魔 | Burrowed Crypt Fiend | 215 | 40 | 3 | 30 | 550 | 0 | medium | — | — | — | 0 | — | ugrv |
-| `ucry` | 穴居恶魔 | Crypt Fiend | 215 | 40 | 3 | 30 | 550 | 0 | medium | 26 | 31 | 550 | 2 | 270 | ugrv |
-| `ucs1` | 腐尸甲虫 | Carrion Beetle | 0 | 0 | — | 20 | 140 | 2 | large | 8 | 9 | 90 | 1.5 | 270 | — |
-| `ucs2` | 腐尸甲虫 | Carrion Beetle | 0 | 0 | — | 20 | 275 | 2 | large | 15 | 18 | 90 | 1.5 | 270 | — |
-| `ucs3` | 腐尸甲虫 | Carrion Beetle | 0 | 0 | — | 20 | 410 | 2 | large | 22 | 27 | 90 | 1.5 | 270 | — |
-| `ucsB` | 钻入地下的腐尸甲虫 | Burrowed Carrion Beetle | 0 | 0 | — | 20 | 275 | 2 | large | — | — | — | 0 | — | — |
-| `ucsC` | 钻入地下的腐尸甲虫 | Burrowed Carrion Beetle | 0 | 0 | — | 20 | 410 | 2 | large | — | — | — | 0 | — | — |
-| `ufro` | 冰霜巨龙 | Frost Wyrm | 385 | 120 | 7 | 65 | 1350 | 1 | small | 93 | 115 | 300 | 3 | 270 | — |
-| `ugar` | 石像鬼 | Gargoyle | 185 | 30 | 2 | 35 | 410 | 3 | none | 61 | 70 | 128 | 1.4 | 350 | ugrv,unp1 |
-| `ugho` | 食尸鬼 | Ghoul | 120 | 0 | 2 | 18 | 340 | 0 | large | 12 | 14 | 90 | 1.3 | 270 | — |
-| `ugrm` | 石像形态下的石像鬼 | Stone Form Gargoyle | 185 | 30 | 2 | 35 | 410 | 15 | none | — | — | — | 0 | — | ugrv,unp2 |
-| `uloc` | 蝗虫 | Locust | 0 | 0 | — | 20 | 65 | 0 | small | 13 | 14 | 10 | 1 | 400 | — |
-| `umtw` | 绞肉车 | Meat Wagon | 230 | 50 | 4 | 36 | 380 | 2 | large | 71 | 88 | 1150 | 4 | 220 | — |
-| `unec` | 不死族巫师 | Necromancer | 145 | 20 | 2 | 24 | 305 | 0 | none | 8 | 9 | 600 | 1.8 | 270 | — |
-| `uobs` | 十胜石雕像 | Obsidian Statue | 200 | 35 | 3 | 35 | 550 | 4 | large | 7 | 8 | 575 | 2.1 | 270 | utom |
-| `uplg` | 疾病云雾 | Disease Cloud | 0 | 0 | — | 1 | 100 | 0 | medium | — | — | — | 0 | — | — |
-| `ushd` | 阴影 | Shade | 0 | 0 | 1 | 15 | 125 | 0 | medium | — | — | — | 0 | 350 | — |
-| `uske` | 骷髅战士 | Skeleton Warrior | 0 | 0 | — | 18 | 180 | 1 | large | 14 | 15 | 90 | 2 | 270 | — |
-| `uskm` | 骷髅魔法师 | Skeletal Mage | 0 | 0 | — | 30 | 230 | 0 | medium | 11 | 12 | 500 | 1.5 | 270 | — |
-| `uubs` | 不死族战舰 | Undead Battleship | 500 | 200 | 0 | 35 | 1000 | 5 | large | 78 | 105 | 900 | 2 | 270 | — |
-| `nzom` | 僵尸 | Zombie | 85 | 0 | 1 | 20 | 240 | 0 | medium | 10 | 11 | 100 | 1.35 | 270 | — |
-| `uabc` | 憎恶 | Abomination | 240 | 70 | 4 | 45 | 1080 | 2 | small | 33 | 39 | 128 | 1.9 | 270 | unp2 |
-| `uarb` | 飞艇 | Sky Barge | 240 | 60 | — | 30 | 500 | 0 | small | — | — | — | 0 | 270 | — |
-| `ubdd` | 萨皮洛恩 | Sapphiron | 385 | 120 | 7 | 80 | 1100 | 0 | small | 85 | 105 | 300 | 3 | 270 | — |
-| `ubdr` | 萨皮洛恩 | Sapphiron | 595 | 200 | 8 | 100 | 1800 | 6 | small | 48 | 81 | 500 | 1.5 | 300 | — |
-| `ubot` | 不死族运输船 | Undead Transport Ship | 170 | 50 | 0 | 25 | 1500 | 0 | large | — | — | — | — | 320 | — |
-| `udes` | 不死族族护卫舰 | Undead Frigate | 250 | 100 | 0 | 30 | 575 | 0 | small | 55 | 69 | 600 | 1.5 | 350 | — |
-| `uktg` | 克尔苏加德 | Kel'Thuzad | 195 | 0 | — | 30 | 280 | 0 | large | — | — | — | 0 | 240 | — |
-| `uktn` | 克尔苏加德 | Kel'Thuzad | 195 | 0 | — | 30 | 280 | 0 | large | 9 | 12 | 600 | 1.8 | 240 | — |
-| `uswb` | 追风之西尔瓦娜斯 | Sylvanas Windrunner | 225 | 0 | 3 | 35 | 400 | 3 | medium | 21 | 29 | 500 | 1.4 | 270 | — |
-| `nzlc` | 巫妖王 | Lich King | 0 | 0 | — | 1 | 100 | 0 | fort | — | — | — | 0 | — | — |
+| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲/级 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `uabo` | 憎恶 | Abomination | 240 | 70 | 4 | 40 | 1175 | 2 | 2 | large | 33 | 39 | 128 | 1.9 | 270 | unp2 |
+| `uaco` | 侍僧 | Acolyte | 75 | 0 | 1 | 15 | 220 | 0 | 2 | medium | 9 | 10 | 90 | 2.5 | 220 | — |
+| `uban` | 女妖 | Banshee | 155 | 30 | 2 | 28 | 285 | 0 | 2 | none | 9 | 13 | 600 | 1.5 | 270 | — |
+| `ubsp` | 破坏者 | Destroyer | 300 | 85 | 5 | 1 | 900 | 3 | 2 | small | 19 | 21 | 450 | 1.35 | 320 | — |
+| `ucrm` | 钻入地下的穴居恶魔 | Burrowed Crypt Fiend | 215 | 40 | 3 | 30 | 550 | 0 | 2 | medium | — | — | — | 0 | — | ugrv |
+| `ucry` | 穴居恶魔 | Crypt Fiend | 215 | 40 | 3 | 30 | 550 | 0 | 2 | medium | 26 | 31 | 550 | 2 | 270 | ugrv |
+| `ucs1` | 腐尸甲虫 | Carrion Beetle | 0 | 0 | — | 20 | 140 | 2 | 2 | large | 8 | 9 | 90 | 1.5 | 270 | — |
+| `ucs2` | 腐尸甲虫 | Carrion Beetle | 0 | 0 | — | 20 | 275 | 2 | 2 | large | 15 | 18 | 90 | 1.5 | 270 | — |
+| `ucs3` | 腐尸甲虫 | Carrion Beetle | 0 | 0 | — | 20 | 410 | 2 | 2 | large | 22 | 27 | 90 | 1.5 | 270 | — |
+| `ucsB` | 钻入地下的腐尸甲虫 | Burrowed Carrion Beetle | 0 | 0 | — | 20 | 275 | 2 | 2 | large | — | — | — | 0 | — | — |
+| `ucsC` | 钻入地下的腐尸甲虫 | Burrowed Carrion Beetle | 0 | 0 | — | 20 | 410 | 2 | 2 | large | — | — | — | 0 | — | — |
+| `ufro` | 冰霜巨龙 | Frost Wyrm | 385 | 120 | 7 | 65 | 1350 | 1 | 2 | small | 93 | 115 | 300 | 3 | 270 | — |
+| `ugar` | 石像鬼 | Gargoyle | 185 | 30 | 2 | 35 | 410 | 3 | 2 | none | 61 | 70 | 128 | 1.4 | 350 | ugrv,unp1 |
+| `ugho` | 食尸鬼 | Ghoul | 120 | 0 | 2 | 18 | 340 | 0 | 2 | large | 12 | 14 | 90 | 1.3 | 270 | — |
+| `ugrm` | 石像形态下的石像鬼 | Stone Form Gargoyle | 185 | 30 | 2 | 35 | 410 | 15 | 2 | none | — | — | — | 0 | — | ugrv,unp2 |
+| `uloc` | 蝗虫 | Locust | 0 | 0 | — | 20 | 65 | 0 | 2 | small | 13 | 14 | 10 | 1 | 400 | — |
+| `umtw` | 绞肉车 | Meat Wagon | 230 | 50 | 4 | 36 | 380 | 2 | 2 | large | 71 | 88 | 1150 | 4 | 220 | — |
+| `unec` | 不死族巫师 | Necromancer | 145 | 20 | 2 | 24 | 305 | 0 | 2 | none | 8 | 9 | 600 | 1.8 | 270 | — |
+| `uobs` | 十胜石雕像 | Obsidian Statue | 200 | 35 | 3 | 35 | 550 | 4 | 2 | large | 7 | 8 | 575 | 2.1 | 270 | utom |
+| `uplg` | 疾病云雾 | Disease Cloud | 0 | 0 | — | 1 | 100 | 0 | 2 | medium | — | — | — | 0 | — | — |
+| `ushd` | 阴影 | Shade | 0 | 0 | 1 | 15 | 125 | 0 | 2 | medium | — | — | — | 0 | 350 | — |
+| `uske` | 骷髅战士 | Skeleton Warrior | 0 | 0 | — | 18 | 180 | 1 | 2 | large | 14 | 15 | 90 | 2 | 270 | — |
+| `uskm` | 骷髅魔法师 | Skeletal Mage | 0 | 0 | — | 30 | 230 | 0 | 2 | medium | 11 | 12 | 500 | 1.5 | 270 | — |
+| `uubs` | 不死族战舰 | Undead Battleship | 500 | 200 | 0 | 35 | 1000 | 5 | 2 | large | 78 | 105 | 900 | 2 | 270 | — |
+| `nzom` | 僵尸 | Zombie | 85 | 0 | 1 | 20 | 240 | 0 | 2 | medium | 10 | 11 | 100 | 1.35 | 270 | — |
+| `uabc` | 憎恶 | Abomination | 240 | 70 | 4 | 45 | 1080 | 2 | 2 | small | 33 | 39 | 128 | 1.9 | 270 | unp2 |
+| `uarb` | 飞艇 | Sky Barge | 240 | 60 | — | 30 | 500 | 0 | 2 | small | — | — | — | 0 | 270 | — |
+| `ubdd` | 萨皮洛恩 | Sapphiron | 385 | 120 | 7 | 80 | 1100 | 0 | 2 | small | 85 | 105 | 300 | 3 | 270 | — |
+| `ubdr` | 萨皮洛恩 | Sapphiron | 595 | 200 | 8 | 100 | 1800 | 6 | 2 | small | 48 | 81 | 500 | 1.5 | 300 | — |
+| `ubot` | 不死族运输船 | Undead Transport Ship | 170 | 50 | 0 | 25 | 1500 | 0 | 2 | large | — | — | — | — | 320 | — |
+| `udes` | 不死族族护卫舰 | Undead Frigate | 250 | 100 | 0 | 30 | 575 | 0 | 2 | small | 55 | 69 | 600 | 1.5 | 350 | — |
+| `uktg` | 克尔苏加德 | Kel'Thuzad | 195 | 0 | — | 30 | 280 | 0 | 2 | large | — | — | — | 0 | 240 | — |
+| `uktn` | 克尔苏加德 | Kel'Thuzad | 195 | 0 | — | 30 | 280 | 0 | 2 | large | 9 | 12 | 600 | 1.8 | 240 | — |
+| `uswb` | 追风之西尔瓦娜斯 | Sylvanas Windrunner | 225 | 0 | 3 | 35 | 400 | 3 | 2 | medium | 21 | 29 | 500 | 1.4 | 270 | — |
+| `nzlc` | 巫妖王 | Lich King | 0 | 0 | — | 1 | 100 | 0 | 2 | fort | — | — | — | 0 | — | — |
 
 **英雄**（21 个）
 
-| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `Ucrl` | cryptlord | Crypt Lord | 425 | 100 | 5 | 55 | 25 | 0 | hero | 2 | 8 | 128 | 1.9 | 270 | unp1, unp2 |
-| `Udea` | 死亡骑士 | Death Knight | 425 | 100 | 5 | 55 | 100 | 1 | hero | 2 | 12 | 100 | 2.33 | 320 | unp1, unp2 |
-| `Udre` | 恐惧魔王 | Dreadlord | 425 | 100 | 5 | 55 | 100 | 0 | hero | 2 | 12 | 100 | 1.8 | 270 | unp1, unp2 |
-| `Ulic` | 巫妖 | Lich | 425 | 100 | 5 | 55 | 100 | 0 | hero | 2 | 8 | 600 | 1.9 | 270 | unp1, unp2 |
-| `Nklj` | 巫师 | Warlock | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 12 | 100 | 1.8 | 270 | — |
-| `Nkjx` | 巫师 | Warlock | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 12 | 100 | 1.8 | 270 | — |
-| `Nmag` | 深渊魔王 | Pit Lord | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 12 | 200 | 2.05 | 270 | — |
-| `Nman` | 深渊魔王 | Pit Lord | 425 | 100 | — | 60 | 4250 | 0 | hero | 15 | 22 | 200 | 1.3 | 250 | — |
-| `Npld` | 深渊魔王 | Pit Lord | 425 | 100 | — | 55 | 100 | 0 | hero | 12 | 22 | 128 | 2.05 | 250 | — |
-| `Uanb` | 地穴领主 | Crypt Lord | 425 | 100 | — | 55 | 25 | 0 | hero | 2 | 8 | 128 | 1.9 | 270 | — |
-| `Ubal` | 恐惧魔王 | Dreadlord | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 12 | 100 | 1.8 | 270 | — |
-| `Uclc` | 巫妖 | Lich | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 8 | 600 | 1.9 | 270 | — |
-| `Udth` | 恐惧魔王 | Dreadlord | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 12 | 100 | 1.8 | 270 | — |
-| `Uear` | 死亡骑士 | Death Knight | 425 | 100 | — | 40 | 100 | 2 | hero | 2 | 12 | 100 | 2.33 | 320 | — |
-| `Uktl` | 巫妖 | Lich | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 8 | 600 | 1.9 | 270 | — |
-| `Umal` | 恐惧魔王 | Dreadlord | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 12 | 100 | 1.8 | 270 | — |
-| `Usyl` | 黑暗游侠 | Dark Ranger | 425 | 100 | — | 40 | 100 | 0 | hero | 2 | 12 | 600 | 2.46 | 320 | — |
-| `Utic` | 恐惧魔王 | Dreadlord | 425 | 100 | — | 55 | 100 | 0 | divine | 2 | 12 | 100 | 1.8 | 270 | — |
-| `Uvar` | 恐惧魔王 | Dreadlord | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 12 | 100 | 1.8 | 270 | — |
-| `Uvng` | 恐惧魔王 | Dreadlord | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 12 | 100 | 1.8 | 270 | — |
-| `Uwar` | 巫师 | Warlock | 425 | 100 | — | 55 | 2000 | 0 | divine | 6 | 120 | 600 | 2 | 320 | — |
+| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲/级 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 | 属性 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `Ucrl` | cryptlord | Crypt Lord | 425 | 100 | 5 | 55 | 25 | 0 | 0 | hero | 2 | 8 | 128 | 1.9 | 270 | unp1, unp2 | 力 26(+3.2) 敏 14(+1.2) 智 14(+1.6) 主属性 STR |
+| `Udea` | 死亡骑士 | Death Knight | 425 | 100 | 5 | 55 | 100 | 1 | 0 | hero | 2 | 12 | 100 | 2.33 | 320 | unp1, unp2 | 力 23(+2.7) 敏 12(+1.5) 智 17(+1.8) 主属性 STR |
+| `Udre` | 恐惧魔王 | Dreadlord | 425 | 100 | 5 | 55 | 100 | 0 | 0 | hero | 2 | 12 | 100 | 1.8 | 270 | unp1, unp2 | 力 20(+2.5) 敏 16(+1) 智 18(+2.5) 主属性 STR |
+| `Ulic` | 巫妖 | Lich | 425 | 100 | 5 | 55 | 100 | 0 | 0 | hero | 2 | 8 | 600 | 1.9 | 270 | unp1, unp2 | 力 15(+2) 敏 14(+1) 智 20(+3.4) 主属性 INT |
+| `Nklj` | 巫师 | Warlock | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 12 | 100 | 1.8 | 270 | — | 力 20(+2.5) 敏 16(+1) 智 18(+4.5) 主属性 STR |
+| `Nkjx` | 巫师 | Warlock | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 12 | 100 | 1.8 | 270 | — | 力 20(+2.5) 敏 16(+1) 智 18(+4.5) 主属性 STR |
+| `Nmag` | 深渊魔王 | Pit Lord | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 12 | 200 | 2.05 | 270 | — | 力 25(+3) 敏 13(+1.2) 智 16(+1.8) 主属性 STR |
+| `Nman` | 深渊魔王 | Pit Lord | 425 | 100 | — | 60 | 4250 | 0 | 2 | hero | 15 | 22 | 200 | 1.3 | 250 | — | 力 30(+3) 敏 17(+1) 智 20(+2) 主属性 STR |
+| `Npld` | 深渊魔王 | Pit Lord | 425 | 100 | — | 55 | 100 | 0 | 2 | hero | 12 | 22 | 128 | 2.05 | 250 | — | 力 30(+3) 敏 17(+1) 智 20(+2) 主属性 STR |
+| `Uanb` | 地穴领主 | Crypt Lord | 425 | 100 | — | 55 | 25 | 0 | 0 | hero | 2 | 8 | 128 | 1.9 | 270 | — | 力 26(+3.2) 敏 14(+1.2) 智 14(+1.6) 主属性 STR |
+| `Ubal` | 恐惧魔王 | Dreadlord | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 12 | 100 | 1.8 | 270 | — | 力 20(+2.5) 敏 16(+1) 智 18(+4.5) 主属性 STR |
+| `Uclc` | 巫妖 | Lich | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 8 | 600 | 1.9 | 270 | — | 力 14(+1.6) 敏 14(+1) 智 20(+3.4) 主属性 INT |
+| `Udth` | 恐惧魔王 | Dreadlord | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 12 | 100 | 1.8 | 270 | — | 力 20(+2.5) 敏 16(+1) 智 18(+4.5) 主属性 STR |
+| `Uear` | 死亡骑士 | Death Knight | 425 | 100 | — | 40 | 100 | 2 | 0 | hero | 2 | 12 | 100 | 2.33 | 320 | — | 力 23(+2.7) 敏 12(+1.5) 智 17(+1.8) 主属性 STR |
+| `Uktl` | 巫妖 | Lich | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 8 | 600 | 1.9 | 270 | — | 力 14(+1.6) 敏 14(+1) 智 20(+3.4) 主属性 INT |
+| `Umal` | 恐惧魔王 | Dreadlord | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 12 | 100 | 1.8 | 270 | — | 力 20(+2.5) 敏 16(+1) 智 18(+2.5) 主属性 STR |
+| `Usyl` | 黑暗游侠 | Dark Ranger | 425 | 100 | — | 40 | 100 | 0 | 0 | hero | 2 | 12 | 600 | 2.46 | 320 | — | 力 18(+1.9) 敏 19(+1.5) 智 15(+2.6) 主属性 AGI |
+| `Utic` | 恐惧魔王 | Dreadlord | 425 | 100 | — | 55 | 100 | 0 | 0 | divine | 2 | 12 | 100 | 1.8 | 270 | — | 力 20(+2.5) 敏 16(+1) 智 18(+4.5) 主属性 STR |
+| `Uvar` | 恐惧魔王 | Dreadlord | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 12 | 100 | 1.8 | 270 | — | 力 20(+2.5) 敏 16(+1) 智 18(+4.5) 主属性 STR |
+| `Uvng` | 恐惧魔王 | Dreadlord | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 12 | 100 | 1.8 | 270 | — | 力 20(+2.5) 敏 16(+1) 智 18(+4.5) 主属性 STR |
+| `Uwar` | 巫师 | Warlock | 425 | 100 | — | 55 | 2000 | 0 | 2 | divine | 6 | 120 | 600 | 2 | 320 | — | 力 21(+3) 敏 17(+3) 智 20(+4) 主属性 INT |
 
 **升级**（18 个）
 
-| id | 中文名 | 英文名 | 金 | 金/级 | 木 | 木/级 | 研究(s) | 研究/级 | 等级 | 前置 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| `Rume` | 邪恶力量,中级邪恶力量,高级邪恶力量 | Unholy Strength,Improved Unholy Strength,Advanced Unholy Strength | 125 | 75 | 50 | 100 | 60 | 15 | 3 | unp1, unp2 |
-| `Rura` | 生物攻击,中级生物攻击,高级生物攻击 | Creature Attack,Improved Creature Attack,Advanced Creature Attack | 150 | 50 | 50 | 75 | 60 | 15 | 3 | unp1, unp2 |
-| `Ruar` | 邪恶装甲,中级邪恶装甲,高级邪恶装甲 | Unholy Armor,Improved Unholy Armor,Advanced Unholy Armor | 125 | 75 | 50 | 100 | 60 | 15 | 3 | unp1, unp2 |
-| `Ruac` | 吞食尸体 | Cannibalize | 75 | 0 | 0 | 0 | 30 | 0 | 1 | — |
-| `Rugf` | 食尸鬼狂热 | Ghoul Frenzy | 100 | 0 | 150 | 0 | 45 | 0 | 1 | ugrv,unp2 |
-| `Ruwb` | 蛛网 | Web | 150 | 0 | 150 | 0 | 30 | 0 | 1 | ugrv,unp1 |
-| `Rusf` | 石像形态 | Stone Form | 75 | 0 | 150 | 0 | 40 | 0 | 1 | ugrv,unp2 |
-| `Rune` | 不死族巫师专家训练,不死族巫师大师训练 | Necromancer Adept Training,Necromancer Master Training | 100 | 0 | 50 | 100 | 30 | 15 | 2 | unp2 |
-| `Ruba` | 女妖专家训练,女妖大师训练 | Banshee Adept Training,Banshee Master Training | 100 | 0 | 50 | 100 | 60 | 15 | 2 | unp2 |
-| `Rufb` | 冰冻喷吐 | Freezing Breath | 150 | 0 | 275 | 0 | 60 | 0 | 1 | — |
-| `Rusl` | 骨质增强术 | Skeletal Longevity | 50 | 0 | 75 | 0 | 15 | 0 | 1 | — |
-| `Rucr` | 生物甲壳,中级生物甲壳,高级生物甲壳 | Creature Carapace,Improved Creature Carapace,Advanced Creature Carapace | 150 | 50 | 75 | 125 | 60 | 15 | 3 | unp1, unp2 |
-| `Rupc` | 疾病云雾 | Disease Cloud | 100 | 0 | 200 | 0 | 45 | 0 | 1 | unp2 |
-| `Rusm` | 骷髅法术 | Skeletal Mastery | 125 | 0 | 150 | 0 | 30 | 0 | 1 | unp2 |
-| `Rubu` | 钻地 | Burrow | 75 | 0 | 75 | 0 | 45 | 0 | 1 | unp1,ugrv |
-| `Rusp` | Rusp | Destroyer Form | 75 | 0 | 150 | 0 | 60 | 0 | 1 | unp2,utom |
-| `Ruex` | 挖掘尸体 | Exhume Corpses | 75 | 0 | 50 | 0 | 20 | 0 | 1 | unp1 |
-| `Rupm` | 背包技能 | Backpack | 50 | 0 | 25 | 0 | 20 | 0 | 1 | utom |
+| id | 中文名 | 英文名 | 金 | 金/级 | 木 | 木/级 | 研究(s) | 研究/级 | 等级 | 前置 | 效果 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `Rume` | 邪恶力量,中级邪恶力量,高级邪恶力量 | Unholy Strength,Improved Unholy Strength,Advanced Unholy Strength | 125 | 75 | 50 | 100 | 60 | 15 | 3 | unp1, unp2 | 攻击骰子(ratd)：基础 1，每级 1 |
+| `Rura` | 生物攻击,中级生物攻击,高级生物攻击 | Creature Attack,Improved Creature Attack,Advanced Creature Attack | 150 | 50 | 50 | 75 | 60 | 15 | 3 | unp1, unp2 | 攻击骰子(ratd)：基础 1，每级 1 |
+| `Ruar` | 邪恶装甲,中级邪恶装甲,高级邪恶装甲 | Unholy Armor,Improved Unholy Armor,Advanced Unholy Armor | 125 | 75 | 50 | 100 | 60 | 15 | 3 | unp1, unp2 | 护甲（每级 +defUp）(rarm) |
+| `Ruac` | 吞食尸体 | Cannibalize | 75 | 0 | 0 | 0 | 30 | 0 | 1 | — | — |
+| `Rugf` | 食尸鬼狂热 | Ghoul Frenzy | 100 | 0 | 150 | 0 | 45 | 0 | 1 | ugrv,unp2 | 攻速(rats)：基础 0.25；移速(rmvx)：基础 80 |
+| `Ruwb` | 蛛网 | Web | 150 | 0 | 150 | 0 | 30 | 0 | 1 | ugrv,unp1 | — |
+| `Rusf` | 石像形态 | Stone Form | 75 | 0 | 150 | 0 | 40 | 0 | 1 | ugrv,unp2 | — |
+| `Rune` | 不死族巫师专家训练,不死族巫师大师训练 | Necromancer Adept Training,Necromancer Master Training | 100 | 0 | 50 | 100 | 30 | 15 | 2 | unp2 | 法力(rmnx)：基础 100，每级 100；法力回复(rmnr)：基础 0.325，每级 0.325；生命(rhpx)：基础 40，每级 40；攻击骰子(ratd)：基础 0，每级 0 |
+| `Ruba` | 女妖专家训练,女妖大师训练 | Banshee Adept Training,Banshee Master Training | 100 | 0 | 50 | 100 | 60 | 15 | 2 | unp2 | 法力(rmnx)：基础 100，每级 100；法力回复(rmnr)：基础 0.325，每级 0.325；生命(rhpx)：基础 40，每级 40；攻击骰子(ratd)：基础 0，每级 0 |
+| `Rufb` | 冰冻喷吐 | Freezing Breath | 150 | 0 | 275 | 0 | 60 | 0 | 1 | — | — |
+| `Rusl` | 骨质增强术 | Skeletal Longevity | 50 | 0 | 75 | 0 | 15 | 0 | 1 | — | 亡灵持续时间(rrai)：基础 15 |
+| `Rucr` | 生物甲壳,中级生物甲壳,高级生物甲壳 | Creature Carapace,Improved Creature Carapace,Advanced Creature Carapace | 150 | 50 | 75 | 125 | 60 | 15 | 3 | unp1, unp2 | 护甲（每级 +defUp）(rarm) |
+| `Rupc` | 疾病云雾 | Disease Cloud | 100 | 0 | 200 | 0 | 45 | 0 | 1 | unp2 | — |
+| `Rusm` | 骷髅法术 | Skeletal Mastery | 125 | 0 | 150 | 0 | 30 | 0 | 1 | unp2 | 技能等级(rlev)：基础 1，每级 1，代码 Arai |
+| `Rubu` | 钻地 | Burrow | 75 | 0 | 75 | 0 | 45 | 0 | 1 | unp1,ugrv | — |
+| `Rusp` | Rusp | Destroyer Form | 75 | 0 | 150 | 0 | 60 | 0 | 1 | unp2,utom | — |
+| `Ruex` | 挖掘尸体 | Exhume Corpses | 75 | 0 | 50 | 0 | 20 | 0 | 1 | unp1 | — |
+| `Rupm` | 背包技能 | Backpack | 50 | 0 | 25 | 0 | 20 | 0 | 1 | utom | — |
 
 ## 4. 暗夜
 
 **建筑**（31 个）
 
-| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 | 训练/研究 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `eaoe` | 知识古树 | Ancient of Lore | 155 | 145 | — | 70 | 900 | 2 | fort | 41 | 50 | 128 | 2.5 | 40 | etoa,edob | edry,edoc,emtg；Resi,Redc,Rers,Rehs,Reeb |
-| `eaom` | 战争古树 | Ancient of War | 150 | 60 | — | 60 | 1000 | 2 | fort | 45 | 55 | 128 | 2.5 | 40 | — | earc,esen,ebal；Resc,Reib,Remk,Remg,Repb |
-| `eaow` | 风之古树 | Ancient of Wind | 150 | 140 | — | 60 | 900 | 2 | fort | 38 | 46 | 128 | 2.5 | 40 | etoa | ehip,edot,efdr；Redt,Reht,Reec |
-| `eate` | 长者祭坛 | Altar of Elders | 180 | 50 | — | 60 | 900 | 5 | fort | — | — | — | — | — | — | Edem,Ekee,Emoo,Ewar |
-| `eden` | 奇迹古树 | Ancient of Wonders | 90 | 30 | — | 60 | 450 | 2 | fort | 21 | 25 | 128 | 2.5 | 40 | — | — |
-| `edob` | 猎手大厅 | Hunter's Hall | 210 | 100 | — | 60 | 1100 | 5 | fort | — | — | — | — | — | etol | Resm,Rema,Resw,Rerh,Reuv,Rews |
-| `edos` | 奇美拉栖木 | Chimaera Roost | 140 | 190 | — | 80 | 1200 | 5 | fort | — | — | — | — | — | etoe,eaow | echm；Recb |
-| `egol` | 被缠绕的金矿 | Entangled Gold Mine | 0 | 0 | — | 60 | 800 | 2 | fort | — | — | — | — | — | — | — |
-| `emow` | 月亮井 | Moon Well | 180 | 40 | — | 50 | 600 | 5 | fort | — | — | — | — | — | — | — |
-| `eshy` | 暗夜精灵族船坞 | Night Elf Shipyard | 50 | 0 | — | 60 | 1200 | 5 | fort | — | — | — | — | — | — | — |
-| `etoa` | 远古之树 | Tree of Ages | 660 | 365 | — | 140 | 1700 | 2 | fort | 49 | 60 | 128 | 2.5 | 40 | — | ewsp；Renb,Repm |
-| `etoe` | 永恒之树 | Tree of Eternity | 990 | 565 | — | 140 | 2000 | 2 | fort | 60 | 74 | 128 | 2.5 | 40 | eate | ewsp；Renb,Repm |
-| `etol` | 生命之树 | Tree of Life | 340 | 185 | — | 120 | 1300 | 2 | fort | 41 | 50 | 128 | 2.5 | 40 | — | ewsp；Renb,Repm |
-| `etrp` | 远古守护者 | Ancient Protector | 135 | 80 | — | 60 | 600 | 1 | fort | 26 | 33 | 128 | 1.5 | 40 | edob | — |
-| `nbwd` | 兽穴 | Barrow Den | 210 | 100 | — | 60 | 1100 | 2 | fort | — | — | — | 0 | — | — | — |
-| `ncap` | 远古守护者 | Corrupted Ancient Protector | 240 | 130 | — | 70 | 500 | 2 | fort | 34 | 41 | 128 | 1.5 | 40 | edob | — |
-| `ncaw` | 战争古树 | Corrupted Ancient of War | 255 | 70 | — | 70 | 800 | 2 | fort | 45 | 55 | 128 | 2.5 | 40 | — | — |
-| `ncta` | 远古之树 | Corrupted Tree of Ages | 270 | 80 | — | 60 | 2000 | 2 | fort | 49 | 60 | 128 | 2.5 | 40 | — | — |
-| `ncte` | 永恒之树 | Corrupted Tree of Eternity | 995 | 200 | — | 80 | 2500 | 2 | fort | 60 | 74 | 128 | 2.5 | 40 | — | — |
-| `nctl` | 生命之树 | Corrupted Tree of Life | 385 | 0 | — | 110 | 1500 | 2 | fort | 41 | 50 | 128 | 2.5 | 40 | — | — |
-| `nfnp` | 威力之泉 | Fountain of Power | 50 | 0 | — | 3 | 150000 | 0 | fort | — | — | — | 0 | — | — | — |
-| `nfv0` | 暗夜精灵族渔村 | Night Elf Fishing Village | 50 | 0 | — | 3 | 1200 | 0 | fort | — | — | — | 0 | — | — | — |
-| `nfv1` | 暗夜精灵族渔村 | Night Elf Fishing Village | 50 | 0 | — | 3 | 1200 | 0 | fort | — | — | — | 0 | — | — | — |
-| `nfv2` | 暗夜精灵族渔村 | Night Elf Fishing Village | 50 | 0 | — | 3 | 1200 | 0 | fort | — | — | — | 0 | — | — | — |
-| `nfv3` | 暗夜精灵族渔村 | Night Elf Fishing Village | 50 | 0 | — | 3 | 1200 | 0 | fort | — | — | — | 0 | — | — | — |
-| `nfv4` | 暗夜精灵族渔村 | Night Elf Fishing Village | 50 | 0 | — | 3 | 1200 | 0 | fort | — | — | — | 0 | — | — | — |
-| `ngob` | 魔法宝石塔 | Enchanted Gemstone Obelisk | 50 | 0 | — | 3 | 150000 | 0 | fort | — | — | — | 0 | — | — | — |
-| `nhcn` | 半神赛纳留斯之角 | Horn of Cenarius Pedestal | 50 | 0 | — | 3 | 150000 | 0 | fort | — | — | — | 0 | — | — | — |
-| `nvr0` | 暗夜精灵族渔村 | Night Elf Fishing Village | 50 | 0 | — | 3 | 1200 | 0 | fort | — | — | — | 0 | — | — | — |
-| `nvr1` | 暗夜精灵族渔村 | Night Elf Fishing Village | 50 | 0 | — | 3 | 1200 | 0 | fort | — | — | — | 0 | — | — | — |
-| `nvr2` | 暗夜精灵族渔村 | Night Elf Fishing Village | 50 | 0 | — | 3 | 1200 | 0 | fort | — | — | — | 0 | — | — | — |
+| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲/级 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 | 训练/研究 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `eaoe` | 知识古树 | Ancient of Lore | 155 | 145 | — | 70 | 900 | 2 | 5 | fort | 41 | 50 | 128 | 2.5 | 40 | etoa,edob | edry,edoc,emtg；Resi,Redc,Rers,Rehs,Reeb |
+| `eaom` | 战争古树 | Ancient of War | 150 | 60 | — | 60 | 1000 | 2 | 5 | fort | 45 | 55 | 128 | 2.5 | 40 | — | earc,esen,ebal；Resc,Reib,Remk,Remg,Repb |
+| `eaow` | 风之古树 | Ancient of Wind | 150 | 140 | — | 60 | 900 | 2 | 5 | fort | 38 | 46 | 128 | 2.5 | 40 | etoa | ehip,edot,efdr；Redt,Reht,Reec |
+| `eate` | 长者祭坛 | Altar of Elders | 180 | 50 | — | 60 | 900 | 5 | 0 | fort | — | — | — | — | — | — | Edem,Ekee,Emoo,Ewar |
+| `eden` | 奇迹古树 | Ancient of Wonders | 90 | 30 | — | 60 | 450 | 2 | 5 | fort | 21 | 25 | 128 | 2.5 | 40 | — | — |
+| `edob` | 猎手大厅 | Hunter's Hall | 210 | 100 | — | 60 | 1100 | 5 | 1 | fort | — | — | — | — | — | etol | Resm,Rema,Resw,Rerh,Reuv,Rews |
+| `edos` | 奇美拉栖木 | Chimaera Roost | 140 | 190 | — | 80 | 1200 | 5 | 1 | fort | — | — | — | — | — | etoe,eaow | echm；Recb |
+| `egol` | 被缠绕的金矿 | Entangled Gold Mine | 0 | 0 | — | 60 | 800 | 2 | 5 | fort | — | — | — | — | — | — | — |
+| `emow` | 月亮井 | Moon Well | 180 | 40 | — | 50 | 600 | 5 | 1 | fort | — | — | — | — | — | — | — |
+| `eshy` | 暗夜精灵族船坞 | Night Elf Shipyard | 50 | 0 | — | 60 | 1200 | 5 | 2 | fort | — | — | — | — | — | — | — |
+| `etoa` | 远古之树 | Tree of Ages | 660 | 365 | — | 140 | 1700 | 2 | 5 | fort | 49 | 60 | 128 | 2.5 | 40 | — | ewsp；Renb,Repm |
+| `etoe` | 永恒之树 | Tree of Eternity | 990 | 565 | — | 140 | 2000 | 2 | 5 | fort | 60 | 74 | 128 | 2.5 | 40 | eate | ewsp；Renb,Repm |
+| `etol` | 生命之树 | Tree of Life | 340 | 185 | — | 120 | 1300 | 2 | 5 | fort | 41 | 50 | 128 | 2.5 | 40 | — | ewsp；Renb,Repm |
+| `etrp` | 远古守护者 | Ancient Protector | 135 | 80 | — | 60 | 600 | 1 | 2 | fort | 26 | 33 | 128 | 1.5 | 40 | edob | — |
+| `nbwd` | 兽穴 | Barrow Den | 210 | 100 | — | 60 | 1100 | 2 | 0 | fort | — | — | — | 0 | — | — | — |
+| `ncap` | 远古守护者 | Corrupted Ancient Protector | 240 | 130 | — | 70 | 500 | 2 | 3 | fort | 34 | 41 | 128 | 1.5 | 40 | edob | — |
+| `ncaw` | 战争古树 | Corrupted Ancient of War | 255 | 70 | — | 70 | 800 | 2 | 5 | fort | 45 | 55 | 128 | 2.5 | 40 | — | — |
+| `ncta` | 远古之树 | Corrupted Tree of Ages | 270 | 80 | — | 60 | 2000 | 2 | 3 | fort | 49 | 60 | 128 | 2.5 | 40 | — | — |
+| `ncte` | 永恒之树 | Corrupted Tree of Eternity | 995 | 200 | — | 80 | 2500 | 2 | 3 | fort | 60 | 74 | 128 | 2.5 | 40 | — | — |
+| `nctl` | 生命之树 | Corrupted Tree of Life | 385 | 0 | — | 110 | 1500 | 2 | 3 | fort | 41 | 50 | 128 | 2.5 | 40 | — | — |
+| `nfnp` | 威力之泉 | Fountain of Power | 50 | 0 | — | 3 | 150000 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `nfv0` | 暗夜精灵族渔村 | Night Elf Fishing Village | 50 | 0 | — | 3 | 1200 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `nfv1` | 暗夜精灵族渔村 | Night Elf Fishing Village | 50 | 0 | — | 3 | 1200 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `nfv2` | 暗夜精灵族渔村 | Night Elf Fishing Village | 50 | 0 | — | 3 | 1200 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `nfv3` | 暗夜精灵族渔村 | Night Elf Fishing Village | 50 | 0 | — | 3 | 1200 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `nfv4` | 暗夜精灵族渔村 | Night Elf Fishing Village | 50 | 0 | — | 3 | 1200 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `ngob` | 魔法宝石塔 | Enchanted Gemstone Obelisk | 50 | 0 | — | 3 | 150000 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `nhcn` | 半神赛纳留斯之角 | Horn of Cenarius Pedestal | 50 | 0 | — | 3 | 150000 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `nvr0` | 暗夜精灵族渔村 | Night Elf Fishing Village | 50 | 0 | — | 3 | 1200 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `nvr1` | 暗夜精灵族渔村 | Night Elf Fishing Village | 50 | 0 | — | 3 | 1200 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
+| `nvr2` | 暗夜精灵族渔村 | Night Elf Fishing Village | 50 | 0 | — | 3 | 1200 | 0 | 2 | fort | — | — | — | 0 | — | — | — |
 
 **单位**（30 个）
 
-| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `earc` | 弓箭手 | Archer | 130 | 10 | 2 | 20 | 245 | 0 | medium | 16 | 18 | 500 | 1.5 | 270 | — |
-| `ebal` | 投刃车 | Glaive Thrower | 210 | 65 | 3 | 48 | 300 | 2 | large | 36 | 53 | 1150 | 3.5 | 220 | edob |
-| `ebsh` | 暗夜精灵族战舰 | Night Elf Battleship | 500 | 200 | 0 | 35 | 1000 | 5 | large | 78 | 105 | 900 | 2 | 270 | — |
-| `echm` | 奇美拉 | Chimaera | 330 | 70 | 5 | 60 | 1000 | 2 | small | 45 | 55 | 850 | 2.5 | 250 | — |
-| `edcm` | 利爪德鲁伊 | Druid of the Claw | 255 | 80 | 4 | 30 | 810 | 3 | large | 27 | 32 | 100 | 1.5 | 270 | etoa |
-| `edes` | 暗夜精灵族护卫舰 | Night Elf Frigate | 250 | 100 | 0 | 30 | 575 | 0 | small | 55 | 69 | 600 | 1.5 | 350 | — |
-| `edoc` | 利爪德鲁伊 | Druid of the Claw | 255 | 80 | 4 | 35 | 430 | 1 | large | 19 | 22 | 100 | 1.5 | 270 | etoa |
-| `edot` | 猛禽德鲁伊 | Druid of the Talon | 135 | 20 | 2 | 22 | 300 | 0 | none | 11 | 13 | 600 | 1.6 | 270 | — |
-| `edry` | 树妖 | Dryad | 145 | 60 | 3 | 30 | 435 | 0 | none | 17 | 19 | 500 | 2 | 350 | — |
-| `edtm` | 猛禽德鲁伊 | Druid of the Talon | 135 | 20 | 2 | 22 | 300 | 0 | none | 35 | 41 | 600 | 1.75 | 350 | — |
-| `efdr` | 精灵龙 | Faerie Dragon | 155 | 25 | 2 | 25 | 450 | 0 | small | 14 | 16 | 300 | 1.75 | 350 | eden |
-| `efon` | 树人 | Treant | 0 | 0 | — | 30 | 300 | 0 | large | 15 | 17 | 100 | 1.75 | 220 | — |
-| `ehip` | 角鹰兽 | Hippogryph | 160 | 20 | 2 | 30 | 525 | 0 | none | 50 | 57 | 128 | 1.05 | 400 | — |
-| `ehpr` | 角鹰兽骑士 | Hippogryph Rider | 290 | 30 | 4 | 1 | 765 | 1 | small | 16 | 18 | 400 | 1.1 | 350 | — |
-| `emtg` | 山岭巨人 | Mountain Giant | 425 | 100 | 7 | 50 | 1600 | 4 | medium | 28 | 40 | 128 | 2.5 | 270 | etoa,eden |
-| `esen` | 女猎手 | Huntress | 195 | 20 | 3 | 30 | 600 | 2 | none | 16 | 18 | 225 | 1.8 | 350 | edob |
-| `espv` | 复仇天神 | Avatar of Vengeance | 0 | 0 | — | 20 | 1200 | 2 | large | 25 | 36 | 450 | 1.35 | 320 | — |
-| `even` | 复仇之魂 | Spirit of Vengeance | 0 | 0 | — | 20 | 500 | 5 | large | 17 | 21 | 450 | 1.35 | 270 | — |
-| `ewsp` | 小精灵 | Wisp | 60 | 0 | 1 | 14 | 120 | 0 | medium | — | — | — | — | 270 | — |
-| `now2` | 猫头鹰侦察者 | Owl Scout | 0 | 0 | — | 1 | 40 | 0 | medium | — | — | — | 0 | 350 | — |
-| `now3` | 猫头鹰侦察者 | Owl Scout | 0 | 0 | — | 1 | 40 | 0 | medium | — | — | — | 0 | 400 | — |
-| `nowl` | 猫头鹰侦察者 | Owl Scout | 0 | 0 | — | 1 | 40 | 0 | medium | — | — | — | 0 | 270 | — |
-| `eilw` | 囚车 | Prison Wagon | 195 | 35 | — | 30 | 330 | 0 | large | — | — | — | 0 | 180 | — |
-| `enec` | 暗夜精灵信使 | Night Elf Runner | 0 | 0 | — | 10 | 15 | 0 | medium | — | — | — | 0 | 190 | — |
-| `ensh` | 娜萨 | Naisha | 195 | 20 | 3 | 30 | 700 | 3 | large | 27 | 31 | 225 | 1.8 | 350 | — |
-| `eshd` | 塞恩德里斯 | Shandris | 215 | 20 | 2 | 20 | 450 | 0 | medium | 27 | 32 | 600 | 1.3 | 270 | — |
-| `etrs` | 暗夜精灵族运输船 | Night Elf Transport Ship | 170 | 50 | 0 | 25 | 1500 | 0 | large | — | — | — | — | 320 | — |
-| `nssn` | 守望者 | Warden | 195 | 20 | 3 | 30 | 550 | 2 | large | 9 | 16 | 650 | 1 | 300 | — |
-| `nthr` | 萨里法斯 | Tharifas | 510 | 150 | 6 | 70 | 800 | 5 | small | 54 | 93 | 500 | 1.5 | 300 | — |
-| `nwat` | 岗哨 | Sentry | 140 | 0 | 2 | 25 | 300 | 1 | large | 10 | 11 | 100 | 1.6 | 280 | — |
+| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲/级 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `earc` | 弓箭手 | Archer | 130 | 10 | 2 | 20 | 245 | 0 | 2 | medium | 16 | 18 | 500 | 1.5 | 270 | — |
+| `ebal` | 投刃车 | Glaive Thrower | 210 | 65 | 3 | 48 | 300 | 2 | 2 | large | 36 | 53 | 1150 | 3.5 | 220 | edob |
+| `ebsh` | 暗夜精灵族战舰 | Night Elf Battleship | 500 | 200 | 0 | 35 | 1000 | 5 | 2 | large | 78 | 105 | 900 | 2 | 270 | — |
+| `echm` | 奇美拉 | Chimaera | 330 | 70 | 5 | 60 | 1000 | 2 | 2 | small | 45 | 55 | 850 | 2.5 | 250 | — |
+| `edcm` | 利爪德鲁伊 | Druid of the Claw | 255 | 80 | 4 | 30 | 810 | 3 | 2 | large | 27 | 32 | 100 | 1.5 | 270 | etoa |
+| `edes` | 暗夜精灵族护卫舰 | Night Elf Frigate | 250 | 100 | 0 | 30 | 575 | 0 | 2 | small | 55 | 69 | 600 | 1.5 | 350 | — |
+| `edoc` | 利爪德鲁伊 | Druid of the Claw | 255 | 80 | 4 | 35 | 430 | 1 | 2 | large | 19 | 22 | 100 | 1.5 | 270 | etoa |
+| `edot` | 猛禽德鲁伊 | Druid of the Talon | 135 | 20 | 2 | 22 | 300 | 0 | 2 | none | 11 | 13 | 600 | 1.6 | 270 | — |
+| `edry` | 树妖 | Dryad | 145 | 60 | 3 | 30 | 435 | 0 | 2 | none | 17 | 19 | 500 | 2 | 350 | — |
+| `edtm` | 猛禽德鲁伊 | Druid of the Talon | 135 | 20 | 2 | 22 | 300 | 0 | 2 | none | 35 | 41 | 600 | 1.75 | 350 | — |
+| `efdr` | 精灵龙 | Faerie Dragon | 155 | 25 | 2 | 25 | 450 | 0 | 2 | small | 14 | 16 | 300 | 1.75 | 350 | eden |
+| `efon` | 树人 | Treant | 0 | 0 | — | 30 | 300 | 0 | 5 | large | 15 | 17 | 100 | 1.75 | 220 | — |
+| `ehip` | 角鹰兽 | Hippogryph | 160 | 20 | 2 | 30 | 525 | 0 | 2 | none | 50 | 57 | 128 | 1.05 | 400 | — |
+| `ehpr` | 角鹰兽骑士 | Hippogryph Rider | 290 | 30 | 4 | 1 | 765 | 1 | 2 | small | 16 | 18 | 400 | 1.1 | 350 | — |
+| `emtg` | 山岭巨人 | Mountain Giant | 425 | 100 | 7 | 50 | 1600 | 4 | 2 | medium | 28 | 40 | 128 | 2.5 | 270 | etoa,eden |
+| `esen` | 女猎手 | Huntress | 195 | 20 | 3 | 30 | 600 | 2 | 2 | none | 16 | 18 | 225 | 1.8 | 350 | edob |
+| `espv` | 复仇天神 | Avatar of Vengeance | 0 | 0 | — | 20 | 1200 | 2 | 2 | large | 25 | 36 | 450 | 1.35 | 320 | — |
+| `even` | 复仇之魂 | Spirit of Vengeance | 0 | 0 | — | 20 | 500 | 5 | 2 | large | 17 | 21 | 450 | 1.35 | 270 | — |
+| `ewsp` | 小精灵 | Wisp | 60 | 0 | 1 | 14 | 120 | 0 | 2 | medium | — | — | — | — | 270 | — |
+| `now2` | 猫头鹰侦察者 | Owl Scout | 0 | 0 | — | 1 | 40 | 0 | 2 | medium | — | — | — | 0 | 350 | — |
+| `now3` | 猫头鹰侦察者 | Owl Scout | 0 | 0 | — | 1 | 40 | 0 | 2 | medium | — | — | — | 0 | 400 | — |
+| `nowl` | 猫头鹰侦察者 | Owl Scout | 0 | 0 | — | 1 | 40 | 0 | 2 | medium | — | — | — | 0 | 270 | — |
+| `eilw` | 囚车 | Prison Wagon | 195 | 35 | — | 30 | 330 | 0 | 2 | large | — | — | — | 0 | 180 | — |
+| `enec` | 暗夜精灵信使 | Night Elf Runner | 0 | 0 | — | 10 | 15 | 0 | 2 | medium | — | — | — | 0 | 190 | — |
+| `ensh` | 娜萨 | Naisha | 195 | 20 | 3 | 30 | 700 | 3 | 2 | large | 27 | 31 | 225 | 1.8 | 350 | — |
+| `eshd` | 塞恩德里斯 | Shandris | 215 | 20 | 2 | 20 | 450 | 0 | 2 | medium | 27 | 32 | 600 | 1.3 | 270 | — |
+| `etrs` | 暗夜精灵族运输船 | Night Elf Transport Ship | 170 | 50 | 0 | 25 | 1500 | 0 | 2 | large | — | — | — | — | 320 | — |
+| `nssn` | 守望者 | Warden | 195 | 20 | 3 | 30 | 550 | 2 | 2 | large | 9 | 16 | 650 | 1 | 300 | — |
+| `nthr` | 萨里法斯 | Tharifas | 510 | 150 | 6 | 70 | 800 | 5 | 2 | small | 54 | 93 | 500 | 1.5 | 300 | — |
+| `nwat` | 岗哨 | Sentry | 140 | 0 | 2 | 25 | 300 | 1 | 2 | large | 10 | 11 | 100 | 1.6 | 280 | — |
 
 **英雄**（17 个）
 
-| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `Edem` | 恶魔猎手 | Demon Hunter | 425 | 100 | 5 | 55 | 100 | 0 | hero | 2 | 24 | 100 | 1.7 | 320 | etoa, etoe |
-| `Edmm` | 恶魔猎手 | Demon Hunter | 425 | 100 | 5 | 55 | 100 | 0 | hero | 2 | 24 | 600 | 1.6 | 320 | etoa, etoe |
-| `Ekee` | 丛林守护者 | Keeper of the Grove | 425 | 100 | 5 | 55 | 100 | 0 | hero | 2 | 8 | 600 | 2.18 | 320 | etoa, etoe |
-| `Emoo` | 月之女祭司 | Priestess of the Moon | 425 | 100 | 5 | 55 | 100 | 0 | hero | 2 | 12 | 600 | 2.46 | 320 | etoa, etoe |
-| `Ewar` | 守望者 | Warden | 425 | 100 | 5 | 55 | 100 | 0 | hero | 2 | 22 | 100 | 2.05 | 320 | etoa, etoe |
-| `Ecen` | 半神人 | Demigod | 425 | 100 | — | 55 | 2675 | 0 | divine | 48 | 104 | 1000 | 2 | 400 | — |
-| `Eevi` | 恶魔猎手 | Demon Hunter | 425 | 100 | — | 40 | 100 | 0 | hero | 2 | 24 | 100 | 1.7 | 320 | — |
-| `Eevm` | 恶魔猎手 | Demon Hunter | 425 | 100 | — | 40 | 100 | 0 | hero | 14 | 36 | 600 | 1.6 | 320 | — |
-| `Efur` | 丛林守护者 | Keeper of the Grove | 425 | 0 | — | 55 | 100 | 2 | hero | 2 | 8 | 600 | 2.18 | 270 | — |
-| `Eidm` | 恶魔猎手 | Demon Hunter | 425 | 100 | — | 55 | 100 | 0 | hero | 14 | 36 | 600 | 1.6 | 320 | — |
-| `Eill` | 恶魔猎手 | Demon Hunter | 425 | 100 | — | 55 | 100 | 0 | hero | 2 | 24 | 100 | 1.7 | 320 | — |
-| `Eilm` | 恶魔猎手 | Demon Hunter | 425 | 100 | — | 55 | 100 | 0 | hero | 14 | 36 | 600 | 1.6 | 320 | — |
-| `Ekgg` | 丛林守护者 | Keeper of the Grove | 425 | 100 | 5 | 55 | 100 | 0 | hero | 2 | 8 | 600 | 2.18 | 320 | — |
-| `Emfr` | 丛林守护者 | Keeper of the Grove | 425 | 0 | — | 40 | 100 | 2 | hero | 2 | 8 | 600 | 2.18 | 320 | — |
-| `Emns` | 丛林守护者 | Keeper of the Grove | 425 | 100 | — | 55 | 100 | 2 | hero | 2 | 8 | 600 | 2.18 | 270 | — |
-| `Etyr` | 月之女祭司 | Priestess of the Moon | 425 | 100 | — | 40 | 100 | 0 | hero | 2 | 12 | 600 | 2.46 | 320 | — |
-| `Ewrd` | 守望者 | Warden | 425 | 100 | — | 40 | 100 | 0 | hero | 2 | 22 | 100 | 2.05 | 320 | — |
+| id | 中文名 | 英文名 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲/级 | 护甲类型 | 最小伤害 | 最大伤害 | 射程 | 攻速(s) | 移速 | 前置 | 属性 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `Edem` | 恶魔猎手 | Demon Hunter | 425 | 100 | 5 | 55 | 100 | 0 | 0 | hero | 2 | 24 | 100 | 1.7 | 320 | etoa, etoe | 力 19(+2.4) 敏 22(+1.5) 智 16(+2.1) 主属性 AGI |
+| `Edmm` | 恶魔猎手 | Demon Hunter | 425 | 100 | 5 | 55 | 100 | 0 | 0 | hero | 2 | 24 | 600 | 1.6 | 320 | etoa, etoe | 力 26(+2.4) 敏 20(+1.5) 智 16(+2.1) 主属性 AGI |
+| `Ekee` | 丛林守护者 | Keeper of the Grove | 425 | 100 | 5 | 55 | 100 | 0 | 0 | hero | 2 | 8 | 600 | 2.18 | 320 | etoa, etoe | 力 16(+1.8) 敏 15(+1.5) 智 18(+2.7) 主属性 INT |
+| `Emoo` | 月之女祭司 | Priestess of the Moon | 425 | 100 | 5 | 55 | 100 | 0 | 0 | hero | 2 | 12 | 600 | 2.46 | 320 | etoa, etoe | 力 18(+1.9) 敏 19(+1.5) 智 15(+2.6) 主属性 AGI |
+| `Ewar` | 守望者 | Warden | 425 | 100 | 5 | 55 | 100 | 0 | 0 | hero | 2 | 22 | 100 | 2.05 | 320 | etoa, etoe | 力 18(+2.4) 敏 20(+1.6) 智 15(+2) 主属性 AGI |
+| `Ecen` | 半神人 | Demigod | 425 | 100 | — | 55 | 2675 | 0 | 0 | divine | 48 | 104 | 1000 | 2 | 400 | — | 力 17(+4) 敏 15(+0.6) 智 18(+5) 主属性 INT |
+| `Eevi` | 恶魔猎手 | Demon Hunter | 425 | 100 | — | 40 | 100 | 0 | 0 | hero | 2 | 24 | 100 | 1.7 | 320 | — | 力 21(+2.4) 敏 22(+1.5) 智 16(+2.1) 主属性 AGI |
+| `Eevm` | 恶魔猎手 | Demon Hunter | 425 | 100 | — | 40 | 100 | 0 | 0 | hero | 14 | 36 | 600 | 1.6 | 320 | — | 力 26(+2.4) 敏 20(+1.5) 智 16(+2.1) 主属性 AGI |
+| `Efur` | 丛林守护者 | Keeper of the Grove | 425 | 0 | — | 55 | 100 | 2 | 2 | hero | 2 | 8 | 600 | 2.18 | 270 | — | 力 17(+1.8) 敏 15(+1.5) 智 18(+2.7) 主属性 INT |
+| `Eidm` | 恶魔猎手 | Demon Hunter | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 14 | 36 | 600 | 1.6 | 320 | — | 力 26(+2.4) 敏 20(+1.5) 智 16(+2.1) 主属性 AGI |
+| `Eill` | 恶魔猎手 | Demon Hunter | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 2 | 24 | 100 | 1.7 | 320 | — | 力 21(+2.4) 敏 22(+1.5) 智 16(+2.1) 主属性 AGI |
+| `Eilm` | 恶魔猎手 | Demon Hunter | 425 | 100 | — | 55 | 100 | 0 | 0 | hero | 14 | 36 | 600 | 1.6 | 320 | — | 力 26(+2.4) 敏 20(+1.5) 智 16(+2.1) 主属性 AGI |
+| `Ekgg` | 丛林守护者 | Keeper of the Grove | 425 | 100 | 5 | 55 | 100 | 0 | 0 | hero | 2 | 8 | 600 | 2.18 | 320 | — | 力 16(+1.8) 敏 15(+1.5) 智 18(+2.7) 主属性 INT |
+| `Emfr` | 丛林守护者 | Keeper of the Grove | 425 | 0 | — | 40 | 100 | 2 | 2 | hero | 2 | 8 | 600 | 2.18 | 320 | — | 力 17(+1.8) 敏 15(+1.5) 智 18(+2.7) 主属性 INT |
+| `Emns` | 丛林守护者 | Keeper of the Grove | 425 | 100 | — | 55 | 100 | 2 | 2 | hero | 2 | 8 | 600 | 2.18 | 270 | — | 力 17(+1.8) 敏 15(+1.5) 智 18(+2.7) 主属性 INT |
+| `Etyr` | 月之女祭司 | Priestess of the Moon | 425 | 100 | — | 40 | 100 | 0 | 0 | hero | 2 | 12 | 600 | 2.46 | 320 | — | 力 18(+1.9) 敏 19(+1.5) 智 15(+2.6) 主属性 AGI |
+| `Ewrd` | 守望者 | Warden | 425 | 100 | — | 40 | 100 | 0 | 0 | hero | 2 | 22 | 100 | 2.05 | 320 | — | 力 18(+2.4) 敏 20(+1.6) 智 15(+2) 主属性 AGI |
 
 **升级**（22 个）
 
-| id | 中文名 | 英文名 | 金 | 金/级 | 木 | 木/级 | 研究(s) | 研究/级 | 等级 | 前置 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| `Resm` | 月之力量,中级月之力量,高级月之力量 | Strength of the Moon,Improved Strength of the Moon,Advanced Strength of the Moon | 125 | 50 | 75 | 100 | 60 | 15 | 3 | etoa, etoe |
-| `Resw` | 野性力量,中级野性力量,高级野性力量 | Strength of the Wild,Improved Strength of the Wild,Advanced Strength of the Wild | 100 | 75 | 75 | 100 | 60 | 15 | 3 | etoa, etoe |
-| `Rema` | 月之护甲,中级月之护甲,高级月之护甲 | Moon Armor,Improved Moon Armor,Advanced Moon Armor | 150 | 50 | 75 | 75 | 60 | 15 | 3 | etoa, etoe |
-| `Rerh` | 加强隐藏,中级加强隐藏,高级加强隐藏 | Reinforced Hides,Improved Reinforced Hides,Advanced Reinforced Hides | 150 | 50 | 50 | 100 | 60 | 15 | 3 | etoa, etoe |
-| `Reuv` | 夜视能力 | Ultravision | 50 | 0 | 50 | 0 | 45 | 0 | 1 | — |
-| `Renb` | 自然的祝福 | Nature's Blessing | 150 | 0 | 200 | 0 | 60 | 0 | 1 | etoa |
-| `Resc` | 哨兵 | Sentinel | 100 | 0 | 100 | 0 | 20 | 0 | 1 | edob,etoa |
-| `Remg` | 升级月刃 | Upgrade Moon Glaive | 100 | 0 | 150 | 0 | 35 | 0 | 1 | edob,etoe |
-| `Reib` | 硬弓 | Improved Bows | 50 | 0 | 100 | 0 | 35 | 0 | 1 | etoa |
-| `Remk` | 射击术 | Marksmanship | 100 | 0 | 175 | 0 | 40 | 0 | 1 | edob,etoe |
-| `Redt` | 猛禽德鲁伊专家训练,猛禽德鲁伊大师训练 | Druid of the Talon Adept Training,Druid of the Talon Master Training | 100 | 0 | 50 | 100 | 60 | 15 | 2 | etoe |
-| `Redc` | 利爪德鲁伊专家训练,利爪德鲁伊大师训练 | Druid of the Claw Adept Training,Druid of the Claw Master Training | 100 | 0 | 50 | 100 | 25 | 10 | 2 | etoe |
-| `Resi` | 驱逐魔法 | Abolish Magic | 50 | 0 | 50 | 0 | 45 | 0 | 1 | — |
-| `Recb` | 腐蚀喷吐 | Corrosive Breath | 125 | 0 | 225 | 0 | 40 | 0 | 1 | — |
-| `Reht` | 驯服角鹰兽 | Hippogryph Taming | 75 | 0 | 75 | 0 | 30 | 0 | 1 | — |
-| `Repb` | 穿刺剑刃 | Vorpal Blades | 125 | 0 | 100 | 0 | 60 | 0 | 1 | etoa,edob |
-| `Rers` | 抗性皮肤 | Resistant Skin | 50 | 0 | 100 | 0 | 75 | 0 | 1 | etoe,eden |
-| `Rehs` | 硬化皮肤 | Hardened Skin | 100 | 0 | 175 | 0 | 40 | 0 | 1 | etoe,eden |
-| `Reeb` | 利爪之痕 | Mark of the Claw | 25 | 0 | 100 | 0 | 20 | 0 | 1 | Redc |
-| `Reec` | 猛禽之痕 | Mark of the Talon | 25 | 0 | 100 | 0 | 20 | 0 | 1 | Redt |
-| `Rews` | 月井之春 | Well Spring | 75 | 0 | 150 | 0 | 30 | 0 | 1 | etoe |
-| `Repm` | 背包技能 | Backpack | 50 | 0 | 25 | 0 | 20 | 0 | 1 | eden |
+| id | 中文名 | 英文名 | 金 | 金/级 | 木 | 木/级 | 研究(s) | 研究/级 | 等级 | 前置 | 效果 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `Resm` | 月之力量,中级月之力量,高级月之力量 | Strength of the Moon,Improved Strength of the Moon,Advanced Strength of the Moon | 125 | 50 | 75 | 100 | 60 | 15 | 3 | etoa, etoe | 攻击骰子(ratd)：基础 1，每级 1 |
+| `Resw` | 野性力量,中级野性力量,高级野性力量 | Strength of the Wild,Improved Strength of the Wild,Advanced Strength of the Wild | 100 | 75 | 75 | 100 | 60 | 15 | 3 | etoa, etoe | 攻击骰子(ratd)：基础 1，每级 1 |
+| `Rema` | 月之护甲,中级月之护甲,高级月之护甲 | Moon Armor,Improved Moon Armor,Advanced Moon Armor | 150 | 50 | 75 | 75 | 60 | 15 | 3 | etoa, etoe | 护甲（每级 +defUp）(rarm) |
+| `Rerh` | 加强隐藏,中级加强隐藏,高级加强隐藏 | Reinforced Hides,Improved Reinforced Hides,Advanced Reinforced Hides | 150 | 50 | 50 | 100 | 60 | 15 | 3 | etoa, etoe | 护甲（每级 +defUp）(rarm) |
+| `Reuv` | 夜视能力 | Ultravision | 50 | 0 | 50 | 0 | 45 | 0 | 1 | — | — |
+| `Renb` | 自然的祝福 | Nature's Blessing | 150 | 0 | 200 | 0 | 60 | 0 | 1 | etoa | 移速(rmvx)：基础 40；护甲（每级 +defUp）(rarm) |
+| `Resc` | 哨兵 | Sentinel | 100 | 0 | 100 | 0 | 20 | 0 | 1 | edob,etoa | — |
+| `Remg` | 升级月刃 | Upgrade Moon Glaive | 100 | 0 | 150 | 0 | 35 | 0 | 1 | edob,etoe | 攻击目标数(ratc)：基础 1 |
+| `Reib` | 硬弓 | Improved Bows | 50 | 0 | 100 | 0 | 35 | 0 | 1 | etoa | 射程(ratr)：基础 200，每级 200 |
+| `Remk` | 射击术 | Marksmanship | 100 | 0 | 175 | 0 | 40 | 0 | 1 | edob,etoe | 攻击伤害(ratx)：基础 3 |
+| `Redt` | 猛禽德鲁伊专家训练,猛禽德鲁伊大师训练 | Druid of the Talon Adept Training,Druid of the Talon Master Training | 100 | 0 | 50 | 100 | 60 | 15 | 2 | etoe | 法力(rmnx)：基础 100，每级 100；法力回复(rmnr)：基础 0.325，每级 0.325；生命(rhpx)：基础 40，每级 40；攻击骰子(ratd)：基础 0，每级 0 |
+| `Redc` | 利爪德鲁伊专家训练,利爪德鲁伊大师训练 | Druid of the Claw Adept Training,Druid of the Claw Master Training | 100 | 0 | 50 | 100 | 25 | 10 | 2 | etoe | 法力(rmnx)：基础 100，每级 100；法力回复(rmnr)：基础 0.325，每级 0.325；生命(rhpx)：基础 75，每级 75；攻击骰子(ratd)：基础 1，每级 1 |
+| `Resi` | 驱逐魔法 | Abolish Magic | 50 | 0 | 50 | 0 | 45 | 0 | 1 | — | — |
+| `Recb` | 腐蚀喷吐 | Corrosive Breath | 125 | 0 | 225 | 0 | 40 | 0 | 1 | — | 启用武器(renw)：基础 3 |
+| `Reht` | 驯服角鹰兽 | Hippogryph Taming | 75 | 0 | 75 | 0 | 30 | 0 | 1 | — | — |
+| `Repb` | 穿刺剑刃 | Vorpal Blades | 125 | 0 | 100 | 0 | 60 | 0 | 1 | etoa,edob | 溅射距离(rasd)：基础 200；启用武器(renw)：基础 2 |
+| `Rers` | 抗性皮肤 | Resistant Skin | 50 | 0 | 100 | 0 | 75 | 0 | 1 | etoe,eden | — |
+| `Rehs` | 硬化皮肤 | Hardened Skin | 100 | 0 | 175 | 0 | 40 | 0 | 1 | etoe,eden | — |
+| `Reeb` | 利爪之痕 | Mark of the Claw | 25 | 0 | 100 | 0 | 20 | 0 | 1 | Redc | — |
+| `Reec` | 猛禽之痕 | Mark of the Talon | 25 | 0 | 100 | 0 | 20 | 0 | 1 | Redt | — |
+| `Rews` | 月井之春 | Well Spring | 75 | 0 | 150 | 0 | 30 | 0 | 1 | etoe | 法力(rmnx)：基础 125；法力回复(rmnr)：基础 0.52 |
+| `Repm` | 背包技能 | Backpack | 50 | 0 | 25 | 0 | 20 | 0 | 1 | eden | — |
 
-## 5. 其他版本相对 1.27 的差异
+## 5. 采集与经济参数
+
+工人与金矿的采集参数来自技能数据（`abilitydata.slk`）。字段语义是**推断**的：
+
+| 实体 | 技能 | 名称 | 参数 |
+|---|---|---|---|
+| 农民 | `Ahar` | Harvest | 持续 1.1s｜DataA 1｜DataB 10｜DataC 10 |
+| 苦工 | `Ahar` | Harvest | 持续 1.1s｜DataA 1｜DataB 10｜DataC 10 |
+| 侍僧 | `Aaha` | Gather | 持续 1s｜DataA —｜DataB —｜DataC — |
+| 小精灵 | `Awha` | Gather | 持续 8s｜DataA 5｜DataB 5｜DataC 150 |
+| 金矿 | `Agld` | Gold Mine ability | DataA 12500｜DataB 1｜DataC 1｜DataD — |
+| 金矿 | `Aegm` | Entangled Gold Mine Ability | DataA 10｜DataB 1｜DataC —｜DataD — |
+| 金矿 | `Abgm` | Blighted Gold Mine Ability | DataA 10｜DataB 1｜DataC 5｜DataD 200 |
+
+推断口径：`Ahar`（农民 / 苦工）的 DataB=10、DataC=10 对应每趟 10 金 / 10 木；`Awha`（小精灵）是每 8 秒一趟、DataA=5；
+`Agld` 的 DataA=12500 是金矿容量。伐木效率的**升级**效果见各族升级表的「效果」列（人族 `Rhlh` → `rlum` 伐木量 +10/级）。
+
+## 6. 英雄技能
+
+| 英雄 | 技能 | 名称 | 每级参数 |
+|---|---|---|---|
+| 大魔法师 | `AHbz` | Blizzard | 耗蓝 75/75/75｜冷却 6/6/6｜射程 800/800/800｜持续 0/0/0｜DataA 6/8/10｜DataB 30/40/50 |
+| 大魔法师 | `AHab` | Brilliance Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.75/1.5/2.25｜DataB 0/0/0 |
+| 大魔法师 | `AHwe` | Summon Water Elemental | 耗蓝 125/125/125｜冷却 20/20/20｜射程 —｜持续 60/60/60｜DataA 1/1/1｜DataB — |
+| 大魔法师 | `AHmt` | Mass Teleport | 耗蓝 100｜冷却 20｜射程 99999｜持续 0｜DataA 24｜DataB 3 |
+| bloodmage | `AHfs` | Flame Strike | 耗蓝 135/135/135｜冷却 10/10/10｜射程 800/800/800｜持续 9/9/9｜DataA 15/26.666/36.666｜DataB 0.33/0.33/0.33 |
+| bloodmage | `AHbn` | Banish | 耗蓝 75/60/50｜冷却 0/0/0｜射程 800/800/800｜持续 12/15/18｜DataA 0.5/0.5/0.5｜DataB 0/0/0 |
+| bloodmage | `AHdr` | Siphon Mana | 耗蓝 10/10/10｜冷却 6/6/6｜射程 600/600/600｜持续 6/6/6｜DataA 0/0/0｜DataB 15/30/45 |
+| bloodmage | `AHpx` | Phoenix | 耗蓝 175｜冷却 180｜射程 —｜持续 0｜DataA 1｜DataB — |
+| 山丘之王 | `AHtc` | Thunder Clap | 耗蓝 90/90/90｜冷却 6/6/6｜射程 —｜持续 5/5/5｜DataA 60/100/140｜DataB 0/0/0 |
+| 山丘之王 | `AHtb` | Storm Bolt | 耗蓝 75/75/75｜冷却 9/9/9｜射程 600/600/600｜持续 5/5/5｜DataA 100/225/350｜DataB — |
+| 山丘之王 | `AHbh` | Bash | 耗蓝 —｜冷却 0｜射程 —｜持续 2/2/2｜DataA 20/30/40｜DataB 0/0/0 |
+| 山丘之王 | `AHav` | Avatar | 耗蓝 150｜冷却 180｜射程 —｜持续 60｜DataA 5｜DataB 500 |
+| 圣骑士 | `AHhb` | Holy Light | 耗蓝 65/65/65｜冷却 5/5/5｜射程 800/800/800｜持续 0｜DataA 200/400/600｜DataB — |
+| 圣骑士 | `AHds` | Divine Shield | 耗蓝 25/25/25｜冷却 35/50/65｜射程 —｜持续 15/30/45｜DataA 0/0/0｜DataB — |
+| 圣骑士 | `AHre` | Resurrection | 耗蓝 200｜冷却 240｜射程 400｜持续 0｜DataA 6｜DataB 0 |
+| 圣骑士 | `AHad` | Devotion Aura | 耗蓝 0｜冷却 0｜射程 —｜持续 0/4/4｜DataA 1.5/3/4.5｜DataB 0/0/0 |
+| 剑圣 | `AOwk` | Wind Walk | 耗蓝 75/75/75｜冷却 5/5/5｜射程 —｜持续 20/35/50｜DataA 0.6/0.6/0.6｜DataB 0.1/0.4/0.7 |
+| 剑圣 | `AOcr` | Critical Strike | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 15/15/15｜DataB 2/3/4 |
+| 剑圣 | `AOmi` | Mirror Image | 耗蓝 125/125/125｜冷却 3/3/3｜射程 128/128/128｜持续 60/60/60｜DataA 1/2/3｜DataB 0/0/0 |
+| 剑圣 | `AOww` | Bladestorm | 耗蓝 200｜冷却 180｜射程 —｜持续 7｜DataA 110｜DataB 0 |
+| 先知 | `AOfs` | Far Sight | 耗蓝 75/60/50｜冷却 0｜射程 99999/99999/99999｜持续 8/8/8｜DataA 3/3/3｜DataB — |
+| 先知 | `AOsf` | Feral Spirit | 耗蓝 75/75/75｜冷却 30/30/30｜射程 800/800/800｜持续 60/60/60｜DataA —｜DataB 2/2/2 |
+| 先知 | `AOcl` | Chain Lightning | 耗蓝 120/120/120｜冷却 9/9/9｜射程 700/700/700｜持续 0｜DataA 85/125/180｜DataB 4/6/8 |
+| 先知 | `AOeq` | Earthquake | 耗蓝 150｜冷却 90｜射程 1000｜持续 25｜DataA 0.5｜DataB 50 |
+| 暗影猎手 | `AOhw` | Healing Wave | 耗蓝 90/90/90｜冷却 9/9/9｜射程 700/700/700｜持续 0｜DataA 130/215/300｜DataB 3/4/5 |
+| 暗影猎手 | `AOhx` | Hex | 耗蓝 70/70/70｜冷却 7/7/7｜射程 800/800/800｜持续 15/30/45｜DataA 99/99/99｜DataB npig,nsea,ncrb,nhmc,nrat,nfro,nech,necr,nrac/npig,nsea,ncrb,nhmc,nrat,nfro,nech,necr,nrac/npig,nsea,ncrb,nhmc,nrat,nfro,nech,necr,nrac |
+| 暗影猎手 | `AOsw` | Serpent Ward | 耗蓝 30/30/30｜冷却 6.5/6.5/6.5｜射程 500/500/500｜持续 40/40/40｜DataA 1/1/1｜DataB — |
+| 暗影猎手 | `AOvd` | Big Bad Voodoo | 耗蓝 200｜冷却 180｜射程 —｜持续 30｜DataA —｜DataB — |
+| 牛头人酋长 | `AOsh` | Shockwave | 耗蓝 100/100/100｜冷却 8/8/8｜射程 700/700/700｜持续 0｜DataA 75/130/200｜DataB 900/1560/2400 |
+| 牛头人酋长 | `AOae` | Endurance Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB 0.05/0.1/0.15 |
+| 牛头人酋长 | `AOre` | Reincarnation | 耗蓝 —｜冷却 240｜射程 —｜持续 0｜DataA 7｜DataB — |
+| 牛头人酋长 | `AOws` | War Stomp | 耗蓝 90/90/90｜冷却 6/6/6｜射程 —｜持续 3/4/5｜DataA 25/50/75｜DataB — |
+| 恶魔猎手 | `AEmb` | Mana Burn | 耗蓝 50/50/50｜冷却 7/6/5｜射程 300/300/300｜持续 0｜DataA 50/100/150｜DataB 0.25/0.25/0.25 |
+| 恶魔猎手 | `AEim` | Immolation | 耗蓝 25/25/25｜冷却 0｜射程 —｜持续 1/1/1｜DataA 10/15/20｜DataB 7/7/7 |
+| 恶魔猎手 | `AEev` | Evasion | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB — |
+| 恶魔猎手 | `AEme` | Metamorphosis | 耗蓝 150｜冷却 180｜射程 —｜持续 1.5｜DataA Edem｜DataB 1 |
+| 恶魔猎手 | `AEmb` | Mana Burn | 耗蓝 50/50/50｜冷却 7/6/5｜射程 300/300/300｜持续 0｜DataA 50/100/150｜DataB 0.25/0.25/0.25 |
+| 恶魔猎手 | `AEim` | Immolation | 耗蓝 25/25/25｜冷却 0｜射程 —｜持续 1/1/1｜DataA 10/15/20｜DataB 7/7/7 |
+| 恶魔猎手 | `AEev` | Evasion | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB — |
+| 恶魔猎手 | `AEme` | Metamorphosis | 耗蓝 150｜冷却 180｜射程 —｜持续 1.5｜DataA Edem｜DataB 1 |
+| 丛林守护者 | `AEer` | Entangling Roots | 耗蓝 75/75/75｜冷却 8/8/8｜射程 800/800/800｜持续 9/24/36｜DataA 15/15/25｜DataB — |
+| 丛林守护者 | `AEfn` | Force of Nature | 耗蓝 125/125/125｜冷却 20/20/20｜射程 800/800/800｜持续 60/60/60｜DataA 2/3/4｜DataB — |
+| 丛林守护者 | `AEah` | Thorns Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB 1/1/1 |
+| 丛林守护者 | `AEtq` | Tranquility | 耗蓝 125｜冷却 60｜射程 —｜持续 30｜DataA 20｜DataB 1 |
+| 月之女祭司 | `AHfa` | Searing Arrows | 耗蓝 8/8/8｜冷却 0/0/0｜射程 600/700/700｜持续 0/0/0｜DataA 10/20/30｜DataB — |
+| 月之女祭司 | `AEst` | Scout | 耗蓝 100/75/50｜冷却 20/20/20｜射程 —｜持续 60/90/120｜DataA 1/1/1｜DataB — |
+| 月之女祭司 | `AEar` | Trueshot Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB 0/0/0 |
+| 月之女祭司 | `AEsf` | Starfall | 耗蓝 200｜冷却 180｜射程 —｜持续 45｜DataA 50｜DataB 1.5 |
+| 守望者 | `AEbl` | Blink | 耗蓝 50/10/10｜冷却 10/10/1｜射程 99999/99999/99999｜持续 0.33/0.33/0.33｜DataA 1000/1075/1150｜DataB 200/200/200 |
+| 守望者 | `AEfk` | Fan of Knives | 耗蓝 100/100/100｜冷却 9/9/9｜射程 —｜持续 0/0/0｜DataA 75/125/190｜DataB 300/625/950 |
+| 守望者 | `AEsh` | Shadow Strike | 耗蓝 75/75/75｜冷却 8/8/8｜射程 300/300/300｜持续 15.1/15.1/15.1｜DataA 10/30/45｜DataB 0.5/0.5/0.5 |
+| 守望者 | `AEsv` | Vengeance | 耗蓝 150｜冷却 180｜射程 —｜持续 180｜DataA 1｜DataB — |
+| cryptlord | `AUim` | Impale | 耗蓝 100/100/100｜冷却 9/9/9｜射程 700/700/700｜持续 2/3/4｜DataA 600/600/600｜DataB 0.3/0.3/0.3 |
+| cryptlord | `AUts` | Spiked Carapace | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.15/0.25/0.35｜DataB 1/1/1 |
+| cryptlord | `AUcb` | Carrion Beetles | 耗蓝 30/30/30｜冷却 6/6/6｜射程 900/900/900｜持续 0/0/0｜DataA 1/1/1｜DataB 0/0/0 |
+| cryptlord | `AUls` | Locust Swarm | 耗蓝 150｜冷却 180｜射程 —｜持续 30｜DataA 20｜DataB 0.2 |
+| 死亡骑士 | `AUdc` | Death Coil | 耗蓝 75/75/75｜冷却 6/6/6｜射程 800/800/800｜持续 0｜DataA 200/400/600｜DataB — |
+| 死亡骑士 | `AUdp` | Death Pact | 耗蓝 50/50/50｜冷却 15/15/15｜射程 800/800/800｜持续 0｜DataA 0/0/0｜DataB 1/2/3 |
+| 死亡骑士 | `AUau` | Unholy Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB 0.5/1/1.5 |
+| 死亡骑士 | `AUan` | Animate Dead | 耗蓝 175｜冷却 180｜射程 400｜持续 40｜DataA 6｜DataB 1 |
+| 恐惧魔王 | `AUav` | Vampiric Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.15/0.3/0.45｜DataB — |
+| 恐惧魔王 | `AUsl` | Sleep | 耗蓝 100/75/50｜冷却 6/6/6｜射程 800/800/800｜持续 20/40/60｜DataA 2/2/2｜DataB — |
+| 恐惧魔王 | `AUcs` | Carrion Swarm | 耗蓝 110/110/110｜冷却 10/10/10｜射程 700/700/700｜持续 0/0/0｜DataA 75/125/200｜DataB 300/600/1000 |
+| 恐惧魔王 | `AUin` | Inferno | 耗蓝 175｜冷却 180｜射程 900｜持续 4｜DataA 50｜DataB 180 |
+| 巫妖 | `AUfn` | Frost Nova | 耗蓝 125/125/125｜冷却 8/8/8｜射程 800/800/800｜持续 4/6/8｜DataA 50/100/150｜DataB 100/100/100 |
+| 巫妖 | `AUfu` | Frost Armor | 耗蓝 40/40/40｜冷却 2/2/2｜射程 800/800/800｜持续 5/5/5｜DataA 45/45/45｜DataB 3/5/7 |
+| 巫妖 | `AUdr` | Dark Ritual | 耗蓝 25/25/25｜冷却 15/15/15｜射程 800/800/800｜持续 0/0/0｜DataA 0.33/0.66/1｜DataB 0/0/0 |
+| 巫妖 | `AUdd` | Death And Decay | 耗蓝 250｜冷却 150｜射程 1000｜持续 35｜DataA 0.04｜DataB 1 |
+| 黑暗游侠 | `ANsi` | Silence | 耗蓝 75/75/75｜冷却 15/15/15｜射程 900/900/900｜持续 16/20/24｜DataA 8/8/8｜DataB 0/0/0 |
+| 黑暗游侠 | `ANba` | Black Arrow | 耗蓝 6/6/6｜冷却 0/0/0｜射程 600/700/700｜持续 2/2/2｜DataA 2/10/20｜DataB 1/1/1 |
+| 黑暗游侠 | `ANdr` | Life Drain | 耗蓝 75/75/75｜冷却 8/8/8｜射程 500/500/500｜持续 8/8/8｜DataA 25/40/55｜DataB 0/0/0 |
+| 黑暗游侠 | `ANch` | Charm | 耗蓝 150｜冷却 45｜射程 700｜持续 0｜DataA 5｜DataB — |
+| 驯兽师 | `ANsg` | Summon Bear | 耗蓝 125/125/125｜冷却 40/40/40｜射程 —｜持续 70/70/70｜DataA 1/1/1｜DataB — |
+| 驯兽师 | `ANsq` | Summon Quilbeast | 耗蓝 75/75/75｜冷却 25/25/25｜射程 —｜持续 70/70/70｜DataA 1/1/1｜DataB — |
+| 驯兽师 | `ANsw` | Summon Hawk | 耗蓝 50/50/50｜冷却 70/70/70｜射程 —｜持续 70/70/70｜DataA 1/1/1｜DataB — |
+| 驯兽师 | `ANst` | Stampede | 耗蓝 150｜冷却 180｜射程 300｜持续 30｜DataA 2｜DataB 55 |
+| 娜迦女海巫 | `ANfl` | Forked Lightning | 耗蓝 110/110/110｜冷却 11/11/11｜射程 600/600/600｜持续 0.7/0.7/0.7｜DataA 85/160/250｜DataB 3/3/3 |
+| 娜迦女海巫 | `ANfa` | Frost Arrows | 耗蓝 10/10/10｜冷却 0｜射程 600/600/600｜持续 5/5/5｜DataA 5/10/15｜DataB 0.3/0.5/0.7 |
+| 娜迦女海巫 | `ANms` | Mana Shield | 耗蓝 25/25/25｜冷却 10/10/10｜射程 128/128/128｜持续 0/0/0｜DataA 1/1.5/2｜DataB 1/1/1 |
+| 娜迦女海巫 | `ANto` | Tornado | 耗蓝 200｜冷却 120｜射程 700｜持续 40｜DataA —｜DataB — |
+| 熊猫酒仙 | `ANbf` | Breath of Fire | 耗蓝 70/70/70｜冷却 10/10/10｜射程 375/375/375｜持续 5/5/5｜DataA 65/125/170｜DataB 520/1000/1360 |
+| 熊猫酒仙 | `ANdh` | Drunken Haze | 耗蓝 70/70/70｜冷却 12/12/12｜射程 550/550/550｜持续 12/12/12｜DataA 0/0/0｜DataB 0.45/0.65/0.8 |
+| 熊猫酒仙 | `ANdb` | Drunken Brawler | 耗蓝 0｜冷却 0｜射程 —｜持续 0｜DataA 10/10/10｜DataB 2/3/4 |
+| 熊猫酒仙 | `ANef` | Storm, Earth, And Fire | 耗蓝 150｜冷却 180｜射程 —｜持续 45｜DataA npn1,npn2,npn3｜DataB — |
+| 炼金术士 | `ANhs` | Healing Spray | 耗蓝 75/75/75｜冷却 0/0/0｜射程 800/800/800｜持续 0/0/0｜DataA 40/55/70｜DataB 1/1/1 |
+| 炼金术士 | `ANab` | Acid Bomb | 耗蓝 75/75/75｜冷却 12/12/12｜射程 700/700/700｜持续 15/15/15｜DataA 0/0/0｜DataB 0/0/0 |
+| 炼金术士 | `ANcr` | Chemical Rage | 耗蓝 25/25/25｜冷却 30/30/30｜射程 —｜持续 0.35/0.35/0.35｜DataA Nalc/Nalc/Nalc｜DataB 1/1/1 |
+| 炼金术士 | `ANtm` | Transmute | 耗蓝 150｜冷却 45｜射程 650｜持续 0｜DataA 0.8｜DataB 0 |
+| 炼金术士 | `ANhs` | Healing Spray | 耗蓝 75/75/75｜冷却 0/0/0｜射程 800/800/800｜持续 0/0/0｜DataA 40/55/70｜DataB 1/1/1 |
+| 炼金术士 | `ANab` | Acid Bomb | 耗蓝 75/75/75｜冷却 12/12/12｜射程 700/700/700｜持续 15/15/15｜DataA 0/0/0｜DataB 0/0/0 |
+| 炼金术士 | `ANcr` | Chemical Rage | 耗蓝 25/25/25｜冷却 30/30/30｜射程 —｜持续 0.35/0.35/0.35｜DataA Nalc/Nalc/Nalc｜DataB 1/1/1 |
+| 炼金术士 | `ANtm` | Transmute | 耗蓝 150｜冷却 45｜射程 650｜持续 0｜DataA 0.8｜DataB 0 |
+| 炼金术士 | `ANhs` | Healing Spray | 耗蓝 75/75/75｜冷却 0/0/0｜射程 800/800/800｜持续 0/0/0｜DataA 40/55/70｜DataB 1/1/1 |
+| 炼金术士 | `ANab` | Acid Bomb | 耗蓝 75/75/75｜冷却 12/12/12｜射程 700/700/700｜持续 15/15/15｜DataA 0/0/0｜DataB 0/0/0 |
+| 炼金术士 | `ANcr` | Chemical Rage | 耗蓝 25/25/25｜冷却 30/30/30｜射程 —｜持续 0.35/0.35/0.35｜DataA Nalc/Nalc/Nalc｜DataB 1/1/1 |
+| 炼金术士 | `ANtm` | Transmute | 耗蓝 150｜冷却 45｜射程 650｜持续 0｜DataA 0.8｜DataB 0 |
+| 炼金术士 | `ANhs` | Healing Spray | 耗蓝 75/75/75｜冷却 0/0/0｜射程 800/800/800｜持续 0/0/0｜DataA 40/55/70｜DataB 1/1/1 |
+| 炼金术士 | `ANab` | Acid Bomb | 耗蓝 75/75/75｜冷却 12/12/12｜射程 700/700/700｜持续 15/15/15｜DataA 0/0/0｜DataB 0/0/0 |
+| 炼金术士 | `ANcr` | Chemical Rage | 耗蓝 25/25/25｜冷却 30/30/30｜射程 —｜持续 0.35/0.35/0.35｜DataA Nalc/Nalc/Nalc｜DataB 1/1/1 |
+| 炼金术士 | `ANtm` | Transmute | 耗蓝 150｜冷却 45｜射程 650｜持续 0｜DataA 0.8｜DataB 0 |
+| 修补匠 | `ANsy` | Pocket Factory | 耗蓝 125/125/125｜冷却 35/35/35｜射程 500/500/500｜持续 40/40/40｜DataA 5/5/5｜DataB ncgb/ncg1/ncg2 |
+| 修补匠 | `ANcs` | Cluster Rockets | 耗蓝 70/70/70｜冷却 6/6/6｜射程 800/800/800｜持续 1.01/1.01/1.01｜DataA 8.75/16.25/25｜DataB 0.25/0.25/0.25 |
+| 修补匠 | `ANeg` | Engineering Upgrade | 耗蓝 0/0/0｜冷却 0/0/0｜射程 —｜持续 0/0/0｜DataA 0.1/0.2/0.3｜DataB 2/4/6 |
+| 修补匠 | `ANrg` | Robo-Goblin | 耗蓝 25｜冷却 1｜射程 —｜持续 1.5｜DataA Ntin｜DataB 1 |
+| 修补匠 | `ANsy` | Pocket Factory | 耗蓝 125/125/125｜冷却 35/35/35｜射程 500/500/500｜持续 40/40/40｜DataA 5/5/5｜DataB ncgb/ncg1/ncg2 |
+| 修补匠 | `ANcs` | Cluster Rockets | 耗蓝 70/70/70｜冷却 6/6/6｜射程 800/800/800｜持续 1.01/1.01/1.01｜DataA 8.75/16.25/25｜DataB 0.25/0.25/0.25 |
+| 修补匠 | `ANeg` | Engineering Upgrade | 耗蓝 0/0/0｜冷却 0/0/0｜射程 —｜持续 0/0/0｜DataA 0.1/0.2/0.3｜DataB 2/4/6 |
+| 修补匠 | `ANrg` | Robo-Goblin | 耗蓝 25｜冷却 1｜射程 —｜持续 1.5｜DataA Ntin｜DataB 1 |
+| 深渊魔王 | `ANrf` | Rain of Fire | 耗蓝 85/85/85｜冷却 8/8/8｜射程 800/800/800｜持续 3/3/3｜DataA 6/8/10｜DataB 25/30/35 |
+| 深渊魔王 | `ANht` | Howl of Terror | 耗蓝 75/75/75｜冷却 12/12/12｜射程 —｜持续 15/15/15｜DataA 0.3/0.4/0.5｜DataB 0/0/0 |
+| 深渊魔王 | `ANca` | Cleaving Attack | 耗蓝 0/0/0｜冷却 0/0/0｜射程 —｜持续 0/0/0｜DataA 0.3/0.55/0.8｜DataB — |
+| 深渊魔王 | `ANdo` | Doom | 耗蓝 150｜冷却 120｜射程 650｜持续 0｜DataA 40｜DataB 1 |
+| 火焰巨魔 | `ANia` | Incinerate | 耗蓝 6/6/6｜冷却 0/0/0｜射程 550/550/550｜持续 2/2/2｜DataA 1/2/3｜DataB 30/45/60 |
+| 火焰巨魔 | `ANso` | Soul Burn | 耗蓝 85/85/85｜冷却 12/12/12｜射程 700/700/700｜持续 14/16/18｜DataA 7.14/14.06/20.833｜DataB 1/1/1 |
+| 火焰巨魔 | `ANlm` | Summon Lava Spawn | 耗蓝 150/150/150｜冷却 32/32/32｜射程 —｜持续 70/70/70｜DataA 1/1/1｜DataB 5/5/5 |
+| 火焰巨魔 | `ANvc` | Volcano | 耗蓝 200｜冷却 180｜射程 800｜持续 2｜DataA 3｜DataB 8 |
+| 半神人 | `AEer` | Entangling Roots | 耗蓝 75/75/75｜冷却 8/8/8｜射程 800/800/800｜持续 9/24/36｜DataA 15/15/25｜DataB — |
+| 半神人 | `AEfn` | Force of Nature | 耗蓝 125/125/125｜冷却 20/20/20｜射程 800/800/800｜持续 60/60/60｜DataA 2/3/4｜DataB — |
+| 半神人 | `AEah` | Thorns Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB 1/1/1 |
+| 半神人 | `AEtq` | Tranquility | 耗蓝 125｜冷却 60｜射程 —｜持续 30｜DataA 20｜DataB 1 |
+| 恶魔猎手 | `AEmb` | Mana Burn | 耗蓝 50/50/50｜冷却 7/6/5｜射程 300/300/300｜持续 0｜DataA 50/100/150｜DataB 0.25/0.25/0.25 |
+| 恶魔猎手 | `AEim` | Immolation | 耗蓝 25/25/25｜冷却 0｜射程 —｜持续 1/1/1｜DataA 10/15/20｜DataB 7/7/7 |
+| 恶魔猎手 | `AEev` | Evasion | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB — |
+| 恶魔猎手 | `AEvi` | Metamorphosis | 耗蓝 150｜冷却 120｜射程 —｜持续 1.5｜DataA Eevi｜DataB 1 |
+| 恶魔猎手 | `AEmb` | Mana Burn | 耗蓝 50/50/50｜冷却 7/6/5｜射程 300/300/300｜持续 0｜DataA 50/100/150｜DataB 0.25/0.25/0.25 |
+| 恶魔猎手 | `AEim` | Immolation | 耗蓝 25/25/25｜冷却 0｜射程 —｜持续 1/1/1｜DataA 10/15/20｜DataB 7/7/7 |
+| 恶魔猎手 | `AEev` | Evasion | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB — |
+| 恶魔猎手 | `AEvi` | Metamorphosis | 耗蓝 150｜冷却 120｜射程 —｜持续 1.5｜DataA Eevi｜DataB 1 |
+| 丛林守护者 | `AEer` | Entangling Roots | 耗蓝 75/75/75｜冷却 8/8/8｜射程 800/800/800｜持续 9/24/36｜DataA 15/15/25｜DataB — |
+| 丛林守护者 | `AEfn` | Force of Nature | 耗蓝 125/125/125｜冷却 20/20/20｜射程 800/800/800｜持续 60/60/60｜DataA 2/3/4｜DataB — |
+| 丛林守护者 | `AEah` | Thorns Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB 1/1/1 |
+| 丛林守护者 | `AEtq` | Tranquility | 耗蓝 125｜冷却 60｜射程 —｜持续 30｜DataA 20｜DataB 1 |
+| 恶魔猎手 | `AEmb` | Mana Burn | 耗蓝 50/50/50｜冷却 7/6/5｜射程 300/300/300｜持续 0｜DataA 50/100/150｜DataB 0.25/0.25/0.25 |
+| 恶魔猎手 | `AEim` | Immolation | 耗蓝 25/25/25｜冷却 0｜射程 —｜持续 1/1/1｜DataA 10/15/20｜DataB 7/7/7 |
+| 恶魔猎手 | `AEev` | Evasion | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB — |
+| 恶魔猎手 | `AEmb` | Mana Burn | 耗蓝 50/50/50｜冷却 7/6/5｜射程 300/300/300｜持续 0｜DataA 50/100/150｜DataB 0.25/0.25/0.25 |
+| 恶魔猎手 | `AEim` | Immolation | 耗蓝 25/25/25｜冷却 0｜射程 —｜持续 1/1/1｜DataA 10/15/20｜DataB 7/7/7 |
+| 恶魔猎手 | `AEev` | Evasion | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB — |
+| 恶魔猎手 | `AEIl` | Metamorphosis | 耗蓝 150｜冷却 120｜射程 —｜持续 1.5｜DataA Eill｜DataB 1 |
+| 恶魔猎手 | `AEmb` | Mana Burn | 耗蓝 50/50/50｜冷却 7/6/5｜射程 300/300/300｜持续 0｜DataA 50/100/150｜DataB 0.25/0.25/0.25 |
+| 恶魔猎手 | `AEim` | Immolation | 耗蓝 25/25/25｜冷却 0｜射程 —｜持续 1/1/1｜DataA 10/15/20｜DataB 7/7/7 |
+| 恶魔猎手 | `AEev` | Evasion | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB — |
+| 恶魔猎手 | `AEIl` | Metamorphosis | 耗蓝 150｜冷却 120｜射程 —｜持续 1.5｜DataA Eill｜DataB 1 |
+| 丛林守护者 | `AEer` | Entangling Roots | 耗蓝 75/75/75｜冷却 8/8/8｜射程 800/800/800｜持续 9/24/36｜DataA 15/15/25｜DataB — |
+| 丛林守护者 | `AEfn` | Force of Nature | 耗蓝 125/125/125｜冷却 20/20/20｜射程 800/800/800｜持续 60/60/60｜DataA 2/3/4｜DataB — |
+| 丛林守护者 | `AEah` | Thorns Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB 1/1/1 |
+| 丛林守护者 | `AEtq` | Tranquility | 耗蓝 125｜冷却 60｜射程 —｜持续 30｜DataA 20｜DataB 1 |
+| 丛林守护者 | `AEer` | Entangling Roots | 耗蓝 75/75/75｜冷却 8/8/8｜射程 800/800/800｜持续 9/24/36｜DataA 15/15/25｜DataB — |
+| 丛林守护者 | `AEfn` | Force of Nature | 耗蓝 125/125/125｜冷却 20/20/20｜射程 800/800/800｜持续 60/60/60｜DataA 2/3/4｜DataB — |
+| 丛林守护者 | `AEah` | Thorns Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB 1/1/1 |
+| 丛林守护者 | `AEtq` | Tranquility | 耗蓝 125｜冷却 60｜射程 —｜持续 30｜DataA 20｜DataB 1 |
+| 丛林守护者 | `AEer` | Entangling Roots | 耗蓝 75/75/75｜冷却 8/8/8｜射程 800/800/800｜持续 9/24/36｜DataA 15/15/25｜DataB — |
+| 丛林守护者 | `AEfn` | Force of Nature | 耗蓝 125/125/125｜冷却 20/20/20｜射程 800/800/800｜持续 60/60/60｜DataA 2/3/4｜DataB — |
+| 丛林守护者 | `AEah` | Thorns Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB 1/1/1 |
+| 丛林守护者 | `AEtq` | Tranquility | 耗蓝 125｜冷却 60｜射程 —｜持续 30｜DataA 20｜DataB 1 |
+| 月之女祭司 | `AHfa` | Searing Arrows | 耗蓝 8/8/8｜冷却 0/0/0｜射程 600/700/700｜持续 0/0/0｜DataA 10/20/30｜DataB — |
+| 月之女祭司 | `AEst` | Scout | 耗蓝 100/75/50｜冷却 20/20/20｜射程 —｜持续 60/90/120｜DataA 1/1/1｜DataB — |
+| 月之女祭司 | `AEar` | Trueshot Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB 0/0/0 |
+| 月之女祭司 | `AEsf` | Starfall | 耗蓝 200｜冷却 180｜射程 —｜持续 45｜DataA 50｜DataB 1.5 |
+| 守望者 | `AEbl` | Blink | 耗蓝 50/10/10｜冷却 10/10/1｜射程 99999/99999/99999｜持续 0.33/0.33/0.33｜DataA 1000/1075/1150｜DataB 200/200/200 |
+| 守望者 | `AEfk` | Fan of Knives | 耗蓝 100/100/100｜冷却 9/9/9｜射程 —｜持续 0/0/0｜DataA 75/125/190｜DataB 300/625/950 |
+| 守望者 | `AEsh` | Shadow Strike | 耗蓝 75/75/75｜冷却 8/8/8｜射程 300/300/300｜持续 15.1/15.1/15.1｜DataA 10/30/45｜DataB 0.5/0.5/0.5 |
+| 守望者 | `AEsv` | Vengeance | 耗蓝 150｜冷却 180｜射程 —｜持续 180｜DataA 1｜DataB — |
+| 大魔法师 | `AHbz` | Blizzard | 耗蓝 75/75/75｜冷却 6/6/6｜射程 800/800/800｜持续 0/0/0｜DataA 6/8/10｜DataB 30/40/50 |
+| 大魔法师 | `AHab` | Brilliance Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.75/1.5/2.25｜DataB 0/0/0 |
+| 大魔法师 | `AHwe` | Summon Water Elemental | 耗蓝 125/125/125｜冷却 20/20/20｜射程 —｜持续 60/60/60｜DataA 1/1/1｜DataB — |
+| 大魔法师 | `AHmt` | Mass Teleport | 耗蓝 100｜冷却 20｜射程 99999｜持续 0｜DataA 24｜DataB 3 |
+| 圣骑士 | `AHhb` | Holy Light | 耗蓝 65/65/65｜冷却 5/5/5｜射程 800/800/800｜持续 0｜DataA 200/400/600｜DataB — |
+| 圣骑士 | `AHds` | Divine Shield | 耗蓝 25/25/25｜冷却 35/50/65｜射程 —｜持续 15/30/45｜DataA 0/0/0｜DataB — |
+| 圣骑士 | `AHre` | Resurrection | 耗蓝 200｜冷却 240｜射程 400｜持续 0｜DataA 6｜DataB 0 |
+| 圣骑士 | `AHad` | Devotion Aura | 耗蓝 0｜冷却 0｜射程 —｜持续 0/4/4｜DataA 1.5/3/4.5｜DataB 0/0/0 |
+| 圣骑士 | `AHhb` | Holy Light | 耗蓝 65/65/65｜冷却 5/5/5｜射程 800/800/800｜持续 0｜DataA 200/400/600｜DataB — |
+| 圣骑士 | `AHds` | Divine Shield | 耗蓝 25/25/25｜冷却 35/50/65｜射程 —｜持续 15/30/45｜DataA 0/0/0｜DataB — |
+| 圣骑士 | `AHre` | Resurrection | 耗蓝 200｜冷却 240｜射程 400｜持续 0｜DataA 6｜DataB 0 |
+| 圣骑士 | `AHad` | Devotion Aura | 耗蓝 0｜冷却 0｜射程 —｜持续 0/4/4｜DataA 1.5/3/4.5｜DataB 0/0/0 |
+| 圣骑士 | `AHhb` | Holy Light | 耗蓝 65/65/65｜冷却 5/5/5｜射程 800/800/800｜持续 0｜DataA 200/400/600｜DataB — |
+| 圣骑士 | `AHds` | Divine Shield | 耗蓝 25/25/25｜冷却 35/50/65｜射程 —｜持续 15/30/45｜DataA 0/0/0｜DataB — |
+| 圣骑士 | `AHre` | Resurrection | 耗蓝 200｜冷却 240｜射程 400｜持续 0｜DataA 6｜DataB 0 |
+| 圣骑士 | `AHad` | Devotion Aura | 耗蓝 0｜冷却 0｜射程 —｜持续 0/4/4｜DataA 1.5/3/4.5｜DataB 0/0/0 |
+| 圣骑士 | `AHhb` | Holy Light | 耗蓝 65/65/65｜冷却 5/5/5｜射程 800/800/800｜持续 0｜DataA 200/400/600｜DataB — |
+| 圣骑士 | `AHds` | Divine Shield | 耗蓝 25/25/25｜冷却 35/50/65｜射程 —｜持续 15/30/45｜DataA 0/0/0｜DataB — |
+| 圣骑士 | `AHre` | Resurrection | 耗蓝 200｜冷却 240｜射程 400｜持续 0｜DataA 6｜DataB 0 |
+| 圣骑士 | `AHad` | Devotion Aura | 耗蓝 0｜冷却 0｜射程 —｜持续 0/4/4｜DataA 1.5/3/4.5｜DataB 0/0/0 |
+| 大魔法师 | `AHbz` | Blizzard | 耗蓝 75/75/75｜冷却 6/6/6｜射程 800/800/800｜持续 0/0/0｜DataA 6/8/10｜DataB 30/40/50 |
+| 大魔法师 | `AHab` | Brilliance Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.75/1.5/2.25｜DataB 0/0/0 |
+| 大魔法师 | `AHwe` | Summon Water Elemental | 耗蓝 125/125/125｜冷却 20/20/20｜射程 —｜持续 60/60/60｜DataA 1/1/1｜DataB — |
+| 大魔法师 | `AHmt` | Mass Teleport | 耗蓝 100｜冷却 20｜射程 99999｜持续 0｜DataA 24｜DataB 3 |
+| 血魔法师 | `AHfs` | Flame Strike | 耗蓝 135/135/135｜冷却 10/10/10｜射程 800/800/800｜持续 9/9/9｜DataA 15/26.666/36.666｜DataB 0.33/0.33/0.33 |
+| 血魔法师 | `AHbn` | Banish | 耗蓝 75/60/50｜冷却 0/0/0｜射程 800/800/800｜持续 12/15/18｜DataA 0.5/0.5/0.5｜DataB 0/0/0 |
+| 血魔法师 | `AHdr` | Siphon Mana | 耗蓝 10/10/10｜冷却 6/6/6｜射程 600/600/600｜持续 6/6/6｜DataA 0/0/0｜DataB 15/30/45 |
+| 血魔法师 | `AHpx` | Phoenix | 耗蓝 175｜冷却 180｜射程 —｜持续 0｜DataA 1｜DataB — |
+| 黑暗骑士 | `ANsh` | Shockwave | 耗蓝 100/100/100｜冷却 8/8/8｜射程 700/700/700｜持续 0｜DataA 75/130/200｜DataB 99999/9999/9999 |
+| 黑暗骑士 | `AHhb` | Holy Light | 耗蓝 65/65/65｜冷却 5/5/5｜射程 800/800/800｜持续 0｜DataA 200/400/600｜DataB — |
+| 黑暗骑士 | `AHad` | Devotion Aura | 耗蓝 0｜冷却 0｜射程 —｜持续 0/4/4｜DataA 1.5/3/4.5｜DataB 0/0/0 |
+| 黑暗骑士 | `ANav` | Avatar | 耗蓝 150｜冷却 180｜射程 —｜持续 60｜DataA 5｜DataB 500 |
+| 山丘之王 | `AHtc` | Thunder Clap | 耗蓝 90/90/90｜冷却 6/6/6｜射程 —｜持续 5/5/5｜DataA 60/100/140｜DataB 0/0/0 |
+| 山丘之王 | `AHtb` | Storm Bolt | 耗蓝 75/75/75｜冷却 9/9/9｜射程 600/600/600｜持续 5/5/5｜DataA 100/225/350｜DataB — |
+| 山丘之王 | `AHbh` | Bash | 耗蓝 —｜冷却 0｜射程 —｜持续 2/2/2｜DataA 20/30/40｜DataB 0/0/0 |
+| 山丘之王 | `AHav` | Avatar | 耗蓝 150｜冷却 180｜射程 —｜持续 60｜DataA 5｜DataB 500 |
+| 圣骑士 | `AHhb` | Holy Light | 耗蓝 65/65/65｜冷却 5/5/5｜射程 800/800/800｜持续 0｜DataA 200/400/600｜DataB — |
+| 圣骑士 | `AHds` | Divine Shield | 耗蓝 25/25/25｜冷却 35/50/65｜射程 —｜持续 15/30/45｜DataA 0/0/0｜DataB — |
+| 圣骑士 | `AHre` | Resurrection | 耗蓝 200｜冷却 240｜射程 400｜持续 0｜DataA 6｜DataB 0 |
+| 圣骑士 | `AHad` | Devotion Aura | 耗蓝 0｜冷却 0｜射程 —｜持续 0/4/4｜DataA 1.5/3/4.5｜DataB 0/0/0 |
+| 圣骑士 | `AHhb` | Holy Light | 耗蓝 65/65/65｜冷却 5/5/5｜射程 800/800/800｜持续 0｜DataA 200/400/600｜DataB — |
+| 圣骑士 | `AHds` | Divine Shield | 耗蓝 25/25/25｜冷却 35/50/65｜射程 —｜持续 15/30/45｜DataA 0/0/0｜DataB — |
+| 圣骑士 | `AHre` | Resurrection | 耗蓝 200｜冷却 240｜射程 400｜持续 0｜DataA 6｜DataB 0 |
+| 圣骑士 | `AHad` | Devotion Aura | 耗蓝 0｜冷却 0｜射程 —｜持续 0/4/4｜DataA 1.5/3/4.5｜DataB 0/0/0 |
+| 圣骑士 | `AHhb` | Holy Light | 耗蓝 65/65/65｜冷却 5/5/5｜射程 800/800/800｜持续 0｜DataA 200/400/600｜DataB — |
+| 圣骑士 | `AHds` | Divine Shield | 耗蓝 25/25/25｜冷却 35/50/65｜射程 —｜持续 15/30/45｜DataA 0/0/0｜DataB — |
+| 圣骑士 | `AHre` | Resurrection | 耗蓝 200｜冷却 240｜射程 400｜持续 0｜DataA 6｜DataB 0 |
+| 圣骑士 | `AHad` | Devotion Aura | 耗蓝 0｜冷却 0｜射程 —｜持续 0/4/4｜DataA 1.5/3/4.5｜DataB 0/0/0 |
+| 圣骑士 | `AHhb` | Holy Light | 耗蓝 65/65/65｜冷却 5/5/5｜射程 800/800/800｜持续 0｜DataA 200/400/600｜DataB — |
+| 圣骑士 | `AHds` | Divine Shield | 耗蓝 25/25/25｜冷却 35/50/65｜射程 —｜持续 15/30/45｜DataA 0/0/0｜DataB — |
+| 圣骑士 | `AHre` | Resurrection | 耗蓝 200｜冷却 240｜射程 400｜持续 0｜DataA 6｜DataB 0 |
+| 圣骑士 | `AHad` | Devotion Aura | 耗蓝 0｜冷却 0｜射程 —｜持续 0/4/4｜DataA 1.5/3/4.5｜DataB 0/0/0 |
+| 游侠 | `AHca` | Cold Arrows | 耗蓝 8/8/8｜冷却 0｜射程 700/700/700｜持续 6/6/6｜DataA 5/10/15｜DataB 0.3/0.5/0.7 |
+| 游侠 | `AEst` | Scout | 耗蓝 100/75/50｜冷却 20/20/20｜射程 —｜持续 60/90/120｜DataA 1/1/1｜DataB — |
+| 游侠 | `AEar` | Trueshot Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB 0/0/0 |
+| 游侠 | `AEsf` | Starfall | 耗蓝 200｜冷却 180｜射程 —｜持续 45｜DataA 50｜DataB 1.5 |
+| 剑圣 | `AOwk` | Wind Walk | 耗蓝 75/75/75｜冷却 5/5/5｜射程 —｜持续 20/35/50｜DataA 0.6/0.6/0.6｜DataB 0.1/0.4/0.7 |
+| 剑圣 | `AOcr` | Critical Strike | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 15/15/15｜DataB 2/3/4 |
+| 剑圣 | `AOmi` | Mirror Image | 耗蓝 125/125/125｜冷却 3/3/3｜射程 128/128/128｜持续 60/60/60｜DataA 1/2/3｜DataB 0/0/0 |
+| 剑圣 | `AOww` | Bladestorm | 耗蓝 200｜冷却 180｜射程 —｜持续 7｜DataA 110｜DataB 0 |
+| 深渊魔王 | `ANrf` | Rain of Fire | 耗蓝 85/85/85｜冷却 8/8/8｜射程 800/800/800｜持续 3/3/3｜DataA 6/8/10｜DataB 25/30/35 |
+| 深渊魔王 | `ANht` | Howl of Terror | 耗蓝 75/75/75｜冷却 12/12/12｜射程 —｜持续 15/15/15｜DataA 0.3/0.4/0.5｜DataB 0/0/0 |
+| 深渊魔王 | `ANca` | Cleaving Attack | 耗蓝 0/0/0｜冷却 0/0/0｜射程 —｜持续 0/0/0｜DataA 0.3/0.55/0.8｜DataB — |
+| 深渊魔王 | `ANdo` | Doom | 耗蓝 150｜冷却 120｜射程 650｜持续 0｜DataA 40｜DataB 1 |
+| 深渊魔王 | `AOsh` | Shockwave | 耗蓝 100/100/100｜冷却 8/8/8｜射程 700/700/700｜持续 0｜DataA 75/130/200｜DataB 900/1560/2400 |
+| 深渊魔王 | `AHtc` | Thunder Clap | 耗蓝 90/90/90｜冷却 6/6/6｜射程 —｜持续 5/5/5｜DataA 60/100/140｜DataB 0/0/0 |
+| 深渊魔王 | `AOeq` | Earthquake | 耗蓝 150｜冷却 90｜射程 1000｜持续 25｜DataA 0.5｜DataB 50 |
+| 深渊魔王 | `ANrn` | Reincarnation | 耗蓝 —｜冷却 240｜射程 —｜持续 0｜DataA 7｜DataB — |
+| 深渊魔王 | `AOsh` | Shockwave | 耗蓝 100/100/100｜冷却 8/8/8｜射程 700/700/700｜持续 0｜DataA 75/130/200｜DataB 900/1560/2400 |
+| 深渊魔王 | `AHtc` | Thunder Clap | 耗蓝 90/90/90｜冷却 6/6/6｜射程 —｜持续 5/5/5｜DataA 60/100/140｜DataB 0/0/0 |
+| 深渊魔王 | `AOeq` | Earthquake | 耗蓝 150｜冷却 90｜射程 1000｜持续 25｜DataA 0.5｜DataB 50 |
+| 深渊魔王 | `ANrn` | Reincarnation | 耗蓝 —｜冷却 240｜射程 —｜持续 0｜DataA 7｜DataB — |
+| 熊猫酒仙 | `ANcf` | Breath of Fire | 耗蓝 75/75/75/75｜冷却 10/10/10/10｜射程 500/700/700/700｜持续 5/5/5/5｜DataA 50/100/150/225｜DataB 99999/99999/99999/99999 |
+| 熊猫酒仙 | `Acdh` | Drunken Haze | 耗蓝 75/75/75/75｜冷却 12/12/12/12｜射程 550/550/550/550｜持续 12/12/12/12｜DataA 0/0/0/0｜DataB 0.45/0.65/0.8/0.95 |
+| 熊猫酒仙 | `Acdb` | Drunken Brawler | 耗蓝 0｜冷却 0｜射程 —｜持续 0｜DataA 10/10/10/10｜DataB 2/3/4/6 |
+| 熊猫酒仙 | `Acef` | Storm, Earth, And Fire | 耗蓝 150/150｜冷却 180/180｜射程 —｜持续 60/60｜DataA npn1,npn2,npn3/npn4,npn5,npn6｜DataB — |
+| 熊猫酒仙 | `Aamk` | Attribute Bonus | 耗蓝 0/0/0/0｜冷却 0/0/0/0｜射程 —｜持续 0/0/0/0｜DataA 3/6/9/12｜DataB 3/6/9/12 |
+| 牛头人酋长 | `AOsh` | Shockwave | 耗蓝 100/100/100｜冷却 8/8/8｜射程 700/700/700｜持续 0｜DataA 75/130/200｜DataB 900/1560/2400 |
+| 牛头人酋长 | `AOae` | Endurance Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB 0.05/0.1/0.15 |
+| 牛头人酋长 | `AOre` | Reincarnation | 耗蓝 —｜冷却 240｜射程 —｜持续 0｜DataA 7｜DataB — |
+| 牛头人酋长 | `AOws` | War Stomp | 耗蓝 90/90/90｜冷却 6/6/6｜射程 —｜持续 3/4/5｜DataA 25/50/75｜DataB — |
+| 牛头人酋长 | `AOs2` | Shockwave | 耗蓝 100/100/100/100｜冷却 8/8/8/8｜射程 700/700/700/700｜持续 0｜DataA 75/130/200/300｜DataB 99999/9999/9999/9999 |
+| 牛头人酋长 | `AOr2` | Endurance Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3/0.4｜DataB 0.05/0.1/0.15/0.25 |
+| 牛头人酋长 | `AOr3` | Reincarnation | 耗蓝 —｜冷却 240/120｜射程 —｜持续 0｜DataA 7/2｜DataB — |
+| 牛头人酋长 | `AOw2` | War Stomp | 耗蓝 90/90/90/90｜冷却 6/6/6/6｜射程 —｜持续 3/4/5/6｜DataA 25/50/75/100｜DataB — |
+| 牛头人酋长 | `Aamk` | Attribute Bonus | 耗蓝 0/0/0/0｜冷却 0/0/0/0｜射程 —｜持续 0/0/0/0｜DataA 3/6/9/12｜DataB 3/6/9/12 |
+| 先知 | `AOfs` | Far Sight | 耗蓝 75/60/50｜冷却 0｜射程 99999/99999/99999｜持续 8/8/8｜DataA 3/3/3｜DataB — |
+| 先知 | `AOsf` | Feral Spirit | 耗蓝 75/75/75｜冷却 30/30/30｜射程 800/800/800｜持续 60/60/60｜DataA —｜DataB 2/2/2 |
+| 先知 | `AOcl` | Chain Lightning | 耗蓝 120/120/120｜冷却 9/9/9｜射程 700/700/700｜持续 0｜DataA 85/125/180｜DataB 4/6/8 |
+| 先知 | `AOeq` | Earthquake | 耗蓝 150｜冷却 90｜射程 1000｜持续 25｜DataA 0.5｜DataB 50 |
+| 剑圣 | `AOwk` | Wind Walk | 耗蓝 75/75/75｜冷却 5/5/5｜射程 —｜持续 20/35/50｜DataA 0.6/0.6/0.6｜DataB 0.1/0.4/0.7 |
+| 剑圣 | `AOcr` | Critical Strike | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 15/15/15｜DataB 2/3/4 |
+| 剑圣 | `AOmi` | Mirror Image | 耗蓝 125/125/125｜冷却 3/3/3｜射程 128/128/128｜持续 60/60/60｜DataA 1/2/3｜DataB 0/0/0 |
+| 剑圣 | `AOww` | Bladestorm | 耗蓝 200｜冷却 180｜射程 —｜持续 7｜DataA 110｜DataB 0 |
+| 剑圣 | `AOwk` | Wind Walk | 耗蓝 75/75/75｜冷却 5/5/5｜射程 —｜持续 20/35/50｜DataA 0.6/0.6/0.6｜DataB 0.1/0.4/0.7 |
+| 剑圣 | `AOcr` | Critical Strike | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 15/15/15｜DataB 2/3/4 |
+| 剑圣 | `AOmi` | Mirror Image | 耗蓝 125/125/125｜冷却 3/3/3｜射程 128/128/128｜持续 60/60/60｜DataA 1/2/3｜DataB 0/0/0 |
+| 剑圣 | `AOww` | Bladestorm | 耗蓝 200｜冷却 180｜射程 —｜持续 7｜DataA 110｜DataB 0 |
+| 驯兽师 | `Arsg` | Summon Misha | 耗蓝 150/150/150/150｜冷却 30/30/30/30｜射程 800/800/800/800｜持续 0/0/0/0｜DataA —｜DataB 1/1/1/1 |
+| 驯兽师 | `Arsq` | Summon Quilbeast | 耗蓝 50/50/50/50｜冷却 20/20/20/20｜射程 —｜持续 70/70/70/70｜DataA 1/1/1/1｜DataB — |
+| 驯兽师 | `ANsb` | Storm Bolt | 耗蓝 75/75/75/75｜冷却 9/9/9/9｜射程 600/600/600/600｜持续 5/7/9/12｜DataA 100/200/300/450｜DataB — |
+| 驯兽师 | `Arsp` | Stampede | 耗蓝 150/150｜冷却 180/180｜射程 300/400｜持续 30/30｜DataA 2/2｜DataB 55/55 |
+| 驯兽师 | `Aamk` | Attribute Bonus | 耗蓝 0/0/0/0｜冷却 0/0/0/0｜射程 —｜持续 0/0/0/0｜DataA 3/6/9/12｜DataB 3/6/9/12 |
+| 暗影猎手 | `ANhw` | Healing Wave | 耗蓝 90/90/90/90｜冷却 9/9/9/9｜射程 700/700/700/700｜持续 0｜DataA 130/215/300/425｜DataB 3/4/5/6 |
+| 暗影猎手 | `ANhx` | Hex | 耗蓝 70/70/70/25｜冷却 7/7/7/7｜射程 800/800/800/800｜持续 15/30/45/45｜DataA 99/99/99/99｜DataB npig,nsea,ncrb,nhmc,nrat,nfro,nech,necr,nrac/npig,nsea,ncrb,nhmc,nrat,nfro,nech,necr,nrac/npig,nsea,ncrb,nhmc,nrat,nfro,nech,necr,nrac/npig,nsea,ncrb,nhmc,nrat,nfro,nech,necr,nrac |
+| 暗影猎手 | `Arsw` | Serpent Ward | 耗蓝 30/30/30/30｜冷却 6.5/6.5/6.5/6.5｜射程 500/500/500/500｜持续 40/40/40/40｜DataA 1/1/1/1｜DataB — |
+| 暗影猎手 | `AOls` | Voodoo Spirits | 耗蓝 150/150｜冷却 180/180｜射程 —｜持续 30/30｜DataA 20/35｜DataB 0.2/0.2 |
+| 暗影猎手 | `Aamk` | Attribute Bonus | 耗蓝 0/0/0/0｜冷却 0/0/0/0｜射程 —｜持续 0/0/0/0｜DataA 3/6/9/12｜DataB 3/6/9/12 |
+| 剑圣 | `AOwk` | Wind Walk | 耗蓝 75/75/75｜冷却 5/5/5｜射程 —｜持续 20/35/50｜DataA 0.6/0.6/0.6｜DataB 0.1/0.4/0.7 |
+| 剑圣 | `AOcr` | Critical Strike | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 15/15/15｜DataB 2/3/4 |
+| 剑圣 | `AOmi` | Mirror Image | 耗蓝 125/125/125｜冷却 3/3/3｜射程 128/128/128｜持续 60/60/60｜DataA 1/2/3｜DataB 0/0/0 |
+| 剑圣 | `AOww` | Bladestorm | 耗蓝 200｜冷却 180｜射程 —｜持续 7｜DataA 110｜DataB 0 |
+| 牛头人酋长 | `AOsh` | Shockwave | 耗蓝 100/100/100｜冷却 8/8/8｜射程 700/700/700｜持续 0｜DataA 75/130/200｜DataB 900/1560/2400 |
+| 牛头人酋长 | `AOae` | Endurance Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB 0.05/0.1/0.15 |
+| 牛头人酋长 | `AOre` | Reincarnation | 耗蓝 —｜冷却 240｜射程 —｜持续 0｜DataA 7｜DataB — |
+| 牛头人酋长 | `AOws` | War Stomp | 耗蓝 90/90/90｜冷却 6/6/6｜射程 —｜持续 3/4/5｜DataA 25/50/75｜DataB — |
+| 先知 | `AOfs` | Far Sight | 耗蓝 75/60/50｜冷却 0｜射程 99999/99999/99999｜持续 8/8/8｜DataA 3/3/3｜DataB — |
+| 先知 | `AOsf` | Feral Spirit | 耗蓝 75/75/75｜冷却 30/30/30｜射程 800/800/800｜持续 60/60/60｜DataA —｜DataB 2/2/2 |
+| 先知 | `AOcl` | Chain Lightning | 耗蓝 120/120/120｜冷却 9/9/9｜射程 700/700/700｜持续 0｜DataA 85/125/180｜DataB 4/6/8 |
+| 先知 | `AOeq` | Earthquake | 耗蓝 150｜冷却 90｜射程 1000｜持续 25｜DataA 0.5｜DataB 50 |
+| 地穴领主 | `AUim` | Impale | 耗蓝 100/100/100｜冷却 9/9/9｜射程 700/700/700｜持续 2/3/4｜DataA 600/600/600｜DataB 0.3/0.3/0.3 |
+| 地穴领主 | `AUts` | Spiked Carapace | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.15/0.25/0.35｜DataB 1/1/1 |
+| 地穴领主 | `AUcb` | Carrion Beetles | 耗蓝 30/30/30｜冷却 6/6/6｜射程 900/900/900｜持续 0/0/0｜DataA 1/1/1｜DataB 0/0/0 |
+| 地穴领主 | `AUls` | Locust Swarm | 耗蓝 150｜冷却 180｜射程 —｜持续 30｜DataA 20｜DataB 0.2 |
+| 恐惧魔王 | `AUsl` | Sleep | 耗蓝 100/75/50｜冷却 6/6/6｜射程 800/800/800｜持续 20/40/60｜DataA 2/2/2｜DataB — |
+| 恐惧魔王 | `AUav` | Vampiric Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.15/0.3/0.45｜DataB — |
+| 恐惧魔王 | `ANr3` | Rain of Chaos | 耗蓝 0/0/0｜冷却 120/120/120｜射程 1000/1000/1000｜持续 1/0.8/0.6｜DataA ANin/ANin/ANin｜DataB 2/3/4 |
+| 恐惧魔王 | `AOeq` | Earthquake | 耗蓝 150｜冷却 90｜射程 1000｜持续 25｜DataA 0.5｜DataB 50 |
+| 恐惧魔王 | `ACf3` | Finger of Pain | 耗蓝 50｜冷却 5｜射程 800｜持续 0｜DataA 0.25｜DataB 1 |
+| 巫妖 | `AUfn` | Frost Nova | 耗蓝 125/125/125｜冷却 8/8/8｜射程 800/800/800｜持续 4/6/8｜DataA 50/100/150｜DataB 100/100/100 |
+| 巫妖 | `AUfu` | Frost Armor | 耗蓝 40/40/40｜冷却 2/2/2｜射程 800/800/800｜持续 5/5/5｜DataA 45/45/45｜DataB 3/5/7 |
+| 巫妖 | `AUdr` | Dark Ritual | 耗蓝 25/25/25｜冷却 15/15/15｜射程 800/800/800｜持续 0/0/0｜DataA 0.33/0.66/1｜DataB 0/0/0 |
+| 巫妖 | `AUdd` | Death And Decay | 耗蓝 250｜冷却 150｜射程 1000｜持续 35｜DataA 0.04｜DataB 1 |
+| 恐惧魔王 | `AUsl` | Sleep | 耗蓝 100/75/50｜冷却 6/6/6｜射程 800/800/800｜持续 20/40/60｜DataA 2/2/2｜DataB — |
+| 恐惧魔王 | `AEsh` | Shadow Strike | 耗蓝 75/75/75｜冷却 8/8/8｜射程 300/300/300｜持续 15.1/15.1/15.1｜DataA 10/30/45｜DataB 0.5/0.5/0.5 |
+| 恐惧魔王 | `AUcs` | Carrion Swarm | 耗蓝 110/110/110｜冷却 10/10/10｜射程 700/700/700｜持续 0/0/0｜DataA 75/125/200｜DataB 300/600/1000 |
+| 恐惧魔王 | `AUdd` | Death And Decay | 耗蓝 250｜冷却 150｜射程 1000｜持续 35｜DataA 0.04｜DataB 1 |
+| 死亡骑士 | `AUdc` | Death Coil | 耗蓝 75/75/75｜冷却 6/6/6｜射程 800/800/800｜持续 0｜DataA 200/400/600｜DataB — |
+| 死亡骑士 | `AUdp` | Death Pact | 耗蓝 50/50/50｜冷却 15/15/15｜射程 800/800/800｜持续 0｜DataA 0/0/0｜DataB 1/2/3 |
+| 死亡骑士 | `AUau` | Unholy Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.1/0.2/0.3｜DataB 0.5/1/1.5 |
+| 死亡骑士 | `AUan` | Animate Dead | 耗蓝 175｜冷却 180｜射程 400｜持续 40｜DataA 6｜DataB 1 |
+| 巫妖 | `AUfn` | Frost Nova | 耗蓝 125/125/125｜冷却 8/8/8｜射程 800/800/800｜持续 4/6/8｜DataA 50/100/150｜DataB 100/100/100 |
+| 巫妖 | `AUfu` | Frost Armor | 耗蓝 40/40/40｜冷却 2/2/2｜射程 800/800/800｜持续 5/5/5｜DataA 45/45/45｜DataB 3/5/7 |
+| 巫妖 | `AUdr` | Dark Ritual | 耗蓝 25/25/25｜冷却 15/15/15｜射程 800/800/800｜持续 0/0/0｜DataA 0.33/0.66/1｜DataB 0/0/0 |
+| 巫妖 | `AUdd` | Death And Decay | 耗蓝 250｜冷却 150｜射程 1000｜持续 35｜DataA 0.04｜DataB 1 |
+| 恐惧魔王 | `AUsl` | Sleep | 耗蓝 100/75/50｜冷却 6/6/6｜射程 800/800/800｜持续 20/40/60｜DataA 2/2/2｜DataB — |
+| 恐惧魔王 | `AUcs` | Carrion Swarm | 耗蓝 110/110/110｜冷却 10/10/10｜射程 700/700/700｜持续 0/0/0｜DataA 75/125/200｜DataB 300/600/1000 |
+| 恐惧魔王 | `ANsl` | Soul Preservation | 耗蓝 0｜冷却 0.1｜射程 1000｜持续 3｜DataA —｜DataB — |
+| 恐惧魔王 | `ANdc` | Dark Conversion | 耗蓝 0｜冷却 0.1｜射程 1000｜持续 6｜DataA commoner｜DataB — |
+| 黑暗游侠 | `ANsi` | Silence | 耗蓝 75/75/75｜冷却 15/15/15｜射程 900/900/900｜持续 16/20/24｜DataA 8/8/8｜DataB 0/0/0 |
+| 黑暗游侠 | `ANba` | Black Arrow | 耗蓝 6/6/6｜冷却 0/0/0｜射程 600/700/700｜持续 2/2/2｜DataA 2/10/20｜DataB 1/1/1 |
+| 黑暗游侠 | `ANdr` | Life Drain | 耗蓝 75/75/75｜冷却 8/8/8｜射程 500/500/500｜持续 8/8/8｜DataA 25/40/55｜DataB 0/0/0 |
+| 黑暗游侠 | `ANch` | Charm | 耗蓝 150｜冷却 45｜射程 700｜持续 0｜DataA 5｜DataB — |
+| 恐惧魔王 | `AUsl` | Sleep | 耗蓝 100/75/50｜冷却 6/6/6｜射程 800/800/800｜持续 20/40/60｜DataA 2/2/2｜DataB — |
+| 恐惧魔王 | `AUcs` | Carrion Swarm | 耗蓝 110/110/110｜冷却 10/10/10｜射程 700/700/700｜持续 0/0/0｜DataA 75/125/200｜DataB 300/600/1000 |
+| 恐惧魔王 | `ANrc` | Rain of Chaos | 耗蓝 0/0/0｜冷却 120/120/120｜射程 1000/1000/1000｜持续 1/0.8/0.6｜DataA ANin/ANin/ANin｜DataB 2/3/4 |
+| 恐惧魔王 | `ANfd` | Finger of Death | 耗蓝 0｜冷却 15｜射程 800｜持续 0｜DataA 0.25｜DataB 1 |
+| 恐惧魔王 | `AUsl` | Sleep | 耗蓝 100/75/50｜冷却 6/6/6｜射程 800/800/800｜持续 20/40/60｜DataA 2/2/2｜DataB — |
+| 恐惧魔王 | `AUav` | Vampiric Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.15/0.3/0.45｜DataB — |
+| 恐惧魔王 | `ANrf` | Rain of Fire | 耗蓝 85/85/85｜冷却 8/8/8｜射程 800/800/800｜持续 3/3/3｜DataA 6/8/10｜DataB 25/30/35 |
+| 恐惧魔王 | `ANdo` | Doom | 耗蓝 150｜冷却 120｜射程 650｜持续 0｜DataA 40｜DataB 1 |
+| 恐惧魔王 | `AUav` | Vampiric Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.15/0.3/0.45｜DataB — |
+| 恐惧魔王 | `AUsl` | Sleep | 耗蓝 100/75/50｜冷却 6/6/6｜射程 800/800/800｜持续 20/40/60｜DataA 2/2/2｜DataB — |
+| 恐惧魔王 | `AUcs` | Carrion Swarm | 耗蓝 110/110/110｜冷却 10/10/10｜射程 700/700/700｜持续 0/0/0｜DataA 75/125/200｜DataB 300/600/1000 |
+| 恐惧魔王 | `AUin` | Inferno | 耗蓝 175｜冷却 180｜射程 900｜持续 4｜DataA 50｜DataB 180 |
+| 巫师 | `ANrc` | Rain of Chaos | 耗蓝 0/0/0｜冷却 120/120/120｜射程 1000/1000/1000｜持续 1/0.8/0.6｜DataA ANin/ANin/ANin｜DataB 2/3/4 |
+| 巫师 | `ANdp` | Dark Portal | 耗蓝 0/0/0｜冷却 100/100/100｜射程 800/800/800｜持续 1/1/1｜DataA nbal,nfel/nbal,nfel/nbal,nfel｜DataB 3/3/5 |
+| 巫师 | `ANfd` | Finger of Death | 耗蓝 0｜冷却 15｜射程 800｜持续 0｜DataA 0.25｜DataB 1 |
+| 巫师 | `AHbh` | Bash | 耗蓝 —｜冷却 0｜射程 —｜持续 2/2/2｜DataA 20/30/40｜DataB 0/0/0 |
+| 幽灵大魔法师 | `AHbz` | Blizzard | 耗蓝 75/75/75｜冷却 6/6/6｜射程 800/800/800｜持续 0/0/0｜DataA 6/8/10｜DataB 30/40/50 |
+| 幽灵大魔法师 | `AHab` | Brilliance Aura | 耗蓝 —｜冷却 0｜射程 —｜持续 0｜DataA 0.75/1.5/2.25｜DataB 0/0/0 |
+| 幽灵大魔法师 | `AHwe` | Summon Water Elemental | 耗蓝 125/125/125｜冷却 20/20/20｜射程 —｜持续 60/60/60｜DataA 1/1/1｜DataB — |
+| 幽灵大魔法师 | `AHmt` | Mass Teleport | 耗蓝 100｜冷却 20｜射程 99999｜持续 0｜DataA 24｜DataB 3 |
+| 贤者 | `ACs7` | Feral Spirit | 耗蓝 100/100/100｜冷却 15/15/15｜射程 800/800/800｜持续 60/60/60｜DataA —｜DataB 2/2/2 |
+| 贤者 | `AOcl` | Chain Lightning | 耗蓝 120/120/120｜冷却 9/9/9｜射程 700/700/700｜持续 0｜DataA 85/125/180｜DataB 4/6/8 |
+| 贤者 | `AEsh` | Shadow Strike | 耗蓝 75/75/75｜冷却 8/8/8｜射程 300/300/300｜持续 15.1/15.1/15.1｜DataA 10/30/45｜DataB 0.5/0.5/0.5 |
+| 贤者 | `ANr2` | Reincarnation | 耗蓝 —｜冷却 240｜射程 —｜持续 0｜DataA 7｜DataB — |
+
+## 7. 物品（有售价的）
+
+| id | 名称 | 金 | 木 | 库存上限 | 补货(s) | 等级 | 类别 | 出售商店 |
+|---|---|---|---|---|---|---|---|---|
+| `ckng` | 国王之冠 +5 | 1000 | 0 | 1 | 120 | 8 | Artifact | — |
+| `modt` | 死亡面罩 | 1000 | 0 | 1 | 120 | 8 | Artifact | — |
+| `tkno` | 能量之书 | 1250 | 0 | 1 | 120 | 8 | Artifact | — |
+| `ratf` | 攻击之爪 +15 | 800 | 0 | 1 | 120 | 7 | Artifact | — |
+| `rde4` | 守护指环 +5 | 800 | 0 | 1 | 120 | 7 | Artifact | — |
+| `ofro` | 霜冻之球 | 800 | 0 | 1 | 120 | 7 | Artifact | — |
+| `desc` | 科勒恩的逃脱匕首 | 800 | 0 | 1 | 120 | 7 | Artifact | — |
+| `fgdg` | 恶魔雕像 | 700 | 0 | 1 | 120 | 6 | Charged | — |
+| `infs` | 恶魔岩石 | 700 | 0 | 1 | 120 | 6 | Charged | — |
+| `shar` | 冰冻碎片 | 700 | 0 | 1 | 120 | 6 | Charged | — |
+| `sand` | 操作死尸卷轴 | 700 | 0 | 1 | 120 | 6 | Charged | — |
+| `wild` | 野性护身符 | 700 | 0 | 1 | 120 | 6 | Charged | — |
+| `srrc` | 复活卷轴 | 700 | 0 | 1 | 120 | 6 | Charged | — |
+| `odef` | 黑暗之球 | 600 | 0 | 1 | 120 | 6 | Permanent | — |
+| `rde3` | 守护指环 +4 | 600 | 0 | 1 | 120 | 6 | Permanent | — |
+| `pmna` | 魔法垂饰 | 600 | 0 | 1 | 120 | 6 | Permanent | — |
+| `rhth` | 卡嘉医疗宝石 | 600 | 0 | 1 | 120 | 6 | Permanent | — |
+| `ssil` | 沉默权杖 | 600 | 0 | 1 | 120 | 6 | Permanent | — |
+| `spsh` | 魔法护盾护身符 | 600 | 0 | 1 | 120 | 6 | Permanent | — |
+| `sres` | 恢复卷轴 | 550 | 0 | 1 | 120 | 5 | Charged | — |
+| `pdiv` | 神圣药水 | 550 | 0 | 1 | 120 | 5 | Charged | — |
+| `pres` | 恢复药水 | 550 | 0 | 1 | 120 | 5 | Charged | — |
+| `totw` | 野性护符 | 550 | 0 | 1 | 120 | 5 | Charged | — |
+| `fgfh` | 长钉衣领 | 550 | 0 | 1 | 120 | 5 | Charged | — |
+| `fgrd` | 红龙之卵 | 550 | 0 | 1 | 120 | 5 | Charged | — |
+| `fgrg` | 岩石印记 | 550 | 0 | 1 | 120 | 5 | Charged | — |
+| `hcun` | 灵巧头巾 | 500 | 0 | 1 | 120 | 5 | Permanent | — |
+| `hval` | 英勇面具 | 500 | 0 | 1 | 120 | 5 | Permanent | — |
+| `mcou` | 勇气勋章 | 500 | 0 | 1 | 120 | 5 | Permanent | — |
+| `ajen` | 古之忍耐姜歌 | 500 | 0 | 1 | 120 | 5 | Permanent | — |
+| `clfm` | 火焰风衣 | 500 | 0 | 1 | 120 | 5 | Permanent | — |
+| `ratc` | 攻击之爪 +12 | 500 | 0 | 1 | 120 | 5 | Permanent | — |
+| `ward` | 战歌之鼓 | 500 | 0 | 1 | 120 | 5 | Permanent | — |
+| `kpin` | 卡嘉长萧 | 500 | 0 | 1 | 120 | 5 | Permanent | — |
+| `crys` | 水晶球 | 500 | 0 | 1 | 120 | 5 | Permanent | — |
+| `lgdh` | 毁灭之角 | 500 | 0 | 1 | 120 | 5 | Permanent | — |
+| `ankh` | 重生十字章 | 450 | 0 | 1 | 120 | 4 | Charged | — |
+| `whwd` | 治疗守卫 | 450 | 0 | 1 | 120 | 4 | Charged | — |
+| `fgsk` | 死亡之书 | 450 | 0 | 1 | 120 | 4 | Charged | — |
+| `wcyc` | 飓风权杖 | 450 | 0 | 1 | 120 | 4 | Charged | — |
+| `hlst` | 医疗石 | 450 | 0 | 1 | 120 | 4 | Charged | — |
+| `mnst` | 魔法石 | 450 | 0 | 1 | 120 | 4 | Charged | — |
+| `belv` | 奎尔萨拉斯之靴 +6 | 400 | 0 | 1 | 120 | 4 | Permanent | — |
+| `bgst` | 巨人力量腰带+6 | 400 | 0 | 1 | 120 | 4 | Permanent | — |
+| `ciri` | 法师长袍 +6 | 400 | 0 | 1 | 120 | 4 | Permanent | — |
+| `lhst` | 风暴狮角 | 400 | 0 | 1 | 120 | 4 | Permanent | — |
+| `afac` | 阿利亚之笛 | 400 | 0 | 1 | 120 | 4 | Permanent | — |
+| `sbch` | 天灾骨钟 | 400 | 0 | 1 | 120 | 4 | Permanent | — |
+| `brac` | 神秘腰带 | 400 | 0 | 1 | 120 | 4 | Permanent | — |
+| `rwiz` | 艺人面罩 | 400 | 0 | 1 | 120 | 4 | Permanent | — |
+| `pghe` | 大生命药水 | 400 | 0 | 1 | 120 | 3 | Charged | — |
+| `pgma` | 大魔法药水 | 400 | 0 | 1 | 120 | 3 | Charged | — |
+| `pnvu` | 无敌药水 | 400 | 0 | 1 | 120 | 3 | Charged | — |
+| `sror` | 野兽卷轴 | 400 | 0 | 1 | 120 | 3 | Charged | — |
+| `woms` | 魔法盗取权杖 | 400 | 0 | 1 | 120 | 3 | Charged | — |
+| `evtl` | 闪避护符 | 300 | 0 | 1 | 120 | 3 | Permanent | — |
+| `penr` | 能量垂饰 | 300 | 0 | 1 | 120 | 3 | Permanent | — |
+| `prvt` | 生命护身符 | 350 | 0 | 1 | 120 | 3 | Permanent | 地精商店 |
+| `rat9` | 攻击之爪 +9 | 300 | 0 | 1 | 120 | 3 | Permanent | — |
+| `rde2` | 守护指环 +3 | 300 | 0 | 1 | 120 | 3 | Permanent | — |
+| `rlif` | 恢复指环 | 300 | 0 | 1 | 120 | 3 | Permanent | — |
+| `bspd` | 速度之靴 | 250 | 0 | 1 | 60 | 3 | Permanent | 地精商店 |
+| `rej3` | 恢复药水 | 150 | 0 | 0 | 120 | 2 | Charged | — |
+| `will` | 幻象权杖 | 150 | 0 | 1 | 120 | 2 | Charged | — |
+| `wlsd` | 闪电护盾权杖 | 150 | 0 | 1 | 90 | 2 | Charged | — |
+| `wswd` | 岗哨守卫 | 150 | 0 | 1 | 120 | 2 | Charged | — |
+| `cnob` | 贵族圆环 | 175 | 0 | 1 | 120 | 2 | Permanent | 地精商店 |
+| `gcel` | 加速手套 | 125 | 0 | 1 | 120 | 2 | Permanent | — |
+| `rat6` | 攻击之爪 +6 | 125 | 0 | 1 | 120 | 2 | Permanent | — |
+| `rde1` | 守护指环 +2 | 125 | 0 | 1 | 90 | 2 | Permanent | — |
+| `tdx2` | 敏捷之书 +2 | 300 | 0 | 1 | 120 | 2 | PowerUp | — |
+| `texp` | 经验之书 | 500 | 0 | 1 | 120 | 2 | PowerUp | — |
+| `tin2` | 智力之书 +2 | 300 | 0 | 1 | 120 | 2 | PowerUp | — |
+| `tpow` | 知识之书 | 300 | 0 | 1 | 120 | 2 | PowerUp | — |
+| `tst2` | 力量之书 +2 | 300 | 0 | 1 | 120 | 2 | PowerUp | — |
+| `pnvl` | 较小的无敌药水 | 150 | 0 | 1 | 120 | 2 | Purchasable | 地精商店 |
+| `clsd` | 影子风衣 | 100 | 0 | 1 | 120 | 1 | Permanent | — |
+| `rag1` | 敏捷便鞋  +3 | 100 | 0 | 1 | 120 | 1 | Permanent | — |
+| `rin1` | 智力斗篷 +3 | 100 | 0 | 1 | 120 | 1 | Permanent | — |
+| `rst1` | 食人鬼手套 +3 | 100 | 0 | 1 | 120 | 1 | Permanent | — |
+| `manh` | 生命手册 | 200 | 0 | 1 | 120 | 1 | PowerUp | — |
+| `tdex` | 敏捷之书 | 150 | 0 | 1 | 120 | 1 | PowerUp | — |
+| `tint` | 智力之书 | 150 | 0 | 1 | 120 | 1 | PowerUp | — |
+| `tstr` | 力量之书 | 150 | 0 | 1 | 120 | 1 | PowerUp | — |
+| `pomn` | 全知药水 | 400 | 0 | 1 | 120 | 0 | Charged | — |
+| `wshs` | 影子权杖 | 150 | 0 | 2 | 60 | 0 | Charged | — |
+| `rej6` | 大型恢复卷轴 | 500 | 0 | 0 | 120 | 6 | Miscellaneous | — |
+| `rej5` | 小型恢复卷轴 | 400 | 0 | 0 | 120 | 5 | Miscellaneous | — |
+| `rej4` | 大型恢复药水 | 450 | 0 | 0 | 120 | 4 | Miscellaneous | — |
+| `ram4` | 大魔法师指环 | 750 | 0 | 1 | 120 | 4 | Miscellaneous | — |
+| `dsum` | 召唤钻石 | 400 | 0 | 2 | 120 | 4 | Permanent | — |
+| `ofir` | 火焰之球 | 275 | 0 | 1 | 120 | 3 | Miscellaneous | 神秘藏宝室 |
+| `ocor` | 腐蚀之球 | 375 | 0 | 1 | 120 | 3 | Miscellaneous | 古墓废墟 |
+| `oli2` | 闪电之球 | 375 | 0 | 1 | 120 | 3 | Miscellaneous | 巫毒商店 |
+| `oven` | 毒液之球 | 325 | 0 | 1 | 120 | 3 | Miscellaneous | 奇迹古树 |
+| `ram3` | 大魔法师指环 | 550 | 0 | 1 | 120 | 3 | Miscellaneous | — |
+| `tret` | 再训练之书 | 300 | 0 | 1 | 120 | 3 | Purchasable | 地精商店 |
+| `tgrh` | 小型的大厅 | 600 | 185 | 1 | 120 | 3 | Purchasable | 巫毒商店 |
+| `rej2` | 小型恢复药水 | 150 | 0 | 0 | 120 | 2 | Miscellaneous | — |
+| `gemt` | 显形宝石 | 200 | 0 | 1 | 120 | 2 | Miscellaneous | — |
+| `ram2` | 大魔法师指环 | 300 | 0 | 1 | 120 | 2 | Miscellaneous | — |
+| `stel` | 传送权杖 | 150 | 0 | 1 | 120 | 2 | Permanent | 地精商店 |
+| `stwp` | 回城卷轴 | 350 | 0 | 2 | 120 | 2 | Purchasable | 神秘藏宝室、巫毒商店、奇迹古树、古墓废墟、地精商店 |
+| `wneg` | 否决权杖 | 200 | 0 | 2 | 90 | 2 | Purchasable | — |
+| `sneg` | 否决权杖 | 200 | 0 | 2 | 120 | 2 | Purchasable | — |
+| `wneu` | 中和权杖 | 150 | 0 | 2 | 90 | 2 | Purchasable | — |
+| `shea` | 医疗卷轴 | 250 | 0 | 2 | 120 | 2 | Purchasable | 古墓废墟、地精商店 |
+| `sman` | 魔法卷轴 | 150 | 0 | 5 | 120 | 2 | Purchasable | — |
+| `rej1` | 小型恢复药水 | 100 | 0 | 0 | 120 | 1 | Miscellaneous | — |
+| `pspd` | 速度药水 | 75 | 0 | 1 | 45 | 1 | Miscellaneous | — |
+| `dust` | 尘土之影 | 75 | 0 | 1 | 60 | 1 | Miscellaneous | 奇迹古树、古墓废墟、地精商店 |
+| `ram1` | 大魔法师指环 | 125 | 0 | 1 | 120 | 1 | Miscellaneous | — |
+| `pinv` | 隐形药水 | 100 | 0 | 1 | 120 | 1 | Purchasable | 地精商店 |
+| `phea` | 生命药水 | 150 | 0 | 3 | 120 | 1 | Purchasable | 神秘藏宝室、巫毒商店、奇迹古树、古墓废墟 |
+| `pman` | 魔法药水 | 200 | 0 | 2 | 120 | 1 | Purchasable | 神秘藏宝室、巫毒商店、奇迹古树、古墓废墟 |
+| `spro` | 守护卷轴 | 150 | 0 | 2 | 120 | 1 | Purchasable | 地精商店 |
+| `hslv` | 医疗剂 | 100 | 0 | 2 | 60 | 1 | Purchasable | 巫毒商店 |
+| `moon` | 月亮石 | 50 | 0 | 1 | 90 | 1 | Purchasable | 奇迹古树 |
+| `shas` | 速度卷轴 | 50 | 0 | 1 | 60 | 1 | Purchasable | 巫毒商店 |
+| `skul` | 献祭头骨 | 50 | 0 | 2 | 60 | 1 | Purchasable | 古墓废墟 |
+| `mcri` | 机械类的小玩艺 | 50 | 0 | 2 | 60 | 1 | Purchasable | 神秘藏宝室 |
+| `rnec` | 巫术妖棍 | 150 | 0 | 1 | 60 | 1 | Purchasable | 古墓废墟 |
+| `tsct` | 象牙塔 | 40 | 20 | 3 | 30 | 1 | Purchasable | 神秘藏宝室 |
+| `azhr` | 埃苏尼之心 | 200 | 0 | 3 | 120 | 0 | Campaign | — |
+| `bzbe` | 空瓶 | 200 | 0 | 3 | 120 | 0 | Campaign | — |
+| `bzbf` | 盛满泉水的瓶子 | 200 | 0 | 3 | 120 | 0 | Campaign | — |
+| `ches` | 奶酪 | 250 | 0 | 1 | 120 | 0 | Campaign | — |
+| `cnhn` | 赛纳留斯的号角 | 200 | 0 | 3 | 120 | 0 | Campaign | — |
+| `glsk` | 古尔丹之颅 | 200 | 0 | 3 | 120 | 0 | Campaign | — |
+| `gopr` | 净化浮雕 | 250 | 0 | 1 | 120 | 0 | Campaign | — |
+| `k3m1` | 月亮水晶 | 200 | 0 | 3 | 120 | 0 | Campaign | — |
+| `k3m2` | 三月之钥的另外一个部分 | 200 | 0 | 3 | 120 | 0 | Campaign | — |
+| `k3m3` | 三月之钥 | 200 | 0 | 3 | 120 | 0 | Campaign | — |
+| `ktrm` | 泰瑞纳斯国王的骨灰瓮 | 200 | 0 | 3 | 120 | 0 | Campaign | — |
+| `kybl` | 鲜血钥匙 | 200 | 0 | 3 | 120 | 0 | Campaign | — |
+| `kygh` | 魔鬼钥匙 | 200 | 0 | 3 | 120 | 0 | Campaign | — |
+| `kymn` | 月之钥匙 | 200 | 0 | 3 | 120 | 0 | Campaign | — |
+| `kysn` | 太阳钥匙 | 200 | 0 | 3 | 120 | 0 | Campaign | — |
+| `ledg` | 吉拉德的帐本 | 200 | 0 | 3 | 120 | 0 | Campaign | — |
+| `phlt` | 李维特 | 500 | 0 | 1 | 120 | 0 | Campaign | — |
+| `sehr` | 赛瑞诺克斯之心 | 200 | 0 | 3 | 120 | 0 | Campaign | — |
+| `engs` | 魔法宝石 | 200 | 0 | 3 | 120 | 0 | Campaign | — |
+| `sorf` | 影子之球碎片 | 200 | 0 | 1 | 120 | 0 | Campaign | — |
+| `gmfr` | 宝石碎片 | 200 | 0 | 1 | 120 | 0 | Campaign | — |
+| `jpnt` | 给吉安娜?普罗德摩尔的便条 | 200 | 0 | 1 | 120 | 0 | Campaign | — |
+| `shwd` | 荧光草 | 200 | 0 | 1 | 120 | 0 | Campaign | — |
+| `skrt` | 骸骨宝物 | 250 | 0 | 1 | 120 | 0 | Campaign | — |
+| `thle` | 雷霆蜥蜴之蛋 | 200 | 0 | 1 | 120 | 0 | Campaign | — |
+| `sclp` | 秘密关卡激活 | 75 | 0 | 1 | 60 | 0 | Campaign | — |
+| `wtlg` | 怀特之腿 | 200 | 0 | 1 | 120 | 0 | Campaign | — |
+| `wolg` | 怀特的另一条腿 | 200 | 0 | 1 | 120 | 0 | Campaign | — |
+| `mgtk` | 魔法钥匙串 | 200 | 0 | 1 | 120 | 0 | Campaign | — |
+| `mort` | 莫哥林的报告 | 200 | 0 | 1 | 120 | 0 | Campaign | — |
+| `dphe` | 雷霆凤凰蛋 | 200 | 0 | 1 | 120 | 0 | Campaign | — |
+| `dkfw` | 雷霆水桶 | 200 | 0 | 1 | 120 | 0 | Campaign | — |
+| `dthb` | 雷电花芯 | 200 | 0 | 1 | 120 | 0 | Campaign | — |
+| `fgun` | 信号枪 | 125 | 0 | 2 | 45 | 0 | Miscellaneous | — |
+| `lure` | 怪兽诱捕守卫 | 200 | 0 | 2 | 120 | 0 | Miscellaneous | — |
+| `olig` | 闪电之球 | 450 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `amrc` | 召唤护身符 | 250 | 0 | 2 | 120 | 0 | Miscellaneous | — |
+| `ccmd` | 统治权杖 | 1000 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `flag` | 人族旗帜 | 1000 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `gobm` | 地精地雷 | 225 | 0 | 3 | 120 | 0 | Miscellaneous | — |
+| `gsou` | 灵魂宝石 | 1000 | 0 | 3 | 120 | 0 | Miscellaneous | — |
+| `nflg` | 暗夜精灵族旗帜 | 1000 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `nspi` | 魔法免疫项链 | 1000 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `oflg` | 兽族旗帜 | 1000 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `pams` | 抗体药水 | 100 | 0 | 2 | 120 | 0 | Miscellaneous | 奇迹古树 |
+| `pgin` | 大隐形药水 | 200 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `rat3` | 攻击之爪 +3 | 50 | 0 | 3 | 120 | 0 | Miscellaneous | — |
+| `rde0` | 守护指环 +1 | 50 | 0 | 3 | 120 | 0 | Miscellaneous | — |
+| `rnsp` | 优越之戒 | 100 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `soul` | 灵魂 | 1000 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `tels` | 地精夜视镜 | 200 | 0 | 3 | 120 | 0 | Miscellaneous | — |
+| `tgxp` | 超级经验之书 | 1000 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `uflg` | 不死族旗帜 | 1000 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `anfg` | 远古雕像 | 150 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `brag` | 敏捷腰带 | 50 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `drph` | 德鲁伊布袋 | 50 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `iwbr` | 铁树枝干 | 50 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `jdrn` | 灵巧指环 | 50 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `lnrn` | 雄狮之戒 | 50 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `mlst` | 力量之锤 | 50 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `oslo` | 减速之球 | 550 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `sbok` | 魔法书 | 325 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `sksh` | 防护面具 | 200 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `sprn` | 蜘蛛戒指 | 50 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `tmmt` | 力量图腾 | 50 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `vddl` | 巫毒玩偶 | 50 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `spre` | 保存权杖 | 150 | 0 | 1 | 120 | 0 | Miscellaneous | 奇迹古树 |
+| `sfog` | 乌云号角 | 200 | 0 | 2 | 120 | 0 | Miscellaneous | — |
+| `sor1` | 影子之球 +1 | 50 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `sor2` | 影子之球 +2 | 100 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `sor3` | 影子之球 +3 | 200 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `sor4` | 影子之球 +4 | 300 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `sor5` | 影子之球 +5 | 350 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `sor6` | 影子之球 +6 | 400 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `sor7` | 影子之球 +7 | 550 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `sor8` | 影子之球 +8 | 700 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `sor9` | 影子之球 +9 | 900 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `sora` | 影子之球 +10 | 1250 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `fwss` | 冰霜巨龙头骨护盾 | 750 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `shtm` | 萨满图腾 | 600 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `esaz` | 埃苏尼之精髓 | 600 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `btst` | 战斗标准 | 1000 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `tbsm` | 微型铁匠铺 | 200 | 50 | 1 | 120 | 0 | Miscellaneous | — |
+| `tfar` | 微型农场 | 75 | 20 | 1 | 120 | 0 | Miscellaneous | — |
+| `tlum` | 微型伐木场 | 150 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `tbar` | 微型兵营 | 160 | 50 | 1 | 120 | 0 | Miscellaneous | — |
+| `tbak` | 微型国王祭坛 | 180 | 50 | 1 | 120 | 0 | Miscellaneous | — |
+| `gldo` | 基尔加丹之球 | 450 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `stre` | 鼓舞权杖 | 200 | 0 | 1 | 120 | 0 | Miscellaneous | — |
+| `horl` | 稀有神器 | 950 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `hbth` | 战舰之舵 | 4200 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `blba` | 剑刃护甲 | 3500 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `rugt` | 神秘手套 | 725 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `frhg` | 火焰手套 | 3500 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `gvsm` | 法术大师手套 | 1400 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `crdt` | 死亡领主皇冠 | 6400 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `arsc` | 神秘卷轴 | 1000 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `scul` | 邪恶军团卷轴 | 950 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `tmsc` | 牺牲之书 | 1250 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `dtsb` | 德雷克萨尔魔法书 | 3350 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `grsl` | 灵魂宝物 | 1350 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `arsh` | 芒硝护盾 | 3500 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `shdt` | 死亡领主护盾 | 9000 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `shhn` | 荣誉护盾 | 3350 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `shen` | 施魔护盾 | 650 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `thdm` | 雷霆蜥蜴钻石 | 1190 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `stpg` | 时钟企鹅 | 450 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `shrs` | 烤肉 | 150 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `bfhr` | 血羽之心 | 2500 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `cosl` | 灵魂之球 | 10000 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `shcw` | 萨满利爪 | 950 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `srbd` | 灼热之刀 | 1650 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `frgd` | 霜冻守卫 | 1400 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `envl` | 魔法小瓶 | 450 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `rump` | 生锈的矿铲 | 100 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `srtl` | 瑟拉思尔 | 5500 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `stwa` | 战斧 | 600 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `klmm` | 远古战斧 | 7500 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `rots` | 海之权杖 | 1000 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `axas` | 先祖权杖 | 3000 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `mnsf` | 心灵权杖 | 1800 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `schl` | 医疗权杖 | 4200 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `asbl` | 刺客佩刀 | 2000 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `kgal` | 麦酒桶 | 850 | 0 | 1 | 180 | 0 | Miscellaneous | — |
+| `gold` | 金币 | 150 | 0 | 3 | 120 | 0 | PowerUp | — |
+| `lmbr` | 木材堆 | 150 | 0 | 3 | 120 | 0 | PowerUp | — |
+| `gfor` | 防御浮雕 | 200 | 0 | 1 | 120 | 0 | PowerUp | — |
+| `guvi` | 夜视浮雕 | 125 | 0 | 1 | 120 | 0 | PowerUp | — |
+| `rspl` | 灵魂锁链神符 | 150 | 0 | 1 | 120 | 0 | PowerUp | — |
+| `rre1` | 小型复活神符 | 100 | 0 | 1 | 90 | 0 | PowerUp | — |
+| `rre2` | 大型复活神符 | 300 | 0 | 1 | 90 | 0 | PowerUp | — |
+| `gomn` | 全知浮雕 | 300 | 0 | 1 | 240 | 0 | PowerUp | — |
+| `rsps` | 护盾神符 | 300 | 0 | 1 | 180 | 0 | PowerUp | — |
+| `rspd` | 速度神符 | 200 | 0 | 1 | 90 | 0 | PowerUp | — |
+| `rman` | 魔法神符 | 100 | 0 | 1 | 90 | 0 | PowerUp | — |
+| `rma2` | 大型魔法神符 | 300 | 0 | 1 | 90 | 0 | PowerUp | — |
+| `rres` | 恢复神符 | 250 | 0 | 1 | 90 | 0 | PowerUp | — |
+| `rreb` | 重生神符 | 250 | 0 | 1 | 90 | 0 | PowerUp | — |
+| `rhe1` | 小型治疗神符 | 100 | 0 | 1 | 90 | 0 | PowerUp | — |
+| `rhe2` | 治疗神符 | 200 | 0 | 1 | 90 | 0 | PowerUp | — |
+| `rhe3` | 大型治疗神符 | 300 | 0 | 1 | 90 | 0 | PowerUp | — |
+| `rdis` | 驱魔神符 | 75 | 0 | 1 | 60 | 0 | PowerUp | — |
+| `rwat` | 岗哨神符 | 75 | 0 | 1 | 60 | 0 | PowerUp | — |
+| `pclr` | 净化药水 | 160 | 0 | 2 | 45 | 0 | Purchasable | — |
+| `plcl` | 小净化药水 | 70 | 0 | 2 | 30 | 0 | Purchasable | 神秘藏宝室、巫毒商店、奇迹古树 |
+| `silk` | 蜘蛛丝饰针 | 50 | 0 | 2 | 60 | 0 | Purchasable | — |
+| `vamp` | 吸血药水 | 75 | 0 | 2 | 45 | 0 | Purchasable | — |
+| `sreg` | 恢复卷轴 | 100 | 0 | 2 | 90 | 0 | Purchasable | 神秘藏宝室 |
+| `ssan` | 避难权杖 | 250 | 0 | 1 | 120 | 0 | Purchasable | 神秘藏宝室 |
+| `tcas` | 小城堡 | 800 | 300 | 1 | 120 | 0 | Purchasable | — |
+
+## 8. 其他版本相对 1.27 的差异
 
 ### 1.30.4 相对 1.27 的差异
 
