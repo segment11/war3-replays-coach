@@ -33,6 +33,7 @@ npm run coach -- db     [--reset]
 |---|---|
 | `src/replay.ts` | w3gjs → 统一事件模型；建筑去重；解析告警计数；指纹；`ReplayParseError` |
 | `src/gates.ts` | 暗夜 1v1 门槛 G1-G10 的**代码判定**（阈值常量都在文件顶部） |
+| `src/ids.ts` | FourCC → 中文名（主名 = 1.32.8 官方 zhCN 译名，旧名 / 社区叫法在 `ZH_ALIASES` + `aliasesOf()`） |
 | `src/war3data.ts` | 跨模块共用的 FourCC 分类（各族的二本 / 三本 / 科技建筑 / 关键兵种 / 暗夜科技兵） |
 | `src/metrics.ts` | 单局关键 timing 与投入结构（入库、跨局中位数） |
 | `src/scout.ts` | 侦察窗口真值与对手路线判定 |
@@ -46,8 +47,10 @@ npm run coach -- db     [--reset]
 | `reference/patches.md` | 各版本平衡改动清单 + 对 timing / 门槛的影响判断（版本分组依据） |
 | `reference/names.md` | `src/ids.ts` 中文名与官方译名的对照表（`scripts/check-names.py` 生成） |
 | `reference/gamedata.md` | 各版本单位数值 / 科技造价 / 科技前置（`scripts/gen-gamedata-md.py` 生成） |
-| `reference/tactics.md` | 暗夜对四族的战术手册：思路、建造节奏、适用版本地图、反制、复盘看什么 |
+| `reference/gamedata-full.md` | 四族全部建筑 / 单位 / 英雄 / 升级 / 技能 / 物品 / 采集 / 人口与维护费（`scripts/gen-gamedata-full.py` 生成，1,720 行） |
+| `reference/tactics.md` | 暗夜对四族的战术手册（思路、节奏、版本地图、反制）+ 伐木机 / 人口维护费等跨族实测（标 `[数据]` / `[语料]` / `[社区]`） |
 | `SKILL.md` / `PROMPTS.md` | skill 主文件 / 给人用的提示词手册 |
+| `SUMMARY.md` | 构建者视角总结：设计决策、证据基础、被数据纠正的判断、下一步 |
 | `test/` | 36 个测试（门槛、侦察、物品、db、健壮性、知识库结构） |
 | `scripts/` | 语料工具：下载录像、全量扫描、门槛分布统计、单局订单核对（见 `scripts/README.md`） |
 
@@ -56,11 +59,11 @@ npm run coach -- db     [--reset]
 1. **阈值只在 `src/gates.ts` 改**，而且必须同步 `reference/knowledge.md` 的「暗夜门槛速查」+「门槛与口径备注」+「暗夜 1v1 门槛清单（定义与证据）」+ 修订记录，然后 `npm test`。两边不一致时以代码为准，但知识库会误导 agent。改阈值前先看 `reference/patches.md`：1.30 科技树、1.35 祭坛降价、2.0.3 穿甲削弱这类改动会让 timing 整体漂移。
 2. **`dump` 必须保持无 LLM、纯确定性**。任何新增字段都要能从录像数据直接算出来。
 3. **不要编造录像里没有的数据**：金钱、木材、人口、兵力、战损、战斗结果、单位位置。报告里涉及这些的因果必须标「推测」。
-4. **生成物不进仓库**：`node_modules/`、`data/`、`analysis/` 已在 `.gitignore`；`.w3g` 是二进制，`.gitattributes` 已标 `binary`（防 Windows CRLF 改坏）。
+4. **生成物不进仓库**：`node_modules/`、`data/`、`analysis/`、`corpus/` 已在 `.gitignore`；`.w3g` 是二进制，`.gitattributes` 已标 `binary`（防 Windows CRLF 改坏）。
 5. **不要改 git config、不要 force push、不要提交密钥**。LLM key 只走环境变量（`DASHSCOPE_API_KEY` / `MINIMAX_API_KEY` / `LLM_API_KEY`）。
 6. 新增任何判定逻辑，先想清楚三种情况怎么表现：**非暗夜 / 非 1v1 / 解析不完整**。
 
-## 数据完整性护栏（v8）
+## 数据完整性护栏
 
 w3gjs 遇到未知 action id 会 `console.error` 告警并**丢弃该命令块剩余内容**，解析不会抛错——结果是订单缺一块，门槛算出「全程无英雄 / 无二本」这种假失败。护栏：
 
@@ -78,6 +81,11 @@ w3gjs 遇到未知 action id 会 `console.error` 告警并**丢弃该命令块�
 - 英雄按「不同英雄」去重（`distinctHeroSummons`）：同一英雄重复召唤订单不算第二英雄。
 - `0x14` 动作的 `orderId2` **不是订单**，拿它建事件会造出归属错误的假订单。
 - 建筑订单要去重（`dedupeBuildings`）；分矿按位置判定（`expansionOrders`，锚点 = 祭坛或第一座产能建筑）。
+- **G1 / G10 是观察项**（`status = "info"`，图标 ℹ️）：只输出数据、不判 pass/warn/fail；`computeStats` 与 `items` 的统计跳过 `info` 和 `na`。报告里可以提，但不要当成「这局的问题」。
+- **G5 分三档**：90 秒内应对 ✅、90–180 秒 ⚠️、180 秒内完全没有 ❌（关键兵种触发最多 ⚠️）；证据文案带窗口内战斗单位订单数与我方二本时间。
+- **名称口径**：`src/ids.ts` 主名是 1.32.8 官方 zhCN 译名，旧名 / 社区叫法在 `ZH_ALIASES` + `aliasesOf()`；生成文档里显示的是 1.24.4 经典译名，对照见 `reference/names.md`。
+- **判断「控人口」只能用口粮上限曲线**（人口建筑订单累加）：录像没有阵亡事件，累计单位口粮只会上偏（1.27 语料 3,204 个样本里 2,631 人累计超上限）。
+- 伐木机 `ngir` 不在 `WORKER_IDS` 里，会被算进「战斗单位订单」（影响 G8 的兵力 ≥6 与侦察窗口的「主力订单」）；它确实能打，保留这个口径。
 
 ## 改门槛 / 加门槛的流程
 
@@ -96,6 +104,8 @@ git status --porcelain        # 不应出现 node_modules / data / analysis / *.
 
 ## 已知缺口
 
-- 语料本身（145 个录像）不入库，`scripts/` 只能重新下载后复现统计；不同时间的仓库内容会让数字漂移。
-- 门槛只覆盖暗夜 1v1；其他种族只有基准表，没有代码判定。
+- 语料本身不入库（`corpus/` 已 gitignore）：当前是暗夜 1v1 1,479 局（1.27 基准 1,096 局）+ 3,204 个玩家样本；`scripts/` 可以重新抓取，但公开源内容变化会让数字漂移。
+- 门槛只覆盖暗夜 1v1；其他种族只有基准表、战术手册和跨族统计，没有代码判定。
+- 录像没有阵亡事件：兵力、当前人口、战损都拿不到；累计单位口粮只会上偏。
+- 维护费（50 / 80 口粮的 30% / 60% 金币税）是引擎常量，文档按手册值标注，无法用数据核对。
 - w3gjs 4.3.0 是 npm 最新版，对部分 3.00 录像直接解析失败（抛错），暂无升级空间。
