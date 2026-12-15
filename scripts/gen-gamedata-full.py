@@ -400,7 +400,26 @@ def main() -> int:
         )
     lines.append("")
 
-    lines += ["## 8. 其他版本相对 1.27 的差异", ""]
+    # 中立可购买单位（地精实验室 Sellunits）
+    lines += ["## 8. 中立可购买单位（地精实验室 `Sellunits`）", "",
+              "| id | 名称 | 金 | 木 | 口粮 | 建造(s) | HP | 护甲 | 护甲类型 | 伤害 | 射程 | 攻速(s) | 移速 | 库存上限 | 补货(s) | 起始(s) |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for uid, ent in base["units"].items():
+        func = ent.get("func") or {}
+        sold = str(func.get("Sellunits") or "")
+        if "ngir" not in sold and uid not in ("ngsp", "nzep", "ngir"):
+            continue
+        if uid in ("ngsp", "nzep", "ngir"):
+            raw = ent.get("balance") or {}
+            lines.append(
+                f"| `{uid}` | {display_name(base, zh, uid)} | {clean(stat(ent, 'goldcost'))} | {clean(stat(ent, 'lumbercost'))} | "
+                f"{clean(stat(ent, 'fused'))} | {clean(stat(ent, 'bldtm'))} | {clean(stat(ent, 'HP'))} | {clean(stat(ent, 'def'))} | "
+                f"{clean(stat(ent, 'defType'))} | {clean(stat(ent, 'mindmg1'))}-{clean(stat(ent, 'maxdmg1'))} | {clean(stat(ent, 'rangeN1'))} | "
+                f"{clean(stat(ent, 'cool1'))} | {clean(stat(ent, 'spd'))} | {clean(raw.get('stockMax'))} | {clean(raw.get('stockRegen'))} | {clean(raw.get('stockStart'))} |"
+            )
+    lines.append("")
+
+    lines += ["## 9. 其他版本相对 1.27 的差异", ""]
     for version in OTHERS:
         if (DATA / version / "war3-data.json").exists():
             lines += diff_section(base, load(version), version)
