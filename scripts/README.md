@@ -45,6 +45,7 @@ node --import tsx scripts/inspect-player.mts corpus/replays/xxx.w3g --race N --u
 | `list-repo-replays.py` | 深度列某个 GitHub 仓库里的 `.w3g`（处理 recursive tree 被截断） | 每个仓库的文件数、总体积、前 15 个路径 |
 | `fetch-war3-data.py` | 下载各版本原版游戏数据（SLK + 字符串 + func）到 `corpus/war3-data/` | 1.24.4 / 1.27.1 / 1.30.4 / 1.32.8 / 3.0 五份 |
 | `war3-data-to-json.py` | SLK + 字符串 + func → 一个 JSON（单位 / 技能 / 科技 / 物品，按 FourCC 索引） | `corpus/war3-data/<版本>/war3-data.json` |
+| `gen-gamedata-full.py` | 生成 `reference/gamedata-full.md`：四族全部建筑 / 单位 / 英雄 / 升级的造价、时间、前置，含推导的二本/三本升级成本与跨版本差异 | 1,100+ 行全表 |
 | `gen-gamedata-md.py` | 用游戏数据生成 `reference/gamedata.md`，并回写 `knowledge.md` 里的生成块 | 暗夜科技前置 / 单位数值 / 科技造价 / 对手前置 / 跨版本变化 |
 | `sync-names.mts` | 给语料里出现但没中文名的 id 补官方 zhCN 译名（`--apply` 写进 `src/ids.ts`） | 建议列表 / 写入条数 |
 | `check-data-model.mts` | 数据模型体检：事件 id 的中文名覆盖率与官方数据一致性、TS 模型字段覆盖、war3-data.json 不变量 | 终端报告 |
