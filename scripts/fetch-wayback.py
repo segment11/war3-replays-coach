@@ -30,7 +30,8 @@ UA = "war3-replays-coach/0.1 (research; https://github.com/segment11/war3-replay
 PROXY = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
 
 
-def curl(url: str, dest: str | None = None, timeout: int = 120) -> tuple[bool, str]:
+def curl(url: str, dest: str | None = None, timeout: int = 120) -> tuple[bool, str, str]:
+    """返回 (是否 200, HTTP 状态码, 响应体)。状态码用于区分「存档不存在（404）」和「临时失败」。"""
     # -g（globoff）：录像 URL 里带 [ ]，不加会被 curl 当成通配符
     cmd = ["curl", "-g", "-sL", "-A", UA, "--max-time", str(timeout), "-w", "\n%{http_code}"]
     if PROXY:
@@ -40,7 +41,8 @@ def curl(url: str, dest: str | None = None, timeout: int = 120) -> tuple[bool, s
     cmd.append(url)
     out = subprocess.run(cmd, capture_output=True, text=True)
     body, _, code = out.stdout.rpartition("\n")
-    return code.strip() == "200", body
+    code = code.strip()
+    return code == "200", code, body
 
 
 def cdx_rows(site: str, limit: int) -> list[tuple[str, str]]:
@@ -54,7 +56,7 @@ def cdx_rows(site: str, limit: int) -> list[tuple[str, str]]:
     }
     url = "https://web.archive.org/cdx/search/cdx?" + urllib.parse.urlencode(params)
     for attempt in range(3):
-        ok, body = curl(url, timeout=180)
+        ok, _code, body = curl(url, timeout=180)
         if ok and body.strip().startswith("["):
             data = json.loads(body)
             return [(row[1], row[2]) for row in data[1:]]
@@ -93,6 +95,7 @@ def main() -> int:
     parser.add_argument("--path-regex", help="只下载原始 URL 路径匹配该正则的条目（客户端过滤）")
     parser.add_argument("--cdx-file", help="直接用已抓好的 CDX JSON（避免重复查询，格式同 CDX output=json）")
     parser.add_argument("--max", type=int, default=0, help="最多下载多少个（0 = 不限）")
+    parser.add_argument("--timeout", type=int, default=60, help="单个文件下载超时（秒）")
     args = parser.parse_args()
 
     if args.cdx_file:
@@ -139,13 +142,16 @@ def main() -> int:
         if os.path.exists(dest):
             return original, dest, None, "exists"
         for attempt in range(3):
-            ok, _ = curl(url, dest=dest, timeout=180)
+            ok, status, _ = curl(url, dest=dest, timeout=args.timeout)
             if ok and os.path.exists(dest) and os.path.getsize(dest) > 1000:
                 with open(dest, "rb") as f:
                     head = f.read(32)  # 魔数 "Warcraft III recorded game" 有 26 字节，读 24 会截断
                 # 存档站有时会返回 HTML 错误页，录像文件头必须是 "Warcraft III recorded game"
                 if head.startswith(b"Warcraft III recorded game"):
                     return original, dest, url, "ok"
+                break  # 拿到的是错误页，重试没有意义
+            if status == "404":
+                break  # 这个时间戳没有存档，重试也没有意义
             time.sleep(2 * (attempt + 1))
         if os.path.exists(dest):
             os.remove(dest)
