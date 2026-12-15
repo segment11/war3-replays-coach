@@ -15,7 +15,7 @@ import {
   expansionOrders,
 } from "./war3data.js";
 
-export type GateStatus = "pass" | "fail" | "warn" | "na";
+export type GateStatus = "pass" | "fail" | "warn" | "na" | "info";
 
 export interface GateResult {
   gate: string;
@@ -45,7 +45,7 @@ const G7_WARN = 480_000;
 const G9_PASS = 480_000;
 const G9_WARN = 600_000;
 
-const RANK: Record<GateStatus, number> = { na: 0, pass: 1, warn: 2, fail: 3 };
+const RANK: Record<GateStatus, number> = { info: 0, na: 0, pass: 1, warn: 2, fail: 3 };
 const worst = (...statuses: GateStatus[]): GateStatus =>
   statuses.reduce((a, b) => (RANK[b] > RANK[a] ? b : a));
 
@@ -105,22 +105,20 @@ export function evaluateGates(replay: Replay, me: PlayerInfo, hideOpponent = fal
 
   const results: GateResult[] = [];
 
-  // G1 祭坛 ≤ 00:15，且祭坛 → 英雄召唤 ≤ 90s（两个子项取最差）
+  // G1 祭坛 / 英雄召唤 timing：**观察项**，不判 pass/warn/fail。
+  // 1,096 局 1.27 基准样本里 pass 46% / fail 54%，晚开祭坛反而略高（多半是快矿或贪经济）。
   if (heroEvents.length === 0) {
-    results.push({ gate: "G1", status: duration >= 90_000 ? "fail" : "na", evidence: "全程无英雄召唤订单" });
+    results.push({ gate: "G1", status: "info", evidence: "全程无英雄召唤订单（观察项）" });
   } else {
     const summon = heroEvents[0].ms;
     const gap = altarMs === undefined ? undefined : summon - altarMs;
-    const altarStatus: GateStatus =
-      altarMs === undefined ? "fail" : band(altarMs, G1_ALTAR_PASS, G1_ALTAR_WARN);
-    const gapStatus: GateStatus = gap === undefined ? "na" : band(gap, G1_GAP_PASS, G1_GAP_WARN);
-    const altarText =
-      altarMs === undefined ? "祭坛订单缺失（门槛 ≤00:15）" : `祭坛 ${fmtTime(altarMs)}（门槛 ≤00:15）`;
-    const gapText = gap === undefined ? "间隔无法计算" : `间隔 ${Math.round(gap / 1000)}s（门槛 ≤90s）`;
+    const altarText = altarMs === undefined ? "祭坛订单缺失" : `祭坛 ${fmtTime(altarMs)}`;
+    const gapText = gap === undefined ? "间隔无法计算" : `间隔 ${Math.round(gap / 1000)}s`;
+    const reference = `参考线: 祭坛 ≤00:15、间隔 ≤90s（${altarMs !== undefined && altarMs <= G1_ALTAR_PASS ? "祭坛达标" : "祭坛偏晚"}${gap !== undefined && gap <= G1_GAP_PASS ? "，间隔正常" : gap !== undefined ? "，间隔偏长" : ""}）`;
     results.push({
       gate: "G1",
-      status: worst(altarStatus, gapStatus),
-      evidence: `${altarText} → 英雄召唤 ${fmtTime(summon)}，${gapText}`,
+      status: "info",
+      evidence: `${altarText} → 英雄召唤 ${fmtTime(summon)}，${gapText}；${reference}`,
     });
   }
 
@@ -196,12 +194,19 @@ export function evaluateGates(replay: Replay, me: PlayerInfo, hideOpponent = fal
       if (already) {
         return { level: "ok", text: `${head} → 我方已具备 ${already.name} ${fmtTime(already.ms)}` };
       }
+      const context = (): string => {
+        const army = mine.filter(
+          (e) => e.ms >= trigger.ms && e.ms <= trigger.ms + G5_WINDOW && e.kind === "unit" && !WORKER_IDS.has(e.id),
+        ).length;
+        const myTier2 = tier2Ms === undefined ? "未升" : fmtTime(tier2Ms);
+        return `（窗口内战斗单位订单 ${army}；我方二本 ${myTier2}）`;
+      };
       const slow = mine.find((e) => e.ms > trigger.ms + G5_FAST && e.ms <= trigger.ms + G5_WINDOW && isResponse(e));
       if (slow) {
         const gap = Math.round((slow.ms - trigger.ms) / 1000);
-        return { level: "late", text: `${head} → 我方 ${fmtTime(slow.ms)} 才补 ${slow.name}（+${gap}s，门槛 ≤90s）` };
+        return { level: "late", text: `${head} → 我方 ${fmtTime(slow.ms)} 才补 ${slow.name}（+${gap}s，门槛 ≤90s）${context()}` };
       }
-      return { level: "missed", text: `${head} → 180 秒内无科技建筑 / 科技兵 / 攻防科技应对` };
+      return { level: "missed", text: `${head} → 180 秒内无科技建筑 / 科技兵 / 攻防科技应对${context()}` };
     };
     const tierResults = tierTriggers.map((t) => describe(t, ""));
     const unitResults = unitTriggers.map((t) => describe(t, "关键兵种 "));
@@ -297,15 +302,14 @@ export function evaluateGates(replay: Replay, me: PlayerInfo, hideOpponent = fal
     });
   }
 
-  // G10 全程井 ≥5（8:00 前 ≥3）
+  // G10 月亮井数量：**观察项**，不判 pass/warn/fail。
+  // 1,096 局 1.27 基准样本里 pass 48% / warn 45% / fail 47%，井数与胜负无相关性。
   const wellsTotal = supplyOrders.length;
   const wellsBy8 = supplyOrders.filter((e) => e.ms <= 8 * MIN).length;
-  const totalOk = wellsTotal >= 5;
-  const earlyOk = wellsBy8 >= 3;
   results.push({
     gate: "G10",
-    status: totalOk && earlyOk ? "pass" : totalOk || earlyOk ? "warn" : "fail",
-    evidence: `井 全程${wellsTotal}（门槛 ≥5），8:00 前 ${wellsBy8}（门槛 ≥3）`,
+    status: "info",
+    evidence: `井 全程${wellsTotal}，8:00 前 ${wellsBy8}（观察项；参考线 ≥5 / 8:00 前 ≥3）`,
   });
 
   // 三本信息只作为补充，不设门槛
@@ -316,7 +320,7 @@ export function evaluateGates(replay: Replay, me: PlayerInfo, hideOpponent = fal
   return results.filter((r) => r.gate !== "INFO");
 }
 
-const ICON: Record<GateStatus, string> = { pass: "✅", fail: "❌", warn: "⚠️", na: "不适用" };
+const ICON: Record<GateStatus, string> = { pass: "✅", fail: "❌", warn: "⚠️", na: "不适用", info: "ℹ️ 观察项" };
 
 export function renderGateTable(results: GateResult[]): string {
   if (results.length === 0) return "（该种族暂无门槛清单）";

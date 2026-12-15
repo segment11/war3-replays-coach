@@ -15,7 +15,7 @@ test("门槛代码判定：5:43 速败的暗夜对局", async () => {
   const results = evaluateGates(replay, me);
 
   assert.equal(results.length, 10, "G1-G10");
-  assert.equal(gateOf(results, "G1")?.status, "pass", "英雄召唤 01:06");
+  assert.equal(gateOf(results, "G1")?.status, "info", "G1 已降为观察项（1,096 局里与胜负无相关性）");
   assert.equal(gateOf(results, "G2")?.status, "fail", "全程无二本");
   assert.equal(gateOf(results, "G3")?.status, "na", "对局不足 7:30 且无科技兵");
   assert.equal(gateOf(results, "G4")?.status, "na");
@@ -24,14 +24,15 @@ test("门槛代码判定：5:43 速败的暗夜对局", async () => {
   assert.equal(gateOf(results, "G7")?.status, "na", "只有 1 个英雄且对局不足 6:00");
   assert.equal(gateOf(results, "G8")?.status, "warn", "两棵分矿：一棵缺件（井 2 兵力 4），一棵只缺塔");
   assert.equal(gateOf(results, "G9")?.status, "na");
-  assert.equal(gateOf(results, "G10")?.status, "warn", "全程 3 口井，8:00 前 2 口");
+  assert.equal(gateOf(results, "G10")?.status, "info", "G10 已降为观察项（井数与胜负无相关性）");
 
   assert.match(gateOf(results, "G5")?.evidence ?? "", /对手二本 03:50/);
   assert.match(gateOf(results, "G8")?.evidence ?? "", /分矿 03:46/);
   assert.match(gateOf(results, "G8")?.evidence ?? "", /（缺塔）/);
-  assert.match(gateOf(results, "G1")?.evidence ?? "", /祭坛 00:04（门槛 ≤00:15）/);
-  assert.match(gateOf(results, "G1")?.evidence ?? "", /间隔 62s（门槛 ≤90s）/);
-  assert.match(renderGateTable(results), /\| G1 \| ✅ \|/);
+  assert.match(gateOf(results, "G1")?.evidence ?? "", /祭坛 00:04 → 英雄召唤 01:06，间隔 62s/);
+  assert.match(gateOf(results, "G1")?.evidence ?? "", /参考线: 祭坛 ≤00:15、间隔 ≤90s/);
+  assert.match(gateOf(results, "G10")?.evidence ?? "", /井 全程3，8:00 前 3（观察项/);
+  assert.match(renderGateTable(results), /\| G1 \| ℹ️ 观察项 \|/);
 });
 
 test("门槛代码判定：35 分钟运营胜局", async () => {
@@ -40,7 +41,7 @@ test("门槛代码判定：35 分钟运营胜局", async () => {
   assert.ok(me);
   const results = evaluateGates(replay, me);
 
-  assert.equal(gateOf(results, "G1")?.status, "pass");
+  assert.equal(gateOf(results, "G1")?.status, "info");
   assert.equal(gateOf(results, "G2")?.status, "pass", "二本 03:10");
   assert.equal(gateOf(results, "G3")?.status, "pass", "树妖 07:28");
   assert.equal(gateOf(results, "G4")?.status, "pass", "树妖 + 利爪 + 山岭");

@@ -45,13 +45,14 @@ test("门槛定义表在 review 段（含 G1-G10 与证据强度），prompt 段
   const gates = knowledge.sections.get("暗夜 1v1 门槛清单（定义与证据）") ?? "";
   assert.ok(gates.length > 0, "门槛定义表应存在");
   assert.ok(!knowledge.prompt.includes("| G1 |"), "门槛定义表不应进 prompt");
-  assert.match(knowledge.prompt, /G1 祭坛 ≤ 00:15/);
+  assert.match(knowledge.prompt, /G1 祭坛 \/ 英雄召唤 timing（\*\*观察项\*\*/);
+  assert.match(knowledge.prompt, /G10 月亮井数量（\*\*观察项\*\*/);
   for (let i = 1; i <= 10; i += 1) {
     assert.match(gates, new RegExp(`\\| G${i} \\|`), `缺少门槛 G${i}`);
   }
   assert.match(gates, /✅/);
   assert.match(gates, /⚠️/);
-  assert.match(gates, /🔸/);
+  assert.match(gates, /观察项/, "G1 / G10 已降为观察项，定义表里要能看到");
 });
 
 test("知识库路径可用环境变量覆盖，缺失时报错清晰", () => {

@@ -253,7 +253,7 @@ export function logTurn(db: Db, sessionId: number, role: "user" | "assistant", c
 
 export interface GateRow {
   gate: string;
-  status: "pass" | "fail" | "warn" | "na";
+  status: "pass" | "fail" | "warn" | "na" | "info";
   evidence: string;
 }
 
@@ -279,6 +279,7 @@ export function parseGateTable(report: string): GateRow[] {
     if (!gate || seen.has(gate)) continue;
 
     const statusIndex = cells.findIndex((cell, i) => i > gateIndex && /[✅❌⚠️]/.test(cell));
+    const infoIndex = cells.findIndex((cell, i) => i > gateIndex && /ℹ️/.test(cell));
     const naIndex = cells.findIndex((cell, i) => i > gateIndex && /不适用/.test(cell));
     let status: GateRow["status"] = "warn";
     let evidence: string;
@@ -286,6 +287,9 @@ export function parseGateTable(report: string): GateRow[] {
       const raw = cells[statusIndex];
       status = raw.includes("✅") ? "pass" : raw.includes("❌") ? "fail" : "warn";
       evidence = cells.slice(statusIndex + 1).join(" | ");
+    } else if (infoIndex >= 0) {
+      status = "info";
+      evidence = cells.slice(infoIndex + 1).join(" | ");
     } else if (naIndex >= 0) {
       status = "na";
       evidence = cells.slice(naIndex + 1).join(" | ");
@@ -377,7 +381,7 @@ export function computeStats(db: Db, options: StatsOptions = {}): Stats {
         failed: 0,
         warned: 0,
       });
-      if (row.status === "na") continue;
+      if (row.status === "na" || row.status === "info") continue;
       entry.evaluated += 1;
       if (row.status === "fail") entry.failed += 1;
       if (row.status === "warn") entry.warned += 1;
